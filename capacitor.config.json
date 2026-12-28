@@ -1,13 +1,13 @@
 {
   "appId": "com.anamiir2collab.lingostep",
-  "appName": "LingoStep",
+  "appName": "Kalima",
   "webDir": "www",
   "server": {
     "androidScheme": "https"
   },
   "android": {
     "allowMixedContent": false,
-    "backgroundColor": "#0f4c81"
+    "backgroundColor": "#008f59"
   },
   "ios": {
     "contentInset": "always",

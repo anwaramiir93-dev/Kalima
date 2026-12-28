@@ -1,7 +1,7 @@
 {
-  "name": "lingostep",
+  "name": "kalima",
   "version": "9.0.0",
-  "description": "LingoStep — listen, build, and master English step by step. Keyboard-free touch learning app (plain HTML/CSS/JS ES modules) for Android via Capacitor and the web (PWA).",
+  "description": "Kalima — listen, build, and master English step by step. Keyboard-free touch learning app (plain HTML/CSS/JS ES modules) for Android via Capacitor and the web (PWA).",
   "private": true,
   "type": "module",
   "license": "MIT",
