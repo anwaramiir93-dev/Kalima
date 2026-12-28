@@ -884,9 +884,10 @@ async function viewSection(view, sectionId) {
 
   view.replaceChildren(
     el('div', { class: 'breadcrumb' }, [
-      el('a', { href: '#/sections', text: L === 'ar' ? 'المنهج' : 'Your path' }), ' › ',
+      el('a', { href: '#/sections', text: L === 'ar' ? 'المنهج' : 'Your path' }),
+      el('span', { class: 'bc-sep', text: '›', style: { margin: '0 .45rem', opacity: '.65' } }),
       level ? el('a', { href: `#/level/${level.id}`, text: L === 'ar' ? level.ar : level.en }) : null,
-      level ? ' › ' : null,
+      level ? el('span', { class: 'bc-sep', text: '›', style: { margin: '0 .45rem', opacity: '.65' } }) : null,
       el('span', { text: L === 'ar' ? meta.ar : meta.en }),
     ].filter(Boolean)),
     el('div', { class: 'card' }, [

@@ -407,7 +407,15 @@ export function createTouchTypingField(opts = {}) {
   input.addEventListener('focus', () => {
     // bring the sentence into view above the keyboard
     window.setTimeout(() => {
-      try { surface.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch { /* ignore */ }
+      try {
+        // only move the page when the sentence is actually out of view,
+        // so opening a lesson never scrolls its title under the header
+        const r = surface.getBoundingClientRect();
+        const vh = window.innerHeight || 0;
+        if (r.top < 84 || r.bottom > vh - 140) {
+          surface.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        }
+      } catch { /* ignore */ }
     }, 250);
   });
 
