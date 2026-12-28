@@ -83,9 +83,14 @@ export function formatDuration(ms) {
   return `${s}s`;
 }
 
-/** Simple toast (auto-removed). Returns nothing. */
+/** Simple toast (auto-removed). The same message never repeats inside 6s. */
+const recentToasts = new Map();
 export function toast(msg, ms = 2600) {
   if (typeof document === 'undefined') return;
+  const now = Date.now();
+  if (now - (recentToasts.get(msg) || 0) < 6000) return;
+  recentToasts.set(msg, now);
+  if (recentToasts.size > 40) recentToasts.clear();
   document.querySelectorAll('.toast').forEach((t) => t.remove());
   const box = el('div', { class: 'toast', role: 'status', dir: 'auto', text: msg });
   document.body.appendChild(box);

@@ -29,7 +29,22 @@ import { icon, iconLabel } from './icons.js';
 import { t } from './i18n.js';
 import { getSettings } from './settings.js';
 import { checkAnswer, wordDiff } from './grading.js';
-import { speak, stopSpeaking, speakWordByWord, pausePlayback, resumePlayback, getAudioState, isSupported as speechSupported } from './speech.js';
+import { speak, stopSpeaking, speakWordByWord, pausePlayback, resumePlayback, getAudioState, isSupported as speechSupported, loadVoices, englishVoices } from './speech.js';
+
+// Audio capability is decided ONCE per lesson session (not per sentence):
+// browsers expose the Web Speech API even when the device has no English
+// voice, which used to make every sentence announce "speech unavailable"
+// and left the learner guessing what to type.
+let audioCapability = null;
+let audioNoticeShown = false;
+
+async function resolveAudioCapability() {
+  if (audioCapability !== null) return audioCapability;
+  if (!speechSupported()) { audioCapability = false; return false; }
+  try { await loadVoices(); } catch { /* ignore */ }
+  try { audioCapability = englishVoices().length > 0; } catch { audioCapability = false; }
+  return audioCapability;
+}
 import { recordAttempt, updateLessonState, saveResume, getLessonState } from './progress.js';
 import { upsertOnWrong, gradeReview } from './review.js';
 import { navigate } from './router.js';
@@ -107,6 +122,8 @@ export async function renderLessonPlayer(container, lessonId, opts = {}) {
   const reviewMode = Boolean(opts.reviewMode);
 
   stopSpeaking();
+  audioCapability = null;
+  audioNoticeShown = false;
 
   // ---------- resolve exercises ----------
   let exercises = [];
@@ -375,9 +392,16 @@ export async function renderLessonPlayer(container, lessonId, opts = {}) {
         },
       }, [icon(fxOn ? 'audio' : 'volumeX')]);
       audioRow.append(fxBtn);
-      if (!speechSupported()) {
-        audioRow.append(el('p', { class: 'muted small', text: t(L, 'speechUnavailable') }));
-        // If speech is unavailable, show the sentence so the exercise stays usable.
+      if (!audioCapability) {
+        // Reading mode: no English voice on this device. The sentence is shown
+        // and explained once per session; nothing is announced per sentence.
+        if (!audioNoticeShown) {
+          audioNoticeShown = true;
+          card.append(el('div', { class: 'audio-fallback-note', role: 'status' }, [
+            el('strong', { text: t(L, 'readingModeTitle') }),
+            el('span', { text: t(L, 'readingModeBody') }),
+          ]));
+        }
         card.append(el('div', { class: 'sentence-text', dir: 'ltr', text: ex.en }));
       } else {
         audioRow.append(el('span', { class: 'audio-caption', text: `${t(L, 'play')} · ${t(L, 'pause')} · ${t(L, 'playSlow')}` }));
@@ -636,14 +660,18 @@ export async function renderLessonPlayer(container, lessonId, opts = {}) {
   }
 
   function playAudio(text, rateOverride) {
+    if (!audioCapability) return; // reading mode: nothing to play, nothing to announce
     stopWordByWordUi();
     resetPauseBtn();
     const ok = speak(text, {
       voiceURI: settings.voiceURI || '',
       rate: rateOverride ?? settings.rate,
-      onerror: () => toast(t(L, 'speechUnavailable')),
     });
-    if (!ok) toast(t(L, 'speechUnavailable'));
+    if (!ok) {
+      // A voice vanished mid-session: drop to reading mode for the rest of it.
+      audioCapability = false;
+      renderExercise();
+    }
   }
 
   function resetPauseBtn() {

@@ -129,7 +129,7 @@ function renderShell() {
   const header = el('header', { class: 'app-header' }, [
     el('div', { class: 'header-inner' }, [
       el('a', { class: 'brand', href: '#/' }, [
-        el('img', { class: 'brand-badge', src: './icons/icon-192.png', alt: '', width: '38', height: '38', decoding: 'async' }),
+        el('img', { class: 'brand-badge', src: './icons/mark-128.png', alt: '', width: '38', height: '38', decoding: 'async' }),
         el('span', { class: 'brand-name', text: 'كلمة' }),
       ]),
       el('nav', { class: 'main-nav', 'aria-label': 'Main' }, [
@@ -286,7 +286,6 @@ async function viewDashboard(view) {
       el('span', { class: 'home-greet', text: t(L, greetKey) }),
       el('h1', { class: 'home-name' }, [
         el('span', { text: name || t(L, 'uiGuestName') }),
-        el('span', { class: 'wave', text: '\u{1F44B}', 'aria-hidden': 'true' }),
       ]),
     ]),
     el('a', {

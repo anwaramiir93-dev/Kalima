@@ -1,9 +1,10 @@
 /* ============================================================
    LingoStep — touch-typing.js  (v9 keyboard-free answer surfaces)
-   100% keyboard-free answer surfaces for lessons, placement test
-   and dialogue practice. NO real <input> element is ever created,
-   so the Android/iOS system keyboard can NEVER appear during a
-   learning activity.
+   Typing answer surfaces for lessons, placement test and dialogue
+   practice. The answer is typed on the device's OWN keyboard: a real
+   <input> sits transparently over the letter slots, so tapping the
+   sentence opens the Android/iOS keyboard and the letters land in the
+   slots (same per-word locking, hints and punctuation policy).
 
    v9 BREAKING CHANGE — the built-in QWERTY touch pad is GONE.
    The old tt-keyboard (26-key layout + space + ⌫) was removed
@@ -231,13 +232,28 @@ export function createTouchTypingField(opts = {}) {
 
   let completed = false;
   let destroyed = false;
-  // consumed tile elements for the current word (stack for ⌫)
-  let consumedTiles = [];
 
-  /* ----- letter slots surface (no input element) ----- */
-  const surface = el('div', { class: 'lw-typing-surface is-touch', dir: 'ltr' });
+  /* ----- slots surface + the device keyboard -----
+     The sentence is shown as word-grouped slots (same per-word feedback:
+     locked words turn green, the current letter is highlighted, hints are
+     tinted). A real text input sits transparently on top of it, so tapping
+     the sentence opens the phone's own keyboard and the letters land in the
+     slots. No on-screen letter bank exists any more. */
+  const surface = el('div', { class: 'lw-typing-surface is-touch is-input' });
   const track = el('div', { class: 'lw-letter-track', 'aria-hidden': 'true' });
-  surface.append(track);
+  const input = el('input', {
+    class: 'lw-type-input',
+    type: 'text',
+    inputmode: 'text',
+    autocomplete: 'off',
+    autocorrect: 'off',
+    autocapitalize: 'none',
+    spellcheck: 'false',
+    enterkeyhint: 'done',
+    'aria-label': opts.ariaLabel || labels.typeHere || 'Type the sentence you hear',
+    dir: 'ltr',
+  });
+  surface.append(track, input);
 
   function renderSlots() {
     const views = session.wordsView();
@@ -259,7 +275,7 @@ export function createTouchTypingField(opts = {}) {
         if (isOptionalChar(expectedChar, targetChars[i - 1], targetChars[i + 1])) {
           const slot = el('span', {
             class: `lw-letter-slot is-punctuation ${view.state === 'locked' ? 'is-locked' : ''}`,
-            text: expectedChar, // printed in place, never typed
+            text: expectedChar,
           });
           word.append(slot);
           continue;
@@ -272,10 +288,7 @@ export function createTouchTypingField(opts = {}) {
         else if (view.state === 'active' && pos === view.progress) cls += ' is-current';
         else cls += ' is-empty';
         const slot = el('span', { class: cls });
-        if (view.state === 'locked' || pos < view.progress) {
-          // the canonical letter appears (session stores expected chars)
-          slot.textContent = expectedChar;
-        }
+        if (view.state === 'locked' || pos < view.progress) slot.textContent = expectedChar;
         word.append(slot);
       }
       track.append(word);
@@ -284,76 +297,116 @@ export function createTouchTypingField(opts = {}) {
     surface.classList.toggle('is-complete', completed);
   }
 
-  /* ----- tile bank for the active word ----- */
-  const tilesWrap = el('div', { class: 'wt-tiles-wrap' });
-  const tilesRow = el('div', { class: 'wt-tiles', role: 'group', 'aria-label': opts.tilesAria || labels.tilesAria || 'Letter tiles' });
-  const backBtn = el('button', {
-    class: 'wt-back', type: 'button',
-    'aria-label': labels.backspace || 'Backspace', title: labels.backspace || 'Backspace',
-    text: '⌫',
-  });
-  backBtn.addEventListener('pointerdown', (e) => e.preventDefault());
-  backBtn.addEventListener('click', () => removeLast());
-  tilesWrap.append(tilesRow, backBtn);
-
-  function renderTiles() {
-    tilesRow.replaceChildren();
-    consumedTiles = [];
-    const view = session.wordsView()[session.activeWordIndex()];
-    if (!view || view.state === 'locked') { tilesWrap.classList.add('is-done'); return; }
-    tilesWrap.classList.remove('is-done');
-    const word = view.text.replace(/[.,!?;:]+$/, '');
-    const tiles = buildWordTiles(word);
-    for (const ch of tiles) {
-      const b = el('button', { class: 'wt-tile', type: 'button', text: ch, 'aria-label': ch });
-      b.addEventListener('pointerdown', (e) => e.preventDefault()); // never steal focus
-      b.addEventListener('click', () => placeTile(ch, b));
-      tilesRow.append(b);
-    }
+  /** Keep the (invisible) input value equal to the accepted session value. */
+  function syncInput() {
+    if (input.value !== session.getValue()) input.value = session.getValue();
   }
 
-  function consumeTile(ch, btn) {
-    const target = btn && !btn.disabled ? btn : tilesRow.querySelector(`.wt-tile:not(.is-used)[data-ch="${ch}"]`);
-    if (!target) return;
-    target.classList.add('is-used');
-    target.setAttribute('aria-hidden', 'true');
-    consumedTiles.push(target);
+  function shake() {
+    surface.classList.remove('lw-shake');
+    void surface.offsetWidth;
+    surface.classList.add('lw-shake');
+    window.setTimeout(() => surface.classList.remove('lw-shake'), 420);
   }
 
-  function unconsumeLast() {
-    const t = consumedTiles.pop();
-    if (!t) return;
-    t.classList.remove('is-used');
-    t.removeAttribute('aria-hidden');
-  }
-
-  function placeTile(ch, btn) {
+  /** Feed typed text into the validated word session. */
+  function applyTyped(raw) {
     if (destroyed || completed) return;
-    const res = session.placeLetter(String(ch).toLowerCase());
-    if (res.accepted) {
-      soundCorrect();
-      consumeTile(String(ch).toLowerCase(), btn);
+    const next = String(raw ?? '').replace(/[\r\n]+/g, ' ');
+    const current = session.getValue();
+    if (next === current) { syncInput(); return; }
+
+    // Shorter: the user deleted characters (possibly several at once).
+    if (next.length < current.length) {
+      let guard = 0;
+      while (session.getValue().length > next.length && guard < 200) {
+        const r = session.removeLastLetter();
+        if (!r.removed) break;
+        guard += 1;
+      }
+      soundErase();
       renderSlots();
+      syncInput();
       if (typeof opts.onChanged === 'function') opts.onChanged(session.getValue());
+      return;
+    }
+
+    // Longer: accept only the characters the session allows; reject the rest.
+    let typed = next.slice(current.length);
+    let rejected = false;
+    for (const ch of Array.from(typed)) {
+      if (ch === ' ' && session.activeWordIndex() < 0) { rejected = true; continue; }
+      const res = session.placeLetter(String(ch).toLowerCase());
+      if (!res.accepted) { rejected = true; break; }
       if (res.wordLocked) {
         soundLock();
         if (typeof opts.onWordLocked === 'function') opts.onWordLocked(session.activeWordIndex());
-        if (res.sessionComplete) {
-          completed = true;
-          renderSlots();
-          renderTiles();
-          soundComplete();
-          if (typeof opts.onComplete === 'function') opts.onComplete();
-          return;
-        }
-        renderTiles();
       }
-    } else {
+      if (res.sessionComplete) {
+        completed = true;
+        renderSlots();
+        syncInput();
+        soundComplete();
+        if (typeof opts.onChanged === 'function') opts.onChanged(session.getValue());
+        if (typeof opts.onComplete === 'function') opts.onComplete();
+        return;
+      }
+    }
+    if (rejected) {
       soundWrong();
       shake();
       if (typeof opts.onWrong === 'function') opts.onWrong();
+    } else {
+      soundCorrect();
     }
+    renderSlots();
+    syncInput();
+    if (typeof opts.onChanged === 'function') opts.onChanged(session.getValue());
   }
+
+  input.addEventListener('input', () => applyTyped(input.value));
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      if (typeof opts.onEnter === 'function') opts.onEnter();
+    }
+  });
+  // Tapping anywhere on the sentence focuses the real input.
+  surface.addEventListener('click', () => {
+    if (destroyed) return;
+    input.focus({ preventScroll: true });
+  });
+
+  /* ----- keep the field visible while the on-screen keyboard is open ----- */
+  let vvHandler = null;
+  function bindKeyboardInsets() {
+    const vv = window.visualViewport;
+    if (!vv) return;
+    vvHandler = () => {
+      const hidden = Math.max(0, window.innerHeight - vv.height - vv.offsetTop);
+      document.documentElement.style.setProperty('--kb-inset', `${Math.round(hidden)}px`);
+      document.body.classList.toggle('kb-open', hidden > 80);
+    };
+    vv.addEventListener('resize', vvHandler);
+    vv.addEventListener('scroll', vvHandler);
+    vvHandler();
+  }
+  function unbindKeyboardInsets() {
+    const vv = window.visualViewport;
+    if (vv && vvHandler) {
+      vv.removeEventListener('resize', vvHandler);
+      vv.removeEventListener('scroll', vvHandler);
+    }
+    document.documentElement.style.setProperty('--kb-inset', '0px');
+    document.body.classList.remove('kb-open');
+  }
+  bindKeyboardInsets();
+  input.addEventListener('focus', () => {
+    // bring the sentence into view above the keyboard
+    window.setTimeout(() => {
+      try { surface.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch { /* ignore */ }
+    }, 250);
+  });
 
   /** Backspace for the ACTIVE word only (locked words are protected). */
   function removeLast() {
@@ -361,32 +414,26 @@ export function createTouchTypingField(opts = {}) {
     const r = session.removeLastLetter();
     if (!r.removed) { shake(); return; }
     soundErase();
-    unconsumeLast();
     renderSlots();
+    syncInput();
     if (typeof opts.onChanged === 'function') opts.onChanged(session.getValue());
   }
 
-  /**
-   * Smart hint: reveal the next hidden letter of the active word.
-   * Returns the exercise-state result ({revealed, letter...}).
-   */
+  /** Smart hint: reveal the next hidden letter of the active word. */
   function revealHint() {
     if (destroyed || completed) return { revealed: false, reason: 'complete' };
     const res = session.revealFirstLetter();
     if (res.revealed) {
-      consumeTile(res.letter);
       renderSlots();
+      syncInput();
       if (res.wordLocked) {
         soundLock();
         if (typeof opts.onWordLocked === 'function') opts.onWordLocked(session.activeWordIndex());
         if (res.sessionComplete) {
           completed = true;
           renderSlots();
-          renderTiles();
           soundComplete();
           if (typeof opts.onComplete === 'function') opts.onComplete();
-        } else {
-          renderTiles();
         }
       }
       if (typeof opts.onChanged === 'function') opts.onChanged(session.getValue());
@@ -394,40 +441,23 @@ export function createTouchTypingField(opts = {}) {
     return res;
   }
 
-  function shake() {
-    surface.classList.remove('lw-shake');
-    void surface.offsetWidth; // restart animation
-    surface.classList.add('lw-shake');
-    window.setTimeout(() => surface.classList.remove('lw-shake'), 420);
-  }
-
-  /* ----- desktop physical keyboard (optional, never on mobile) ----- */
-  function onPhysicalKey(e) {
-    if (destroyed) return;
-    if (e.metaKey || e.ctrlKey || e.altKey) return;
-    if (e.key === 'Enter') {
-      if (typeof opts.onEnter === 'function') { e.preventDefault(); opts.onEnter(); }
-      return;
-    }
-    if (e.key === 'Backspace') { e.preventDefault(); removeLast(); return; }
-    if (/^[a-zA-Z]$/.test(e.key)) { placeTile(e.key.toLowerCase()); return; }
-    if (e.key === "'" || e.key === '-' || e.key === '\u2019') {
-      placeTile(e.key === '\u2019' ? "'" : e.key);
-    }
-  }
-  document.addEventListener('keydown', onPhysicalKey);
-
-  const root = el('div', { class: 'tt-field wt-field' }, [surface, tilesWrap]);
+  const root = el('div', { class: 'tt-field wt-field' }, [surface]);
 
   renderSlots();
-  renderTiles();
+  syncInput();
+
+  // Open the keyboard straight away: this screen only exists to type.
+  window.setTimeout(() => {
+    if (!destroyed) { try { input.focus({ preventScroll: true }); } catch { /* ignore */ } }
+  }, 120);
 
   return {
     root,
     surface,
+    input,
+    focus: () => { try { input.focus({ preventScroll: true }); } catch { /* ignore */ } },
     getValue: () => session.getValue(),
     setValue: (v) => {
-      // rebuild the attempt from a string (restart/restore)
       session.reset();
       completed = false;
       surface.classList.remove('is-complete');
@@ -436,18 +466,18 @@ export function createTouchTypingField(opts = {}) {
         session.placeLetter(ch.toLowerCase());
       }
       renderSlots();
-      renderTiles();
+      syncInput();
     },
     isComplete: () => completed || session.isComplete(),
     shake,
-    render: () => { renderSlots(); renderTiles(); },
+    render: () => { renderSlots(); syncInput(); },
     revealHint,
     removeLast,
     wordsView: () => session.wordsView(),
     activeWordIndex: () => session.activeWordIndex(),
     destroy() {
       destroyed = true;
-      document.removeEventListener('keydown', onPhysicalKey);
+      unbindKeyboardInsets();
     },
   };
 }
@@ -473,107 +503,72 @@ export function createTouchTypingField(opts = {}) {
  */
 export function createLetterTiles(opts = {}) {
   const labels = opts.labels || {};
-  const tiles = buildTiles(opts.source);
-  const placed = []; // { tile, btn, bankBtn }
-
-  const root = el('div', { class: 'tiles-field', dir: 'ltr' });
-  const answerRow = el('div', { class: 'tiles-answer', 'aria-label': opts.ariaLabel || 'Answer' });
-  const bankRow = el('div', { class: 'tiles-bank', role: 'group', 'aria-label': opts.ariaLabel || 'Tiles' });
-  const actionsRow = el('div', { class: 'tiles-actions' });
-  root.append(answerRow, bankRow, actionsRow);
+  const source = String(opts.source ?? '');
+  const target = source.trim();
 
   let locked = false;
+  let completed = false;
 
-  const backBtn = el('button', {
-    class: 'tt-key tt-key-back tiles-action-btn', type: 'button',
-    'aria-label': labels.backspace || 'Backspace', text: '⌫',
+  const root = el('div', { class: 'tiles-field typed-field', dir: 'ltr' });
+  const input = el('input', {
+    class: 'typed-blank-input',
+    type: 'text',
+    inputmode: 'text',
+    autocomplete: 'off',
+    autocorrect: 'off',
+    autocapitalize: 'none',
+    spellcheck: 'false',
+    enterkeyhint: 'done',
+    'aria-label': opts.ariaLabel || labels.typeHere || 'Type the missing word',
+    placeholder: opts.placeholder || '',
+    dir: 'ltr',
   });
-  backBtn.addEventListener('pointerdown', (e) => e.preventDefault());
-  backBtn.addEventListener('click', () => removeLast());
-  actionsRow.append(backBtn); // v9: no clear-all button
+  root.append(input);
 
   function emit() {
-    if (typeof opts.onChanged === 'function') opts.onChanged(getValue());
-    if (!locked && placed.length === tiles.length && typeof opts.onComplete === 'function') {
-      opts.onComplete();
+    if (typeof opts.onChanged === 'function') opts.onChanged(input.value);
+    if (!locked && !completed && input.value.trim().length >= target.length) {
+      completed = true;
+      if (typeof opts.onComplete === 'function') opts.onComplete();
     }
   }
 
-  function place(tileText, bankBtn) {
+  input.addEventListener('input', () => {
     if (locked) return;
-    if (placed.length >= tiles.length) return;
-    const placedBtn = el('button', { class: 'tile tile-placed', type: 'button', text: tileText });
-    placedBtn.addEventListener('pointerdown', (e) => e.preventDefault());
-    placedBtn.addEventListener('click', () => {
-      if (locked) return; // locked words cannot be removed
-      const at = placed.findIndex((p) => p.btn === placedBtn);
-      if (at < 0) return;
-      const [removed] = placed.splice(at, 1);
-      removed.bankBtn.classList.remove('tile-used');
-      removed.bankBtn.disabled = false;
-      placedBtn.remove();
-      soundErase();
-      emit();
-    });
-    placed.push({ tile: tileText, btn: placedBtn, bankBtn });
-    answerRow.append(placedBtn);
-    if (bankBtn) {
-      bankBtn.classList.add('tile-used');
-      bankBtn.disabled = true;
+    if (completed && input.value.trim().length < target.length) completed = false;
+    emit();
+  });
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      if (typeof opts.onEnter === 'function') opts.onEnter();
     }
-    soundCorrect();
-    emit();
-  }
+  });
 
-  function removeLast() {
-    if (locked) return;
-    if (!placed.length) return;
-    const removed = placed.pop();
-    removed.btn.remove();
-    if (removed.bankBtn) {
-      removed.bankBtn.classList.remove('tile-used');
-      removed.bankBtn.disabled = false;
-    }
-    soundErase();
-    emit();
-  }
-
-  function reset() {
-    if (locked) return;
-    while (placed.length) removeLast();
-    emit();
-  }
-
-  for (const t of tiles) {
-    const b = el('button', { class: 'tile', type: 'button', text: t });
-    b.addEventListener('pointerdown', (e) => e.preventDefault());
-    b.addEventListener('click', () => { if (!b.disabled) place(t, b); });
-    bankRow.append(b);
-  }
-
-  function getValue() {
-    return placed.map((p) => p.tile).join('');
-  }
+  function getValue() { return input.value; }
 
   /** Engine confirmed the answer is correct → freeze green. */
   function lockCorrect() {
     locked = true;
-    answerRow.classList.add('is-locked');
-    for (const p of placed) {
-      p.btn.classList.add('is-locked');
-      p.btn.disabled = true;
-    }
-    for (const b of bankRow.querySelectorAll('.tile')) b.disabled = true;
-    backBtn.disabled = true;
+    root.classList.add('is-locked');
+    input.disabled = true;
+    input.setAttribute('aria-label', `${opts.ariaLabel || 'Answer'}: ${input.value}`);
     soundLock();
   }
 
   /** Engine confirmed the answer is wrong → red state (editable). */
   function markIncorrect() {
-    answerRow.classList.remove('is-wrong');
-    void answerRow.offsetWidth;
-    answerRow.classList.add('is-wrong');
-    window.setTimeout(() => answerRow.classList.remove('is-wrong'), 600);
+    root.classList.remove('is-wrong');
+    void root.offsetWidth;
+    root.classList.add('is-wrong');
+    window.setTimeout(() => root.classList.remove('is-wrong'), 700);
+  }
+
+  function reset() {
+    if (locked) return;
+    input.value = '';
+    completed = false;
+    emit();
   }
 
   function shake() {
@@ -585,8 +580,10 @@ export function createLetterTiles(opts = {}) {
 
   return {
     root,
+    input,
+    focus: () => { try { input.focus({ preventScroll: true }); } catch { /* ignore */ } },
     getValue,
-    isComplete: () => placed.length === tiles.length,
+    isComplete: () => completed || input.value.trim().length >= target.length,
     reset,
     lockCorrect,
     markIncorrect,
