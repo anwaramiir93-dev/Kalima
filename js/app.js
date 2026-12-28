@@ -1402,11 +1402,11 @@ async function viewMore(view) {
     importInput.value = '';
   });
 
-  const clearBtn = el('button', { class: 'btn btn-danger', onclick: async () => {
+  const clearBtn = el('button', { class: 'more-danger-row', onclick: async () => {
     const ok1 = await confirmDialog({
       title: t(L, 'clearProgress'),
       body: t(L, 'clearConfirm'),
-      confirmText: t(L, 'confirmExitShort'),
+      confirmText: t(L, 'deleteAllBtn'),
       cancelText: t(L, 'cancelBtn'),
       danger: true, lang: L,
     });
@@ -1414,7 +1414,7 @@ async function viewMore(view) {
     const ok2 = await confirmDialog({
       title: t(L, 'clearProgress'),
       body: t(L, 'clearConfirmAgain'),
-      confirmText: t(L, 'confirmExitShort'),
+      confirmText: t(L, 'deleteAllBtn'),
       cancelText: t(L, 'cancelBtn'),
       danger: true, lang: L,
     });
@@ -1484,11 +1484,12 @@ async function viewMore(view) {
     moreLink('audio', 'audioSettings', 'audioSettingsDesc', '#/audio'),
     moreCtl('gauge', 'playbackSpeedRow', speedSel, 'playbackSpeedDesc'),
     moreCtl('bell', 'notificationSettings', notifToggle, 'notificationSettingsDesc'),
-    moreCtl(pngIcon('languagePng'), 'languageSettings', langSel, 'languageSettingsDesc'),
-    moreCtl(pngIcon('settingsPng'), 'themeAppearance', themeSel, 'themeAppearanceDesc'),
+    moreCtl('language', 'languageSettings', langSel, 'languageSettingsDesc'),
+    moreCtl('theme', 'themeAppearance', themeSel, 'themeAppearanceDesc'),
     moreCtl('theme', 'fontSize', fontScaleSel),
     moreCtl('package', 'offlineContent', offlineBtn, 'offlineContentDesc'),
     moreCtl('review', 'backupSection', el('div', { class: 'row' }, [exportBtn, importBtn, importInput])),
+    clearBtn,
   ];
 
   /* ---------- learning preferences (existing, real) ---------- */
@@ -1561,7 +1562,6 @@ async function viewMore(view) {
     accountGroup,
     appGroup,
     aboutCard,
-    el('div', { class: 'more-danger-zone' }, [clearBtn]),
     foot,
   );
 }
