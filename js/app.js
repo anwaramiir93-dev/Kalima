@@ -73,6 +73,18 @@ function sectionDone(list, states) {
   return list.filter((l) => states[l.id]?.completed).length;
 }
 
+/* Order badge for a group row: a lesson with one group shows its place in
+   the section; a lesson with several groups shows lesson.group. */
+function groupBadge(lesson, g) {
+  try {
+    if (!lesson) return String(g.index);
+    const siblings = getManifest().filter((l) => l.section === lesson.section);
+    const order = siblings.findIndex((l) => l.id === lesson.id) + 1;
+    const total = groupsForLesson(lesson).length;
+    return total > 1 ? `${order}.${g.index}` : String(order || g.index);
+  } catch { return String(g.index); }
+}
+
 /* ============================================================
    Boot
    ============================================================ */
@@ -83,6 +95,7 @@ async function boot() {
   currentLang = settings.lang;
   applyDocumentSettings(settings);
 
+  document.body.classList.add('ss-ui');
   renderShell();
   onChange((route) => handleRoute(route));
   startRouter();
@@ -231,6 +244,8 @@ async function handleRoute(route) {
   document.querySelectorAll('.duo-sheet-wrap, .duo-backdrop, .combo-badge').forEach((n) => n.remove());
   stopSpeaking(); // never let practice audio leak into the next screen
   window.scrollTo(0, 0);
+  document.body.dataset.route = route.name;
+  document.body.classList.toggle('ss-lesson', route.name === 'group' || route.name === 'lesson');
   updateNavState(route.name);
   const TITLE_KEYS = { home:'navHome', sections:'navSections', level:'navSections', section:'navSections', group:'navSections', lesson:'navSections', vocabulary:'navVocabulary', dialogues:'navDialogues', 'dialogue-practice':'navDialogues', review:'navReview', progress:'navProgress', stats:'navProgress', achievements:'achTitle', placement:'placeTitle', more:'navMore', profile:'profileTitle', audio:'audioSettings', help:'howToUse', faq:'faqTitle', history:'learningHistory' };
   if (TITLE_KEYS[route.name]) docTitle(TITLE_KEYS[route.name]);
@@ -281,12 +296,26 @@ function onboardingCard(L) {
   const steps = L === 'ar'
     ? ['اسمع الجملة الإنجليزية', 'ابنِها حرف حرف من البلاطات', 'التلميح والتخطي موجودين، والغلطات بترجع في المراجعة', 'تقدمك محفوظ على الجهاز ده بس — اعمل نسخة احتياطية من «المزيد»']
     : ['Listen to the English sentence', 'Type the sentence on your keyboard', 'Hint and Skip are there; mistakes return in Revision', 'Progress is saved on this device only — back it up from More'];
+  const stepsList = el('ol', { class: 'onboarding-steps' }, steps.map((x) => el('li', { text: x })));
+  stepsList.hidden = true;
+  const toggle = el('button', {
+    class: 'intro-toggle', type: 'button', 'aria-expanded': 'false',
+    text: L === 'ar' ? 'إزاي بيشتغل؟' : 'How it works',
+    onclick: () => {
+      const open = stepsList.hidden;
+      stepsList.hidden = !open;
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    },
+  });
   const card = el('section', { class: 'card onboarding-card', 'aria-label': L === 'ar' ? 'أهلًا بك في SayStep' : 'Welcome to SayStep' }, [
-    el('h2', { text: L === 'ar' ? 'أهلًا بك في SayStep 👋' : 'Welcome to SayStep 👋' }),
-    el('ol', { class: 'onboarding-steps' }, steps.map((x) => el('li', { text: x }))),
-    el('div', { class: 'row onboarding-actions' }, [
-      el('a', { class: 'btn btn-primary', href: '#/placement', text: L === 'ar' ? 'حدّد مستواك أولًا' : 'Check your level first', onclick: dismiss }),
-      el('button', { class: 'btn', text: L === 'ar' ? 'ابدأ على طول' : 'Start right away', onclick: dismiss }),
+    el('div', { class: 'intro-head' }, [
+      el('h2', { text: L === 'ar' ? 'أهلًا بيك في SayStep' : 'Welcome to SayStep' }),
+      toggle,
+    ]),
+    stepsList,
+    el('div', { class: 'onboarding-actions' }, [
+      el('a', { class: 'btn btn-primary', href: '#/placement', text: L === 'ar' ? 'حدّد مستواك أولًا' : 'Check my level', onclick: dismiss }),
+      el('button', { class: 'btn btn-ghost', text: L === 'ar' ? 'ابدأ على طول' : 'Start right away', onclick: dismiss }),
     ]),
   ]);
   return card;
@@ -579,7 +608,7 @@ async function viewDashboard(view) {
   ]);
 
   const onboard = (overview.totalAnswers === 0 && overview.completedLessons === 0) ? onboardingCard(L) : null;
-  view.replaceChildren(...(onboard ? [onboard] : []), homeHead, searchRow, catRow, pathsSection, hero, quickActions, statGrid, achSection, ...(firstVisitCard ? [firstVisitCard] : []), goalCard, reviewCard);
+  view.replaceChildren(homeHead, searchRow, catRow, hero, pathsSection, quickActions, statGrid, achSection, goalCard, reviewCard, ...(firstVisitCard ? [firstVisitCard] : []), ...(onboard ? [onboard] : []));
 
   // achievements strip loads async (real data) without blocking the dashboard
   renderAchievementsStrip().then((strip) => {
@@ -819,8 +848,9 @@ async function viewLevels(view) {
   const nodes = [toolbar];
   if (target) {
     const lesson = lessonById(manifest, target.lessonId);
-    nodes.push(el('a', { class: 'btn btn-primary mt', href: `#/group/${target.lessonId}/${target.index}` }, [
-      iconLabel('play', `${t(L, 'continueWhere')} · ${lesson ? lesson.title : ''} · ${groupLabel(target, L)}`),
+    nodes.push(el('a', { class: 'btn btn-primary mt continue-btn', href: `#/group/${target.lessonId}/${target.index}` }, [
+      iconLabel('play', `${t(L, 'continueWhere')}`),
+      el('span', { class: 'continue-sub', text: `${lesson ? lesson.title : ''} · ${groupLabel(target, L)}` }),
     ]));
   }
   nodes.push(el('div', { class: 'section-grid mt' }, cards));
@@ -912,10 +942,12 @@ async function viewSection(view, sectionId) {
         ? { class: 'lesson-item locked', 'aria-disabled': 'true', title: L === 'ar' ? 'كمّل المجموعة اللي قبلها' : 'Finish the group before this one' }
         : { class: `lesson-item ${isDone ? 'done' : (answeredCount ? 'active' : '')}`, href: `#/group/${g.lessonId}/${g.index}` };
       items.append(el(tag, attrs, [
-        el('span', { class: 'lesson-num' }, locked ? [icon('lock')] : (isDone ? [icon('check')] : [el('span', { text: String(g.index) })])),
+        el('span', { class: 'lesson-num' }, locked ? [icon('lock')] : (isDone ? [icon('check')] : [el('span', { text: groupBadge(lesson, g) })])),
         el('div', { class: 'lesson-titles' }, [
           el('div', { class: 't', text: lesson ? lesson.title : g.lessonId }),
-          el('div', { class: 's', text: `${groupLabel(g, L)} ${L === 'ar' ? 'من' : 'of'} ${total} · ${countLabel(g.count, L, 'sentence', 'sentences', 'جملة', 'جمل')}` }),
+          el('div', { class: 's', text: total > 1
+            ? `${groupLabel(g, L)} ${L === 'ar' ? 'من' : 'of'} ${total} · ${countLabel(g.count, L, 'sentence', 'sentences', 'جملة', 'جمل')}`
+            : countLabel(g.count, L, 'sentence', 'sentences', 'جملة', 'جمل') }),
         ]),
         el('span', { class: `chip ${locked ? 'chip-locked' : (isDone ? 'chip-done' : '')}`, text: locked
           ? (L === 'ar' ? 'مقفل' : 'Locked')
@@ -966,8 +998,10 @@ async function viewGroup(view, lessonId, groupIndex) {
     return;
   }
 
+  const groupMeta = SECTIONS_META.find((m) => m.id === entry.section);
   await renderLessonPlayer(view, lessonId, {
     group: { id: g.id, start: g.start, count: g.count, index: g.index, total: gs.length },
+    sectionName: groupMeta ? (currentLang === 'ar' ? groupMeta.ar : groupMeta.en) : entry.section,
   });
 }
 
@@ -991,7 +1025,10 @@ async function viewLesson(view, lessonId) {
       return;
     }
   }
-  await renderLessonPlayer(view, lessonId, {});
+  const lessonMeta = entry ? SECTIONS_META.find((m) => m.id === entry.section) : null;
+  await renderLessonPlayer(view, lessonId, {
+    sectionName: lessonMeta ? (currentLang === 'ar' ? lessonMeta.ar : lessonMeta.en) : '',
+  });
 }
 
 async function viewVocabulary(view) {
@@ -1228,6 +1265,16 @@ function moreLink(iconName, labelKey, descKey, href) {
   ]);
 }
 
+/* One-line destination row: icon + label + chevron (nothing else) */
+function moreHubRow(iconName, labelKey, href) {
+  const L = currentLang;
+  return el('a', { class: 'more-hub-row', href }, [
+    el('span', { class: 'more-icon', 'aria-hidden': 'true' }, [icon(iconName)]),
+    el('strong', { class: 'more-hub-label', text: t(L, labelKey) }),
+    icon('arrowRight'),
+  ]);
+}
+
 /* More-screen control row: icon tile + label + live control */
 function moreCtl(iconName, labelKey, control, descKey) {
   const L = currentLang;
@@ -1405,23 +1452,14 @@ async function viewMore(view) {
     icon('arrowRight'),
   ]);
 
-  /* ---------- category 1: Learning ---------- */
-  const learningCat = moreCategory('moreCatLearning', 'basics', [
-    moreLink('grid', 'learningLevels', 'learningLevelsDesc', '#/sections'),
-    moreLink('books', 'lessonsSections', 'lessonsSectionsDesc', '#/sections'),
-    moreLink('headphones', 'listeningPractice', 'listeningPracticeDesc', '#/dialogues'),
-    moreLink('audio', 'pronunciationPractice', 'pronunciationPracticeDesc', '#/audio'),
-    moreLink('book', 'vocabularyPractice', 'vocabularyPracticeDesc', '#/vocabulary'),
-  ], true);
-
-  /* ---------- category 2: My Progress ---------- */
-  const progressCat = moreCategory('moreCatProgress', 'chart', [
-    moreLink('stats', 'learningStats', 'learningStatsDesc', '#/stats'),
-    moreLink('books', 'completedLessons', 'completedLessonsDesc', '#/progress'),
-    moreLink('trophy', 'achievementsBadges', 'achievementsBadgesDesc', '#/achievements'),
-    moreLink('flame', 'dailyStreakRow', 'dailyStreakDesc', '#/stats'),
-    moreLink('sparkle', 'xpPoints', 'xpPointsDesc', '#/profile'),
-    moreLink('clock', 'learningHistory', 'learningHistoryDesc', '#/history'),
+  /* ---------- flat hub: one line per destination ---------- */
+  const hubCard = el('div', { class: 'card more-hub' }, [
+    moreHubRow('book', 'vocabularyPractice', '#/vocabulary'),
+    moreHubRow('review', 'reviewMode', '#/review'),
+    moreHubRow('chart', 'navProgress', '#/progress'),
+    moreHubRow('trophy', 'achievementsBadges', '#/achievements'),
+    moreHubRow('headphones', 'listeningPractice', '#/dialogues'),
+    moreHubRow('audio', 'pronunciationPractice', '#/audio'),
   ]);
 
   /* ---------- category 3: Application Settings ---------- */
@@ -1467,8 +1505,7 @@ async function viewMore(view) {
       el('p', { text: t(L, 'moreIntro') }),
     ]),
     profileCard,
-    learningCat,
-    progressCat,
+    hubCard,
     settingsCat,
     prefsCat,
     helpCat,
