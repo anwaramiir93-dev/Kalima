@@ -8,6 +8,8 @@
    ============================================================ */
 
 export const SECTIONS = [
+  'numbers-time', 'family-basics', 'shopping-basics', 'getting-around',
+  'everyday-sentences', 'data-analysis', 'articles-posts',
   'foundations', 'daily-life', 'home-family', 'food-services', 'travel',
   'health-emergency', 'social-communication', 'work-money',
   'education-digital', 'complex-rights', 'specialized',
@@ -52,8 +54,9 @@ export function validateLessonStructure(lesson, expectedId = null) {
   }
 
   // vocabulary
-  if (!Array.isArray(lesson.vocabulary) || lesson.vocabulary.length < 4) {
-    errors.push('vocabulary must list at least 4 words');
+  // Short A1 lessons carry three key words; the longer lessons carry more.
+  if (!Array.isArray(lesson.vocabulary) || lesson.vocabulary.length < 3) {
+    errors.push('vocabulary must list at least 3 words');
   } else {
     lesson.vocabulary.forEach((v, i) => {
       if (!v || typeof v.word !== 'string' || !v.word.trim()) errors.push(`vocabulary[${i}].word missing`);
