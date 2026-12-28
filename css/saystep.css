@@ -739,3 +739,194 @@ body.ss-ui .more-disclosure-body .more-row .btn-sm {
 /* ---------- part 22: backup buttons stack instead of overflowing ---------- */
 body.ss-ui .more-disclosure-body .more-row .row { flex-wrap: wrap; }
 body.ss-ui .more-disclosure-body .more-row .row .btn { flex: 1 1 100%; justify-content: center; }
+
+/* ============================================================
+   part 23 — design pass from the two references
+   (A = warm Kalm reference, B = pastel MindfulMe reference)
+   ============================================================ */
+
+/* --- from A2: greeting band with the first card overlapping it --- */
+body.ss-ui .home-band {
+  position: relative;
+  margin: -18px -16px 0;
+  padding: 22px 16px 30px;
+  background:
+    radial-gradient(120px 120px at 88% 10%, rgba(255, 255, 255, .55), transparent 70%),
+    linear-gradient(180deg, var(--ss-cream-deep), var(--ss-cream));
+  border-bottom-left-radius: 30px;
+  border-bottom-right-radius: 30px;
+}
+body.ss-ui .home-band::after {
+  content: ''; position: absolute; right: -26px; top: 6px;
+  width: 108px; height: 108px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #FFC79A, #F9A25F);
+  opacity: .5;
+}
+body.ss-ui .home-head { position: relative; z-index: 1; }
+body.ss-ui .home-greet {
+  font-size: .82rem; font-weight: 700; letter-spacing: .04em;
+  text-transform: uppercase; color: var(--ss-ink-2);
+}
+body.ss-ui .home-name { font-size: 1.85rem; line-height: 1.12; margin: 2px 0 0; }
+body.ss-ui .home-band + .hero { margin-top: -20px; }
+
+/* --- from B1/B3: search field as a soft pill, chips that scroll --- */
+body.ss-ui .home-search { background: #fff; box-shadow: 0 6px 16px rgba(180, 120, 90, .10); }
+body.ss-ui .cat-row {
+  display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none;
+  padding: 2px 2px 4px; scroll-snap-type: x proximity;
+}
+body.ss-ui .cat-row::-webkit-scrollbar { display: none; }
+body.ss-ui .cat-pill { flex: 0 0 auto; scroll-snap-align: start; }
+
+/* --- from A3: three stats in one card, split by hairlines --- */
+body.ss-ui .stat-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 0; background: #fff; border-radius: 20px; padding: 4px 0;
+  box-shadow: 0 6px 18px rgba(180, 120, 90, .08);
+}
+body.ss-ui .stat-card {
+  background: none; box-shadow: none; border-radius: 0;
+  padding: 12px 6px; text-align: center; border: 0;
+}
+body.ss-ui .stat-card + .stat-card { border-left: 1px solid var(--ss-line); }
+body.ss-ui .stat-card .stat-value { font-size: 1.22rem; font-weight: 800; }
+body.ss-ui .stat-card .stat-label { font-size: .68rem; letter-spacing: .02em; color: var(--ss-ink-2); }
+body.ss-ui .stat-grid .stat-card:nth-child(n+4) { display: none; }
+
+/* --- from B2: question screens carry a large headline --- */
+body.ss-ui .lw-kicker { font-size: .74rem; letter-spacing: .1em; text-transform: uppercase; }
+body.ss-ui .lesson-titles .t, body.ss-ui .lw-title { font-size: 1.3rem; line-height: 1.2; }
+body.ss-ui .sentence-ar { font-size: 1.16rem; line-height: 1.6; }
+
+/* --- from A1/B2: one clear primary action, secondary is text only --- */
+body.ss-ui .lw-actions .btn, body.ss-ui .lw-actions .btn-primary {
+  min-height: 54px; border-radius: 999px; font-size: 1.02rem; font-weight: 800;
+}
+body.ss-ui .lw-actions .btn-ghost, body.ss-ui .lw-actions .link-quiet {
+  background: none; box-shadow: none; color: var(--ss-ink-2);
+}
+
+/* --- from A1: mascot bleeds over the card edge on the result screen --- */
+body.ss-ui .done-card { position: relative; padding-top: 34px; }
+body.ss-ui .done-mascot {
+  position: absolute; top: -46px; left: 50%; transform: translateX(-50%);
+  filter: drop-shadow(0 10px 18px rgba(180, 90, 70, .18));
+}
+body.ss-ui .done-card .done-mascot svg { width: 96px; height: 96px; }
+
+/* --- from A2/B3: section headings get a short accent bar --- */
+body.ss-ui .section-head h2, body.ss-ui .section-head h3 {
+  position: relative; padding-left: 12px;
+}
+body.ss-ui .section-head h2::before, body.ss-ui .section-head h3::before {
+  content: ''; position: absolute; left: 0; top: .18em; bottom: .18em;
+  width: 4px; border-radius: 999px; background: var(--ss-red);
+}
+
+/* --- part 24: card hierarchy + tighter rhythm (from A2/A3) --- */
+body.ss-ui .hero {
+  background: #fff;
+  box-shadow: 0 10px 26px rgba(180, 120, 90, .12);
+  border-radius: 24px;
+}
+body.ss-ui .hero-kicker { color: var(--ss-red); letter-spacing: .08em; }
+body.ss-ui .hero h1 { font-size: 1.12rem; line-height: 1.35; color: var(--ss-ink); }
+
+/* hero numbers as one divided row, not floating pills */
+body.ss-ui .hero-stats {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 0;
+  background: var(--ss-cream); border-radius: 14px; padding: 6px 0;
+  width: 100%;
+}
+body.ss-ui .hero-stat {
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  background: none; box-shadow: none; border-radius: 0; padding: 6px 4px;
+  font-size: .72rem; color: var(--ss-ink-2); text-align: center; line-height: 1.25;
+}
+body.ss-ui .hero-stat + .hero-stat { border-left: 1px solid var(--ss-line); }
+body.ss-ui .hero-stat svg { width: 16px; height: 16px; color: var(--ss-red); }
+body.ss-ui .hero-grid { gap: 14px; }
+body.ss-ui .hero-actions .btn { min-height: 50px; border-radius: 999px; }
+
+/* path cards: title, one-line description, chips, progress — tight */
+body.ss-ui .path-card { padding: 18px 18px 16px; }
+body.ss-ui .path-card h3 { font-size: 1.06rem; margin: 0 0 4px; }
+body.ss-ui .path-desc {
+  margin: 0 0 10px; font-size: .84rem; line-height: 1.4;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+body.ss-ui .path-meta { margin-bottom: 10px; }
+body.ss-ui .path-card .section-icon { margin-bottom: 8px; }
+
+/* --- part 25: hero grid layout + path card rhythm --- */
+body.ss-ui .hero-grid {
+  display: grid; grid-template-columns: auto 1fr; gap: 12px 14px; align-items: center;
+}
+body.ss-ui .hero-actions { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 8px; }
+body.ss-ui .hero-stats { width: auto; }
+body.ss-ui .hero-stat { font-size: .7rem; }
+
+body.ss-ui .path-card h3 { margin: 0 0 2px !important; }
+body.ss-ui .path-desc { margin: 0 0 10px !important; }
+body.ss-ui .path-card .section-icon { margin: 0 0 8px !important; }
+body.ss-ui .path-card { padding: 16px 16px 14px !important; }
+
+/* --- part 26: hero stats read as a compact list beside the ring --- */
+body.ss-ui .hero-stats { grid-template-columns: 1fr; padding: 2px 0; }
+body.ss-ui .hero-stat {
+  flex-direction: row; align-items: center; justify-content: flex-start;
+  text-align: left; gap: 8px; padding: 7px 10px; font-size: .74rem;
+}
+body.ss-ui .hero-stat + .hero-stat { border-left: 0; border-top: 1px solid var(--ss-line); }
+body.ss-ui .hero-stat span { line-height: 1.2; }
+
+/* --- part 27: drop the stray blob, tighten path card bottom --- */
+body.ss-ui .home-band::after { display: none; }
+body.ss-ui .path-card { min-height: 0 !important; }
+body.ss-ui .path-card .progress, body.ss-ui .path-card .bar,
+body.ss-ui .path-card [class*="progress"] { margin-top: 4px !important; }
+body.ss-ui .path-card > :last-child { margin-bottom: 0 !important; }
+
+/* --- part 28: one primary action after an answer; word cards compact --- */
+body.ss-ui .card.is-checked .lw-actions .btn-ghost { display: none; }
+body.ss-ui .lw-actions { gap: 10px; }
+body.ss-ui .lw-footer-controls { display: flex; gap: 8px; justify-content: center; margin-top: 2px; }
+body.ss-ui .lw-footer-controls .btn {
+  background: none; box-shadow: none; border: 0;
+  color: var(--ss-ink-2); font-size: .82rem; font-weight: 700;
+  min-height: 34px; padding: 4px 8px; text-decoration: underline;
+  text-decoration-color: rgba(0,0,0,.15); text-underline-offset: 3px;
+}
+body.ss-ui .wc-card-grid { display: flex; flex-direction: column; gap: 8px; }
+body.ss-ui .wc-word-card {
+  display: grid; grid-template-columns: 1fr auto; align-items: center;
+  gap: 2px 10px; padding: 10px 12px; border-radius: 14px;
+  background: var(--ss-cream); box-shadow: none; text-align: left;
+}
+body.ss-ui .wc-word-card-head { display: flex; align-items: center; gap: 8px; }
+body.ss-ui .wc-word { font-size: 1.02rem; }
+body.ss-ui .wc-meaning { font-size: .84rem; color: var(--ss-ink-2); text-align: right; grid-row: 1; grid-column: 2; }
+body.ss-ui .wc-phonetic { font-size: .78rem; color: var(--ss-ink-3); text-align: left; }
+body.ss-ui .wc-word-card .wc-tag, body.ss-ui .wc-word-card [class*="tag"] { font-size: .7rem; }
+
+/* --- part 29: after an answer only Next remains in the action row --- */
+body.ss-ui .is-checked .card-actions .btn-ghost,
+body.ss-ui .is-checked .card-actions .btn-round,
+body.ss-ui .is-checked .card-actions .hint-btn { display: none; }
+body.ss-ui .is-checked .card-actions { justify-content: stretch; }
+body.ss-ui .is-checked .card-actions .btn-primary { flex: 1; }
+body.ss-ui .wc-word-card .wc-meaning { align-self: start; }
+
+/* --- part 30: result screen hierarchy --- */
+body.ss-ui .done-card .summary-score { color: var(--ss-red); font-size: 3.1rem; line-height: 1; letter-spacing: -.02em; font-weight: 800; margin-top: 6px; }
+body.ss-ui .done-card .summary-rows { margin-top: 14px; }
+body.ss-ui .done-card .summary-rows .row-between { border-top: 1px solid rgba(20,16,15,.07); padding: 10px 2px; font-size: .95rem; }
+body.ss-ui .done-card .summary-rows .row-between:first-child { border-top: 0; }
+body.ss-ui .done-card .summary-rows .row-between .muted { color: var(--ss-ink-2); font-size: .92rem; }
+body.ss-ui .done-card .summary-rows .row-between b { color: var(--ss-ink); font-weight: 700; font-size: .98rem; }
+body.ss-ui .done-card .card-actions .btn-ghost:last-child { background: transparent; box-shadow: none; color: var(--ss-ink-2); font-weight: 600; min-height: 44px; }
+body.ss-ui .done-card .motivation-line { color: var(--ss-ink-2); }
+body.ss-ui .done-card .summary-rows .row-between { border-bottom: 0; }
+body.ss-ui .done-card .card-actions a.btn { background: transparent; box-shadow: none; color: var(--ss-ink-2); font-weight: 600; min-height: 44px; }
+body.ss-ui .done-card .card-actions .btn:not(.btn-primary) { box-shadow: none; border: 1px solid rgba(20,16,15,.1); }
