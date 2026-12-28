@@ -384,16 +384,23 @@ export async function renderLessonPlayer(container, lessonId, opts = {}) {
     if (ex.type === 'listen-and-type') {
       card.append(el('div', { class: 'prompt-label', text: t(L, 'typeWhatYouHear') }));
       const audioRow = el('div', { class: 'audio-row' });
-      const listenBtn = el('button', { class: 'audio-main', 'aria-label': t(L, 'play'), title: t(L, 'play'), onclick: () => playAudio(ex.en) }, [icon('audio')]);
-      // Pause / resume toggle (web: speechSynthesis.pause; native: stop-at-word)
-      const pauseBtn = el('button', { class: 'audio-slow', 'aria-label': t(L, 'pause'), title: t(L, 'pause'), onclick: () => togglePause(pauseBtn) }, [icon('pause')]);
+      // One control per action: play/pause is a single toggle, then the
+      // word-by-word button, then the speed chip. No legend under the row.
+      const listenBtn = el('button', {
+        class: 'audio-main', 'aria-label': t(L, 'play'), title: t(L, 'play'),
+        onclick: () => {
+          const st = getAudioState() || {};
+          if (st.playing || st.paused) togglePause(listenBtn);
+          else playAudio(ex.en);
+        },
+      }, [icon('audio')]);
       const slowBtn = el('button', { class: 'audio-slow', 'aria-label': t(L, 'playSlow'), title: t(L, 'playSlow'), onclick: () => playSlowWordByWord(ex.en, slowBtn) }, [icon('turtle')]);
       // quick playback-speed cycle (slow → normal → fast)
       const speedBtn = el('button', {
         class: 'audio-slow audio-speed', 'aria-label': t(L, 'speedTitle'), title: t(L, 'speedTitle'),
         onclick: () => cycleSpeed(speedBtn),
       }, [icon('gauge'), el('span', { class: 'audio-speed-label', text: speedLabel() })]);
-      audioRow.append(listenBtn, pauseBtn, slowBtn, speedBtn);
+      audioRow.append(listenBtn, slowBtn, speedBtn);
       // mute toggle for the typing sound effects (correct / wrong tones)
       const fxLabel = (on) => t(L, on ? 'soundFxOn' : 'soundFxOff');
       const fxOn = getSettings().soundEffects !== false;
@@ -404,12 +411,12 @@ export async function renderLessonPlayer(container, lessonId, opts = {}) {
         onclick: () => {
           const next = getSettings().soundEffects === false; // muted → enable
           saveSettings({ soundEffects: next });
-          fxBtn.replaceChildren(icon(next ? 'audio' : 'volumeX'));
+          fxBtn.replaceChildren(icon(next ? 'waves' : 'volumeX'));
           fxBtn.setAttribute('aria-label', fxLabel(next));
           fxBtn.title = fxLabel(next);
           toast(fxLabel(next), 1400);
         },
-      }, [icon(fxOn ? 'audio' : 'volumeX')]);
+      }, [icon(fxOn ? 'waves' : 'volumeX')]);
       audioRow.append(fxBtn);
       if (!audioCapability) {
         // No voice yet. This is a LISTENING exercise: the English sentence is
@@ -442,7 +449,6 @@ export async function renderLessonPlayer(container, lessonId, opts = {}) {
         revealWrap.append(revealBtn);
         card.append(revealWrap);
       } else {
-        audioRow.append(el('span', { class: 'audio-caption', text: `${t(L, 'play')} · ${t(L, 'pause')} · ${t(L, 'playSlow')}` }));
         card.append(audioRow);
         // word-by-word progress dots light up while the turtle button reads
         card.append(el('div', { class: 'sww-dots', 'aria-hidden': 'true' }));
@@ -668,13 +674,15 @@ export async function renderLessonPlayer(container, lessonId, opts = {}) {
     return 1;
   }
   function speedLabel() {
-    return t(L, SPEEDS[speedIndex()].key);
+    // Compact and language-neutral: "1×", "0.65×", "1.3×". The old word
+    // labels were wider than the chip and clipped to "No…" on a phone.
+    return `${SPEEDS[speedIndex()].rate}×`;
   }
   function cycleSpeed(btn) {
     const next = (speedIndex() + 1) % SPEEDS.length;
     saveSettings({ rate: SPEEDS[next].rate });
     const labelEl = btn.querySelector('.audio-speed-label');
-    if (labelEl) labelEl.textContent = t(L, SPEEDS[next].key);
+    if (labelEl) labelEl.textContent = `${SPEEDS[next].rate}×`;
     toast(`${t(L, 'speedTitle')}: ${t(L, SPEEDS[next].key)}`, 1400);
     // replay the sentence at the new speed for instant feedback
     playAudio(exercises[idx].en);

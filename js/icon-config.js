@@ -32,6 +32,7 @@ export const ICONS = {
   clock: { type: 'svg', src: './assets/icons/icons.svg#clock' },
   bulb: { type: 'svg', src: './assets/icons/icons.svg#bulb' },
   turtle: { type: 'svg', src: './assets/icons/icons.svg#turtle' },
+  waves: { type: 'svg', src: './assets/icons/icons.svg#waves' },
   trophy: { type: 'svg', src: './assets/icons/icons.svg#trophy' },
   alert: { type: 'svg', src: './assets/icons/icons.svg#alert' },
   mail: { type: 'svg', src: './assets/icons/icons.svg#mail' },
