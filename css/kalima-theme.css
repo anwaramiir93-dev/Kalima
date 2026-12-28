@@ -302,3 +302,8 @@ html[lang="ar"] .brand-name, html[lang="ar"] h1, html[lang="ar"] h2, html[lang="
   padding-bottom: calc(var(--m8-nav-h, 4.6rem) + 2.2rem + env(safe-area-inset-bottom, 0px));
 }
 .lw-footer-controls, .card-actions { margin-bottom: .4rem; }
+
+/* The lesson head must scroll with the page: while it was sticky it stayed
+   pinned and printed the section label on top of the lesson title. */
+.player-head { position: static; top: auto; z-index: auto; }
+.card-actions { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
