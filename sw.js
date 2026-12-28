@@ -1,5 +1,5 @@
 /* ============================================================
-   LingoStep — sw.js (service worker)
+   كلمة (Kalima) — sw.js (service worker)
    Strategy:
    - App shell (HTML/CSS/JS core, icons, manifest): precached,
      refreshed with stale-while-revalidate.
@@ -12,8 +12,8 @@
    ============================================================ */
 
 const VERSION = 'v9.0.0-android';
-const SHELL_CACHE = `lingostep-shell-${VERSION}`;
-const LESSON_CACHE = `lingostep-lessons-${VERSION}`;
+const SHELL_CACHE = `kalima-shell-${VERSION}`;
+const LESSON_CACHE = `kalima-lessons-${VERSION}`;
 const KNOWN_CACHES = [SHELL_CACHE, LESSON_CACHE];
 
 const SHELL_ASSETS = [

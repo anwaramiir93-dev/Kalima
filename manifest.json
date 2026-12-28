@@ -1,7 +1,7 @@
 {
-  "name": "LingoStep — Learn English Step by Step",
-  "short_name": "LingoStep",
-  "id": "/LingoStep11/",
+  "name": "كلمة — Learn English Step by Step",
+  "short_name": "كلمة",
+  "id": "/Kalima/",
   "description": "Listen, build, and master English with 252 lessons across 11 sections, 14,000+ keyboard-free touch exercises, spaced revision and full offline support — in English and Arabic.",
   "start_url": "./",
   "scope": "./",
