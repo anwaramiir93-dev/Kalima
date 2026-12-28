@@ -57,6 +57,7 @@ let appRoot = null;
 let currentLang = 'en';
 
 const APP_VERSION = '9.0.0';
+const APP_BUILD = '2026.12.28';
 
 /* ---- UI refresh (v7): shared helpers for the redesigned home/courses ---- */
 const ACCENTS = ['blue', 'orange', 'purple', 'teal', 'green'];
@@ -1442,28 +1443,44 @@ async function viewMore(view) {
 
   /* ---------- profile card (real data) ---------- */
   const displayName = (s.userName || '').trim();
-  const profileCard = el('a', { class: 'card profile-card', href: '#/profile' }, [
-    el('span', { class: 'avatar-lg', 'aria-hidden': 'true' },
-      displayName ? [el('span', { text: displayName.charAt(0).toUpperCase() })] : [icon('user')]),
-    el('div', { class: 'grow' }, [
-      el('strong', { text: displayName || t(L, 'profileTitle') }),
-      el('span', { class: 'muted small', text: displayName ? t(L, 'moreGroupProfile') : t(L, 'namePlaceholder') }),
+  const initials = displayName
+    ? displayName.split(/\s+/).slice(0, 2).map((w) => w.charAt(0).toUpperCase()).join('')
+    : '';
+  const profileCard = el('a', { class: 'more-profile' + (displayName ? '' : ' is-empty'), href: '#/profile' }, [
+    el('span', { class: 'more-avatar', 'aria-hidden': 'true' },
+      displayName ? [el('span', { text: initials })] : [icon('user')]),
+    el('div', { class: 'more-profile-texts' }, [
+      el('strong', { text: displayName || t(L, 'profileSetUp') }),
+      el('span', { class: 'more-profile-sub', text: displayName ? t(L, 'profileEditHint') : t(L, 'profileSetUpSub') }),
     ]),
     icon('arrowRight'),
   ]);
 
-  /* ---------- flat hub: one line per destination ---------- */
-  const hubCard = el('div', { class: 'card more-hub' }, [
+  /* a titled group of rows — the native settings look */
+  const moreGroup = (titleKey, rows, cls = '') =>
+    el('section', { class: 'more-group' + (cls ? ' ' + cls : '') }, [
+      el('h3', { class: 'more-group-title', text: t(L, titleKey) }),
+      el('div', { class: 'more-group-card' }, rows),
+    ]);
+
+  /* ---------- rows, grouped like a native settings screen ---------- */
+  const learningGroup = moreGroup('moreSecLearning', [
     moreHubRow('book', 'vocabularyPractice', '#/vocabulary'),
     moreHubRow('review', 'reviewMode', '#/review'),
-    moreHubRow('chart', 'navProgress', '#/progress'),
-    moreHubRow('trophy', 'achievementsBadges', '#/achievements'),
     moreHubRow('headphones', 'listeningPractice', '#/dialogues'),
     moreHubRow('audio', 'pronunciationPractice', '#/audio'),
+    moreHubRow('grid', 'learningLevels', '#/sections'),
+  ]);
+
+  const progressGroup = moreGroup('moreSecProgress', [
+    moreHubRow('chart', 'navProgress', '#/progress'),
+    moreHubRow('stats', 'learningStats', '#/stats'),
+    moreHubRow('trophy', 'achievementsBadges', '#/achievements'),
+    moreHubRow('clock', 'learningHistory', '#/history'),
   ]);
 
   /* ---------- category 3: Application Settings ---------- */
-  const settingsCat = moreCategory('moreCatSettings', 'settings', [
+  const settingsRows = [
     moreLink('audio', 'audioSettings', 'audioSettingsDesc', '#/audio'),
     moreCtl('gauge', 'playbackSpeedRow', speedSel, 'playbackSpeedDesc'),
     moreCtl('bell', 'notificationSettings', notifToggle, 'notificationSettingsDesc'),
@@ -1472,45 +1489,80 @@ async function viewMore(view) {
     moreCtl('theme', 'fontSize', fontScaleSel),
     moreCtl('package', 'offlineContent', offlineBtn, 'offlineContentDesc'),
     moreCtl('review', 'backupSection', el('div', { class: 'row' }, [exportBtn, importBtn, importInput])),
-  ]);
+  ];
 
   /* ---------- learning preferences (existing, real) ---------- */
-  const prefsCat = moreCategory('moreGroupLearning', 'bulb', [
+  const prefsRows = [
     moreCtl('target', 'dailyGoalSetting', goalInput),
     moreCtl('language', 'showArabic', arabicToggle),
     moreCtl('pen', 'strictGrading', strictToggle),
     moreCtl('volumeX', 'soundEffects', soundFxToggle),
-  ]);
+  ];
 
-  /* ---------- category 4: Help & Information ---------- */
-  const helpCat = moreCategory('moreCatHelp', 'info', [
-    moreLink('info', 'howToUse', 'howToUseDesc', '#/help'),
-    moreLink('helpCircle', 'faqTitle', 'faqDesc', '#/faq'),
-    moreLink('user', 'profileTitle', 'moreGroupProfile', '#/profile'),
-  ]);
+  /* collapsed groups: summary row + body */
+  const moreDisclosure = (labelKey, iconName, rows) =>
+    el('details', { class: 'more-disclosure' }, [
+      el('summary', { class: 'more-hub-row more-summary' }, [
+        el('span', { class: 'more-icon', 'aria-hidden': 'true' }, [icon(iconName)]),
+        el('strong', { class: 'more-hub-label', text: t(L, labelKey) }),
+        icon('arrowRight'),
+      ]),
+      el('div', { class: 'more-disclosure-body more-list' }, rows),
+    ]);
 
-  const aboutCard = el('div', { class: 'card more-about' }, [
+  const settingsCat = moreDisclosure('moreCatSettings', 'settings', settingsRows);
+  const prefsCat = moreDisclosure('moreGroupLearning', 'bulb', prefsRows);
+
+  const aboutCard = el('details', { class: 'more-disclosure more-about-block' }, [
+    el('summary', { class: 'more-hub-row more-summary' }, [
+      el('span', { class: 'more-icon', 'aria-hidden': 'true' }, [icon('info')]),
+      el('strong', { class: 'more-hub-label', text: t(L, 'moreAboutTitle') }),
+      icon('arrowRight'),
+    ]),
+    el('div', { class: 'more-disclosure-body more-about' }, [
     el('p', { class: 'small muted more-note', text: t(L, 'aboutText') }),
     el('div', { class: 'row-between small more-about-meta' }, [
       el('span', { text: t(L, 'appVersionRow') }),
       el('span', { class: 'chip', text: `v${APP_VERSION}` }),
     ]),
     el('p', { class: 'small more-note', text: t(L, 'designedBy') }),
-    el('p', { class: 'small muted more-note', text: L === 'ar' ? 'تقدمك محفوظ على هذا الجهاز فقط — صدّر نسخة احتياطية من الإعدادات قبل تغيير الموبايل.' : 'Your progress is saved on this device only — export a backup from Settings before changing phones.' }),
+    el('p', { class: 'small muted more-note', text: L === 'ar' ? 'تقدمك محفوظ على هذا الجهاز بس — صدّر نسخة احتياطية قبل ما تغيّر الموبايل.' : 'Your progress is saved on this device only — export a backup from Settings before changing phones.' }),
+    ]),
+  ]);
+
+  const appGroup = moreGroup('moreSecApp', [
+    moreHubRow('info', 'howToUse', '#/help'),
+    moreHubRow('helpCircle', 'faqTitle', '#/faq'),
+  ]);
+
+  const accountGroup = moreGroup('moreSecAccount', [
+    settingsCat,
+    prefsCat,
+  ], 'more-group-account');
+
+  const foot = el('footer', { class: 'more-foot' }, [
+    el('p', { class: 'more-foot-meta' }, [
+      el('span', { text: 'SayStep' }),
+      el('span', { class: 'more-foot-dot', text: '·' }),
+      el('span', { text: `${t(L, 'appVersionRow')} ${APP_VERSION}` }),
+      el('span', { class: 'more-foot-dot', text: '·' }),
+      el('span', { text: `${t(L, 'appBuildRow')} ${APP_BUILD}` }),
+    ]),
+    el('p', { class: 'more-foot-line', text: L === 'ar' ? 'خطوة خطوة لحد ما تتكلم' : 'step by step, until you speak' }),
   ]);
 
   view.replaceChildren(
-    el('div', { class: 'page-head' }, [
+    el('div', { class: 'page-head more-head' }, [
       el('h2', { text: t(L, 'moreTitle') }),
-      el('p', { text: t(L, 'moreIntro') }),
     ]),
     profileCard,
-    hubCard,
-    settingsCat,
-    prefsCat,
-    helpCat,
+    learningGroup,
+    progressGroup,
+    accountGroup,
+    appGroup,
     aboutCard,
     el('div', { class: 'more-danger-zone' }, [clearBtn]),
+    foot,
   );
 }
 
