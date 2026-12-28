@@ -1,0 +1,69 @@
+/* Kalima — modern design layer (loaded last).
+   Contemporary refresh: glass header, soft gradient ambience,
+   elevated cards, pill bottom-nav, snappy entrances, strong
+   dark-mode contrast, and mobile anti-clipping guards. */
+
+:root{
+  --modern-grad:linear-gradient(135deg,#00a86b 0%,#008f59 45%,#d9a83f 130%);
+  --modern-ring:0 0 0 3px rgba(0,143,89,.22);
+}
+body{
+  background:
+    radial-gradient(900px 420px at 90% -10%,rgba(0,168,107,.12),transparent 60%),
+    radial-gradient(700px 380px at -10% 8%,rgba(217,168,63,.12),transparent 55%),
+    var(--bg);
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+/* Snappy entrances — no more blank-looking cards */
+.app-main>*{animation:kalima-in .18s ease-out both!important;animation-delay:0s!important}
+@keyframes kalima-in{from{opacity:.35;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+  .app-main>*{animation:none!important}
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
+}
+/* Glass header */
+.app-header{position:sticky;top:0;z-index:60;backdrop-filter:saturate(160%) blur(14px);-webkit-backdrop-filter:saturate(160%) blur(14px);background:color-mix(in srgb,var(--surface) 82%,transparent);border-bottom:1px solid var(--border)}
+.brand-name{font-weight:900;letter-spacing:.2px;background:var(--modern-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand-badge{border-radius:12px;box-shadow:var(--shadow-card)}
+.nav-link{border-radius:999px;padding:.45rem .8rem;transition:background .15s,color .15s}
+.nav-link[aria-current="page"]{background:var(--primary-tint);color:var(--primary-strong);font-weight:800}
+/* Cards & buttons */
+.card{border-radius:24px;border:1px solid var(--border);box-shadow:0 6px 24px rgba(20,40,30,.07)}
+@media(hover:hover){.card{transition:transform .16s ease,box-shadow .16s ease}.card:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(20,40,30,.11)}}
+.btn{border-radius:999px;font-weight:800;min-height:44px}
+.btn-primary{background:var(--modern-grad);border-color:transparent;color:#fff;box-shadow:0 8px 20px rgba(0,143,89,.30)}
+.btn:focus-visible,a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:none;box-shadow:var(--modern-ring)}
+.chip{border-radius:999px;font-weight:700}
+/* Hero / home */
+.hero,.home-hero{background:var(--modern-grad);color:#fff;border-radius:28px}
+.hero .muted,.home-hero .muted{color:rgba(255,255,255,.88)}
+/* Onboarding + 404 */
+.onboarding-card{border:2px solid var(--primary-soft);background:linear-gradient(160deg,var(--primary-tint),var(--surface) 65%);padding:1.1rem 1.2rem;margin-bottom:1rem}
+.onboarding-steps{margin:.6rem 0 1rem;padding-inline-start:1.3rem;line-height:1.9}
+.onboarding-actions{gap:.6rem;flex-wrap:wrap}
+.not-found-card{text-align:center;padding:2.4rem 1.4rem;max-width:520px;margin:2rem auto}
+.not-found-code{font-size:4rem;font-weight:900;background:var(--modern-grad);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}
+/* Toast: top, clear of the exercise and bottom nav, high contrast */
+.toast{position:fixed;top:calc(env(safe-area-inset-top,0px) + 14px);bottom:auto;inset-inline:0;margin-inline:auto;width:fit-content;max-width:min(92vw,480px);z-index:200;background:#10241c;color:#fff;border:1px solid rgba(255,255,255,.25);padding:.7rem 1.1rem;text-align:center}
+[data-theme="dark"] .toast{background:#f3efe9;color:#141210}
+/* Dark-mode contrast (search & inputs especially) */
+[data-theme="dark"]{--muted:#b8b2a8;--border:#3a3632}
+[data-theme="dark"] input,[data-theme="dark"] select,[data-theme="dark"] textarea{background:var(--surface-2);color:var(--text);border:1px solid var(--border-strong,var(--border))}
+input,select,textarea{border-radius:14px;min-height:44px}
+/* Mobile: no clipping, nothing hidden behind bottom nav */
+@media (max-width:639px){
+  .app-main{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}
+  .app-footer{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+  .mobile-bottom-nav{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));border-radius:24px;border:1px solid var(--border);box-shadow:0 14px 36px rgba(0,0,0,.18);background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+  .more-row,.setting-row{flex-wrap:wrap;gap:.5rem}
+  .more-row>* ,.setting-row>*{min-width:0}
+  .more-row .row{flex-wrap:wrap}
+  .btn{white-space:normal;text-align:center}
+  select.select-pill{max-width:46vw;text-overflow:ellipsis}
+  h1{font-size:1.55rem}h2{font-size:1.25rem}
+}
+@media (max-width:380px){
+  .brand-name{font-size:1.05rem}
+  .mobile-nav-label{font-size:.68rem}
+  .card{border-radius:20px}
+}
