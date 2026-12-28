@@ -31,7 +31,7 @@ export const LEVELS = Object.freeze([
     ar: 'مبتدئ',
     descEn: 'Your first sentences: greet, introduce yourself, count, ask.',
     descAr: 'أول جمل ليك: سلّم، عرّف نفسك، عدّ، واسأل.',
-    sections: ['foundations'],
+    sections: ['numbers-time', 'family-basics', 'shopping-basics', 'getting-around', 'foundations'],
   },
   {
     id: 'elementary',
@@ -40,6 +40,7 @@ export const LEVELS = Object.freeze([
     descEn: 'Everyday life: home, food, shopping, travel, people, health.',
     descAr: 'الحياة اليومية: البيت، الأكل، التسوق، السفر، الناس، الصحة.',
     sections: [
+      'everyday-sentences',
       'daily-life', 'home-family', 'food-services',
       'travel', 'social-communication', 'health-emergency',
     ],
@@ -50,7 +51,10 @@ export const LEVELS = Object.freeze([
     ar: 'متوسط',
     descEn: 'Work, study, rights and the specialist English around them.',
     descAr: 'الشغل والدراسة والحقوق والإنجليزي المتخصص اللي حواليهم.',
-    sections: ['work-money', 'education-digital', 'complex-rights', 'specialized'],
+    sections: [
+      'work-money', 'education-digital', 'data-analysis',
+      'articles-posts', 'complex-rights', 'specialized',
+    ],
   },
 ]);
 

@@ -33,6 +33,13 @@ import {
 import { getDoneGroupIds, getAnsweredByGroup, groupAnswered } from './group-progress.js';
 
 const SECTIONS_META = [
+  { id: 'numbers-time', icon: 'basics', en: 'Numbers and Time', ar: 'الأرقام والوقت', descEn: 'Count, tell the time, and say days, months and dates.', descAr: 'عدّ، قول الساعة، وقول الأيام والشهور والتواريخ.' },
+  { id: 'family-basics', icon: 'home', en: 'Family and Home', ar: 'العيلة والبيت', descEn: 'Talk about your family, your rooms and the work you do at home.', descAr: 'اتكلم عن عيلتك وأوضك والشغل اللي بتعمله في البيت.' },
+  { id: 'shopping-basics', icon: 'package', en: 'Shopping Basics', ar: 'أساسيات التسوق', descEn: 'Ask for things, ask prices, pay, and say what is wrong.', descAr: 'اطلب حاجات، اسأل عن الأسعار، ادفع، وقول إيه الغلط.' },
+  { id: 'getting-around', icon: 'compass', en: 'Getting Around', ar: 'التنقل', descEn: 'Ask where, follow directions, and take the bus, metro or taxi.', descAr: 'اسأل عن المكان، اتبع الاتجاهات، واركب الأتوبيس أو المترو أو التاكسي.' },
+  { id: 'everyday-sentences', icon: 'conversation', en: 'Everyday Sentences', ar: 'جمل كل يوم', descEn: 'The short sentences you use every day, from morning to good night.', descAr: 'الجمل القصيرة اللي بتستخدمها كل يوم، من الصبح لحد تصبح على خير.' },
+  { id: 'data-analysis', icon: 'chart', en: 'Data Analysis', ar: 'تحليل البيانات', descEn: 'Real data English: columns, filters, averages, charts and reporting a result.', descAr: 'إنجليزي شغل الداتا: أعمدة، فلاتر، متوسطات، رسوم، وتقرير نتيجة.' },
+  { id: 'articles-posts', icon: 'monitor', en: 'Articles and Posts', ar: 'المقالات والبوستات', descEn: 'How English is written in articles, posts and captions.', descAr: 'إنجليزي الكتابة في المقالات والبوستات والتعليقات.' },
   { id: 'foundations', icon: 'basics', en: 'Foundations & Core Communication', ar: 'التأسيس والتواصل الأساسي', descEn: 'Greetings, self-introduction, pronouns, numbers, question words, first sentences, pronunciation inside words', descAr: 'التحيات، التعريف بالنفس، الضمائر، الأرقام، أدوات الاستفهام، أولى الجمل، النطق داخل الكلمات والجمل' },
   { id: 'daily-life', icon: 'sun', en: 'Simple Daily Life', ar: 'الحياة اليومية البسيطة', descEn: 'Routines, time, polite requests, phone calls, descriptions, feelings, directions, cafés and transport', descAr: 'الروتين، الوقت، الطلبات المهذبة، المكالمات، الوصف، المشاعر، الاتجاهات، المقهى والمواصلات' },
   { id: 'home-family', icon: 'home', en: 'Home & Family', ar: 'المنزل والأسرة', descEn: 'Family ties, rooms, cleaning, cooking, groceries, repairs, guests, neighbors, bills and home safety', descAr: 'الأقارب، الغرف، التنظيف، الطبخ، البقالة، الإصلاحات، الضيوف، الجيران، الفواتير والسلامة' },
