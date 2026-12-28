@@ -1,8 +1,8 @@
 /* ============================================================
-   كلمة (Kalima) — visual identity layer
+   SayStep — visual identity layer
    Loaded after the base stylesheets: it re-tints the existing design
    tokens and polishes a few surfaces. No layout or behaviour changes.
-   Warm paper background, indigo primary, teal accent.
+   Warm paper background, SayStep green primary, gold accent.
    ============================================================ */
 
 :root {
@@ -19,27 +19,27 @@
   --text: #1c1b1a;
   --muted: #6b6660;
 
-  --primary: #4f46e5;
-  --primary-strong: #4338ca;
-  --primary-deep: #312e81;
-  --primary-soft: #c7c4f8;
-  --primary-tint: #eeedfd;
-  --focus-ring: #4f46e5;
+  --primary: #008f59;
+  --primary-strong: #00714a;
+  --primary-deep: #054a33;
+  --primary-soft: #a6d8c4;
+  --primary-tint: #e7f4ee;
+  --focus-ring: #008f59;
 
-  --mint: #eefaf7;
-  --blue-soft: #c7c4f8;
-  --blue-tint: #eeedfd;
-  --pink-soft: #f6d8c2;
-  --pink-tint: #fdf1e8;
+  --mint: #eaf6f0;
+  --blue-soft: #a6d8c4;
+  --blue-tint: #e7f4ee;
+  --pink-soft: #f0d8a6;
+  --pink-tint: #fbf3de;
   --yellow-soft: #f6dca4;
   --yellow-tint: #fdf6e6;
 
-  --purple: #7c6cf0;
-  --purple-strong: #5b4bd6;
-  --purple-tint: #eeebfd;
-  --turquoise: #2fb3a6;
-  --turquoise-strong: #0f9d8f;
-  --turquoise-tint: #e6f7f5;
+  --purple: #c9932f;
+  --purple-strong: #a97a1f;
+  --purple-tint: #fbf0d8;
+  --turquoise: #d9a83f;
+  --turquoise-strong: #b8862a;
+  --turquoise-tint: #fbf2dd;
 
   --success: #2f9e6e;
   --success-strong: #227a54;
@@ -59,17 +59,17 @@
   --lw-success: #2f9e6e;
   --lw-danger: #d65b5b;
 
-  --accent-teal: #0f9d8f;
-  --accent-pink: #7c6cf0;
-  --accent-gold: #c97b12;
-  --level-tint: #eeedfd;
+  --accent-teal: #008f59;
+  --accent-pink: #c9932f;
+  --accent-gold: #b8862a;
+  --level-tint: #e7f4ee;
 
-  --toast-bg: #241f1c;
+  --toast-bg: #10241c;
   --shadow-sm: 0 1px 2px rgba(28, 27, 26, .06);
-  --shadow-card: 0 10px 30px rgba(79, 70, 229, .10);
+  --shadow-card: 0 10px 30px rgba(0, 143, 89, .12);
   --shadow: 0 18px 44px rgba(28, 27, 26, .14);
-  --header-grad: linear-gradient(180deg, #ffffff 0%, #fdfcfb 100%);
-  --hero-grad: linear-gradient(135deg, #6d64f2 0%, #4f46e5 55%, #0f9d8f 100%);
+  --header-grad: linear-gradient(180deg, #ffffff 0%, #fbfdfb 100%);
+  --hero-grad: linear-gradient(135deg, #14a06b 0%, #008f59 55%, #d9a83f 100%);
   --nav-bg: #ffffff;
 }
 
@@ -83,20 +83,20 @@
   --text: #f3efe9;
   --muted: #a89f95;
 
-  --primary: #8b85f5;
-  --primary-strong: #a49ef8;
-  --primary-deep: #c9c5fb;
-  --primary-soft: #3a3580;
-  --primary-tint: #201d3d;
-  --focus-ring: #8b85f5;
+  --primary: #4ccb9a;
+  --primary-strong: #7adcb2;
+  --primary-deep: #b6f0d5;
+  --primary-soft: #1d5b45;
+  --primary-tint: #0f2f24;
+  --focus-ring: #4ccb9a;
 
   --surface-2: #242120;
-  --blue-soft: #4a4499;
-  --blue-tint: #201d3d;
-  --purple: #8b85f5;
-  --purple-tint: #221f42;
-  --turquoise: #35c2b3;
-  --turquoise-tint: #14302d;
+  --blue-soft: #1d5b45;
+  --blue-tint: #0f2f24;
+  --purple: #e0b45c;
+  --purple-tint: #33280f;
+  --turquoise: #5fd3b4;
+  --turquoise-tint: #102e26;
 
   --success: #4fbd88;
   --success-tint: #142e22;
@@ -104,11 +104,11 @@
   --warn-tint: #2e2413;
   --danger: #ef7d7d;
   --danger-tint: #2f1a1a;
-  --level-tint: #201d3d;
+  --level-tint: #0f2f24;
 
   --toast-bg: #f3efe9;
   --header-grad: linear-gradient(180deg, #1c1a19 0%, #191716 100%);
-  --hero-grad: linear-gradient(135deg, #6d64f2 0%, #4f46e5 55%, #0f9d8f 100%);
+  --hero-grad: linear-gradient(135deg, #14a06b 0%, #008f59 55%, #d9a83f 100%);
   --nav-bg: #1c1a19;
 }
 
@@ -178,7 +178,7 @@ html[lang="ar"] .brand-name, html[lang="ar"] h1, html[lang="ar"] h2, html[lang="
 
 /* 320-360px: five bottom-bar labels cannot fit at .6rem; step down instead
    of letting "Vocabulary" truncate to "Vocabu...". */
-@media (max-width: 360px) {
+@media (max-width: 400px) {
   .mobile-bottom-nav { width: min(97vw, 520px); padding-left: .3rem; padding-right: .3rem; }
   .mobile-nav-link { padding: .45rem .08rem; gap: .12rem; }
   .mobile-nav-link .mobile-nav-icon { width: 20px; height: 20px; }
