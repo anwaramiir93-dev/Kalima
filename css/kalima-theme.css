@@ -116,12 +116,19 @@
 body { background: var(--bg); }
 
 .app-header {
-  background: var(--header-grad);
+  background: var(--surface);          /* solid: nothing shows through */
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
   border-bottom: 1px solid var(--border);
   box-shadow: none;
   min-height: 68px;
   overflow: visible;
+  z-index: 70;                          /* above cards and the bottom bar */
 }
+
+/* Anchor jumps and focused inputs must not hide under the sticky header. */
+html { scroll-padding-top: 84px; }
+.lesson-card, .card { scroll-margin-top: 84px; }
 .header-inner { min-height: 66px; align-items: center; }
 .brand-name { font-weight: 800; }
 .brand-badge { border: 0; border-radius: 11px; background: transparent; box-shadow: 0 4px 14px rgba(79, 70, 229, .22); }
@@ -184,3 +191,8 @@ html[lang="ar"] .brand-name, html[lang="ar"] h1, html[lang="ar"] h2, html[lang="
   .mobile-nav-link .mobile-nav-icon { width: 20px; height: 20px; }
   .mobile-nav-label { font-size: .54rem; letter-spacing: -.01em; }
 }
+
+/* Audio row: four actions, one control each, centred and never clipped. */
+.audio-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .55rem; }
+.audio-speed { white-space: nowrap; padding-inline: .7rem; min-width: 66px; justify-content: center; }
+.audio-speed-label { white-space: nowrap; }
