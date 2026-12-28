@@ -1,0 +1,309 @@
+/* ============================================================
+   SayStep — visual identity layer
+   Loaded after the base stylesheets: it re-tints the existing design
+   tokens and polishes a few surfaces. No layout or behaviour changes.
+   Warm paper background, SayStep green primary, gold accent.
+   ============================================================ */
+
+:root {
+  --radius: 24px;
+  --radius-lg: 32px;
+  --radius-sm: 18px;
+
+  --bg: #f6f5f2;
+  --surface: #ffffff;
+  --surface-2: #f1efea;
+  --surface-blur: rgba(255, 255, 255, .94);
+  --border: #e7e3da;
+  --border-strong: #d8d2c6;
+  --text: #1c1b1a;
+  --muted: #6b6660;
+
+  --primary: #008f59;
+  --primary-strong: #00714a;
+  --primary-deep: #054a33;
+  --primary-soft: #a6d8c4;
+  --primary-tint: #e7f4ee;
+  --focus-ring: #008f59;
+
+  --mint: #eaf6f0;
+  --blue-soft: #a6d8c4;
+  --blue-tint: #e7f4ee;
+  --pink-soft: #f0d8a6;
+  --pink-tint: #fbf3de;
+  --yellow-soft: #f6dca4;
+  --yellow-tint: #fdf6e6;
+
+  --purple: #c9932f;
+  --purple-strong: #a97a1f;
+  --purple-tint: #fbf0d8;
+  --turquoise: #d9a83f;
+  --turquoise-strong: #b8862a;
+  --turquoise-tint: #fbf2dd;
+
+  --success: #2f9e6e;
+  --success-strong: #227a54;
+  --success-tint: #e8f7f0;
+  --success-border: #bfe6d4;
+
+  --warn: #c97b12;
+  --warn-strong: #a5620a;
+  --warn-tint: #fdf2df;
+  --warn-border: #f2d8ab;
+
+  --danger: #d65b5b;
+  --danger-strong: #b84444;
+  --danger-tint: #fdecec;
+  --danger-border: #f3cccc;
+
+  --lw-success: #2f9e6e;
+  --lw-danger: #d65b5b;
+
+  --accent-teal: #008f59;
+  --accent-pink: #c9932f;
+  --accent-gold: #b8862a;
+  --level-tint: #e7f4ee;
+
+  --toast-bg: #10241c;
+  --shadow-sm: 0 1px 2px rgba(28, 27, 26, .06);
+  --shadow-card: 0 10px 30px rgba(0, 143, 89, .12);
+  --shadow: 0 18px 44px rgba(28, 27, 26, .14);
+  --header-grad: linear-gradient(180deg, #ffffff 0%, #fbfdfb 100%);
+  --hero-grad: linear-gradient(135deg, #14a06b 0%, #008f59 55%, #d9a83f 100%);
+  --nav-bg: #ffffff;
+}
+
+[data-theme="dark"] {
+  --bg: #131211;
+  --surface: #1c1a19;
+  --surface-2: #242120;
+  --surface-blur: rgba(19, 18, 17, .94);
+  --border: #302c2a;
+  --border-strong: #3d3835;
+  --text: #f3efe9;
+  --muted: #a89f95;
+
+  --primary: #4ccb9a;
+  --primary-strong: #7adcb2;
+  --primary-deep: #b6f0d5;
+  --primary-soft: #1d5b45;
+  --primary-tint: #0f2f24;
+  --focus-ring: #4ccb9a;
+
+  --surface-2: #242120;
+  --blue-soft: #1d5b45;
+  --blue-tint: #0f2f24;
+  --purple: #e0b45c;
+  --purple-tint: #33280f;
+  --turquoise: #5fd3b4;
+  --turquoise-tint: #102e26;
+
+  --success: #4fbd88;
+  --success-tint: #142e22;
+  --warn: #e0a44b;
+  --warn-tint: #2e2413;
+  --danger: #ef7d7d;
+  --danger-tint: #2f1a1a;
+  --level-tint: #0f2f24;
+
+  --toast-bg: #f3efe9;
+  --header-grad: linear-gradient(180deg, #1c1a19 0%, #191716 100%);
+  --hero-grad: linear-gradient(135deg, #14a06b 0%, #008f59 55%, #d9a83f 100%);
+  --nav-bg: #1c1a19;
+}
+
+/* --- surfaces & chrome ------------------------------------------------ */
+body { background: var(--bg); }
+
+.app-header {
+  background: var(--surface);          /* solid: nothing shows through */
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom: 1px solid var(--border);
+  box-shadow: none;
+  min-height: 68px;
+  overflow: visible;
+  z-index: 70;                          /* above cards and the bottom bar */
+}
+
+/* Anchor jumps and focused inputs must not hide under the sticky header. */
+html { scroll-padding-top: 84px; }
+.lesson-card, .card { scroll-margin-top: 84px; }
+.header-inner { min-height: 66px; align-items: center; }
+.brand-name { font-weight: 800; }
+.brand-badge { border: 0; border-radius: 11px; background: transparent; box-shadow: 0 4px 14px rgba(79, 70, 229, .22); }
+
+.main-nav a, .mobile-nav-link {
+  border-radius: 999px;
+  font-weight: 700;
+}
+.main-nav a.is-active, .mobile-nav-link.is-active {
+  background: var(--primary-tint);
+  color: var(--primary-strong);
+}
+
+.card, .section-card, .lesson-row, .stat-card, .qa-card {
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+}
+
+.btn, .primary-btn {
+  border-radius: 16px;
+  font-weight: 800;
+  letter-spacing: -.005em;
+}
+.btn-primary, .primary-btn { box-shadow: 0 10px 24px rgba(79, 70, 229, .26); }
+
+/* Arabic script must never get negative letter-spacing: it breaks joins. */
+html[lang="en"] h1, html[lang="en"] h2, html[lang="en"] h3 { letter-spacing: -.015em; }
+
+/* lesson HUD + prompt */
+.lw-session-hud { border-radius: 20px; border-color: var(--border); }
+.ex-counter, .prompt-label { letter-spacing: .04em; }
+html[lang="ar"] .brand-name, html[lang="ar"] h1, html[lang="ar"] h2, html[lang="ar"] h3 { letter-spacing: normal; }
+
+/* mobile bottom bar */
+.mobile-nav {
+  background: var(--nav-bg);
+  border-top: 1px solid var(--border);
+  box-shadow: 0 -8px 24px rgba(28, 27, 26, .06);
+}
+
+/* Wordmark: a gradient-clipped text box clips Arabic ascenders, so the
+   brand is set in solid ink with normal spacing and a roomy line box. */
+.brand-name {
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: var(--primary-strong);
+  letter-spacing: normal;
+  line-height: 1.5;
+  padding-block: 2px;
+}
+[data-theme="dark"] .brand-name { color: var(--primary); }
+
+/* 320-360px: five bottom-bar labels cannot fit at .6rem; step down instead
+   of letting "Vocabulary" truncate to "Vocabu...". */
+@media (max-width: 400px) {
+  .mobile-bottom-nav { width: min(97vw, 520px); padding-left: .3rem; padding-right: .3rem; }
+  .mobile-nav-link { padding: .45rem .08rem; gap: .12rem; }
+  .mobile-nav-link .mobile-nav-icon { width: 20px; height: 20px; }
+  .mobile-nav-label { font-size: .54rem; letter-spacing: -.01em; }
+}
+
+/* Audio row: four actions, one control each, centred and never clipped. */
+.audio-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .55rem; }
+.audio-speed { white-space: nowrap; padding-inline: .7rem; min-width: 66px; justify-content: center; }
+.audio-speed-label { white-space: nowrap; }
+
+/* ============================================================
+   Declutter: fewer borders, fewer repeats, more air.
+   The lesson screen keeps the audio, the Arabic, the slots and
+   one check button; everything else steps back.
+   ============================================================ */
+.lw-session-hud {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+  gap: 1.1rem;
+  justify-content: flex-start;
+}
+.lw-hud-item { background: transparent; border: 0; box-shadow: none; padding: 0; }
+.lw-hud-item span { font-size: .66rem; letter-spacing: .06em; text-transform: uppercase; }
+.lw-hud-item strong { font-size: .95rem; }
+
+/* the counter already sits above the card: do not print it twice */
+.sentence-head .sc-num { display: none; }
+.sentence-head { min-height: 0; margin-bottom: .2rem; }
+
+.sentence-card {
+  box-shadow: none;
+  border-color: transparent;
+  background: var(--surface);
+  padding-block: 1.15rem;
+}
+.sentence-card > * + * { margin-top: 1.05rem; }
+
+.chip { box-shadow: none; border-color: transparent; background: var(--surface-2); font-weight: 700; }
+
+/* bottom controls: Check stays the only loud button, the rest go quiet */
+.lw-footer-controls { border-top: 0; padding-top: 0; gap: .4rem; justify-content: flex-start; }
+.lw-footer-controls .btn { flex: 0 0 auto; }
+.lw-footer-controls .btn:not(.btn-primary) {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  box-shadow: none;
+  font-weight: 700;
+}
+
+/* --- home screen: one quiet filter row, no card shadows ---------------- */
+.quick-actions { gap: .5rem; }
+.qa-card {
+  box-shadow: none;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+.qa-card .qa-icon { box-shadow: none; }
+
+.path-card, .section-card, .card, .stat-card {
+  box-shadow: none;
+  border: 1px solid var(--border);
+}
+
+.filter-chip {
+  box-shadow: none;
+  border: 1px solid transparent;
+  background: var(--surface-2);
+  font-weight: 700;
+  padding: .45rem .8rem;
+}
+.filter-chip[aria-pressed="true"], .filter-chip.is-active {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+.home-head, .hero { box-shadow: none; }
+
+/* home: one row of small filters, and the Sections tab already covers "View all" */
+.course-filters { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: .4rem; scrollbar-width: none; padding-bottom: .1rem; margin-bottom: .9rem; }
+.course-filters::-webkit-scrollbar { display: none; }
+.course-filters .filter-chip {
+  padding: .4rem .7rem;
+  font-size: .82rem;
+  white-space: nowrap;
+  background: var(--surface-2);
+  border: 1px solid transparent;
+  box-shadow: none;
+  flex: 0 0 auto;
+}
+.course-filters .filter-chip[aria-pressed="true"] {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+  box-shadow: none;
+}
+.path-card .chip:nth-of-type(2) { display: none; }  /* one metadata line per path */
+
+/* ============================================================
+   Lesson screen: nothing overlaps, nothing hides under the bars.
+   - the header no longer floats over the content, so a scrolled
+     page can never show two texts on top of each other
+   - the answer area keeps clear space for the bottom navigation
+   ============================================================ */
+.app-header {
+  position: static;
+  top: auto;
+}
+#view {
+  padding-bottom: calc(var(--m8-nav-h, 4.6rem) + 2.2rem + env(safe-area-inset-bottom, 0px));
+}
+.lw-footer-controls, .card-actions { margin-bottom: .4rem; }
+
+/* The lesson head must scroll with the page: while it was sticky it stayed
+   pinned and printed the section label on top of the lesson title. */
+.player-head { position: static; top: auto; z-index: auto; }
+.card-actions { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
