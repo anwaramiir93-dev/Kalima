@@ -26,6 +26,11 @@ import { renderPlacementView } from './placement-view.js';
 import { confirmDialog } from './lesson-engine.js';
 import { isNativeApp, initStatusBar, initBackButton, initLifecyclePause, hideSplash, setDailyReminder, exitApp } from './native.js';
 import { getAttemptSummary } from './progress.js';
+import {
+  LEVELS, getLevel, groupsForLesson, flattenGroups, buildTree,
+  isUnlocked, groupStatus, continueTarget, groupProgressLabel, windowGroups,
+} from './curriculum.js';
+import { getDoneGroupIds, getAnsweredByGroup, groupAnswered } from './group-progress.js';
 
 const SECTIONS_META = [
   { id: 'foundations', icon: 'basics', en: 'Foundations & Core Communication', ar: 'التأسيس والتواصل الأساسي', descEn: 'Greetings, self-introduction, pronouns, numbers, question words, first sentences, pronunciation inside words', descAr: 'التحيات، التعريف بالنفس، الضمائر، الأرقام، أدوات الاستفهام، أولى الجمل، النطق داخل الكلمات والجمل' },
@@ -182,7 +187,7 @@ function mobileNavLink(labelKey, href, routeName, iconName) {
 
 function updateNavState(routeName) {
   // Desktop header links highlight per exact destination group.
-  const desktopMap = { home: 'home', sections: 'sections', section: 'sections', lesson: 'sections', vocabulary: 'vocabulary', dialogues: 'vocabulary', 'dialogue-practice': 'vocabulary', progress: 'progress', stats: 'progress', review: 'progress', achievements: 'progress', settings: 'more', more: 'more', profile: 'more', audio: 'more', help: 'more', faq: 'more', history: 'progress', placement: 'home' };
+  const desktopMap = { home: 'home', sections: 'sections', level: 'sections', section: 'sections', group: 'sections', lesson: 'sections', vocabulary: 'vocabulary', dialogues: 'vocabulary', 'dialogue-practice': 'vocabulary', progress: 'progress', stats: 'progress', review: 'progress', achievements: 'progress', settings: 'more', more: 'more', profile: 'more', audio: 'more', help: 'more', faq: 'more', history: 'progress', placement: 'home' };
   document.querySelectorAll('.nav-link').forEach((a) => {
     if (a.dataset.route === desktopMap[routeName]) a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');
@@ -190,7 +195,7 @@ function updateNavState(routeName) {
 
   // Mobile bar destinations; review/achievements live under Progress,
   // dialogues under Vocabulary, everything secondary under More.
-  const mobileMap = { home: 'home', review: 'progress', sections: 'sections', section: 'sections', lesson: 'sections', vocabulary: 'vocabulary', dialogues: 'vocabulary', 'dialogue-practice': 'vocabulary', progress: 'progress', stats: 'progress', achievements: 'progress', settings: 'more', more: 'more', profile: 'more', audio: 'more', help: 'more', faq: 'more', history: 'progress', placement: 'home' };
+  const mobileMap = { home: 'home', review: 'progress', sections: 'sections', level: 'sections', section: 'sections', group: 'sections', lesson: 'sections', vocabulary: 'vocabulary', dialogues: 'vocabulary', 'dialogue-practice': 'vocabulary', progress: 'progress', stats: 'progress', achievements: 'progress', settings: 'more', more: 'more', profile: 'more', audio: 'more', help: 'more', faq: 'more', history: 'progress', placement: 'home' };
   const target = mobileMap[routeName] || '';
   [...document.querySelectorAll('.mobile-nav-link')].forEach((a) => {
     const active = a.dataset.route === target;
@@ -223,8 +228,10 @@ async function handleRoute(route) {
 
   try {
     if (route.name === 'home') return await viewDashboard(view);
-    if (route.name === 'sections') return await viewSections(view);
+    if (route.name === 'sections') return await viewLevels(view);
+    if (route.name === 'level') return await viewLevel(view, route.params[0]);
     if (route.name === 'section') return await viewSection(view, route.params[0]);
+    if (route.name === 'group') return await viewGroup(view, route.params[0], route.params[1]);
     if (route.name === 'lesson') return await viewLesson(view, route.params[0]);
     if (route.name === 'vocabulary') return await viewVocabulary(view);
     if (route.name === 'dialogues') return await renderBookDialoguesView(view, route.params, currentLang);
@@ -272,6 +279,8 @@ async function viewDashboard(view) {
   const [overview, today, states, due, totalXp] = await Promise.all([
     getOverview(), getToday(), getAllLessonStates(), dueCount(), getTotalXp(),
   ]);
+  // "continue where you stopped" points at the first open group in the tree
+  const continueHrefValue = await continueHref();
   const settings = getSettings();
 
   const goalPct = pct(today.count, settings.dailyGoal);
@@ -437,8 +446,8 @@ async function viewDashboard(view) {
       }, [el('div', { class: 'goal-ring-inner', text: `${Math.min(100, goalPct)}%` })]),
       heroStats,
       el('div', { class: 'hero-actions' }, [
-        overview.lastLessonId
-          ? el('a', { class: 'btn', href: `#/lesson/${overview.lastLessonId}` }, [iconLabel('play', t(L, 'continueWhere'))])
+        continueHrefValue
+          ? el('a', { class: 'btn', href: continueHrefValue }, [iconLabel('play', t(L, 'continueWhere'))])
           : el('a', { class: 'btn', href: `#/section/foundations` }, [iconLabel('play', t(L, 'startNow'))]),
         el('a', { class: 'btn btn-ghost', href: '#/review' }, [iconLabel('review', t(L, 'quickReview'))]),
       ]),
@@ -669,7 +678,7 @@ async function viewSections(view) {
     .map((meta) => ({ meta, list: manifest.filter((l) => l.section === meta.id) }))
     .find(({ list }) => list.some((l) => !states[l.id]?.completed));
   const bannerHref = overview.lastLessonId
-    ? `#/lesson/${overview.lastLessonId}`
+    ? await continueHref()
     : (firstOpenSection ? `#/section/${firstOpenSection.meta.id}` : '#/');
 
   const banner = el('section', { class: 'promo-banner', 'aria-label': t(L, 'uiBannerTitle') }, [
@@ -687,54 +696,231 @@ async function viewSections(view) {
    Section view
    ============================================================ */
 
+/* ============================================================
+   Curriculum: level → section → group  (v17)
+
+   The tree is built from the manifest at render time, never stored,
+   so it always matches the lessons the app can actually load. Only a
+   window of group rows is rendered at once: a section can hold
+   hundreds of groups and the page must stay light on a phone.
+   ============================================================ */
+
+const LEVEL_ICONS = { beginner: 'basics', elementary: 'sun', intermediate: 'chart' };
+const LEVEL_ACCENTS = { beginner: 'green', elementary: 'blue', intermediate: 'purple' };
+const GROUP_WINDOW = 30;
+
+function groupLabel(group, lang) {
+  return lang === 'ar' ? `مجموعة ${group.index}` : `group ${group.index}`;
+}
+
+function lessonById(manifest, id) {
+  return manifest.find((l) => l.id === id) || null;
+}
+
+/** Where "continue" points, as a hash link. */
+async function continueHref() {
+  const manifest = getManifest();
+  const groups = flattenGroups(manifest);
+  const done = await getDoneGroupIds();
+  const target = continueTarget(groups, done);
+  if (!target) return '#/sections';
+  return `#/group/${target.lessonId}/${target.index}`;
+}
+
+async function viewLevels(view) {
+  loading(view);
+  docTitle('navSections');
+  const L = currentLang;
+  const manifest = getManifest();
+  const groups = flattenGroups(manifest);
+  const done = await getDoneGroupIds();
+  const tree = buildTree(manifest);
+  const target = continueTarget(groups, done);
+
+  const toolbar = el('div', { class: 'page-toolbar' }, [
+    el('a', { class: 'btn btn-round', href: '#/', 'aria-label': t(L, 'uiBack') }, [icon('arrowLeft')]),
+    el('div', { class: 'pt-titles' }, [
+      el('h2', { text: L === 'ar' ? 'المنهج' : 'Your path' }),
+      el('p', { class: 'pt-sub', text: L === 'ar' ? 'تلات مستويات، من أول جملة لحد الشغل' : 'Three levels, from your first sentence to work English' }),
+    ]),
+  ]);
+
+  const cards = tree.map((level) => {
+    const levelGroups = groups.filter((g) => g.levelId === level.id);
+    const doneCount = levelGroups.filter((g) => done.has(g.id)).length;
+    const levelPct = pct(doneCount, levelGroups.length);
+    return el('a', {
+      class: 'section-card', href: `#/level/${level.id}`,
+      'data-accent': LEVEL_ACCENTS[level.id] || 'blue',
+    }, [
+      el('span', { class: 'sc-badge', text: `${levelPct}%` }),
+      el('div', { class: 'row' }, [
+        el('span', { class: 'section-icon' }, [icon(LEVEL_ICONS[level.id] || 'grid')]),
+        el('div', { class: 'grow' }, [
+          el('h3', { text: L === 'ar' ? level.ar : level.en }),
+          el('div', { class: 'sub', text: L === 'ar' ? level.descAr : level.descEn }),
+        ]),
+      ]),
+      el('div', { class: 'progress' }, [el('span', { style: { width: `${levelPct}%` } })]),
+      el('div', { class: 'row-between small' }, [
+        el('span', { text: `${formatNumber(level.sections.length)} ${L === 'ar' ? 'أقسام' : 'sections'} · ${formatNumber(level.groups)} ${L === 'ar' ? 'مجموعة' : 'groups'}` }),
+        el('span', { text: `${formatNumber(doneCount)}/${formatNumber(levelGroups.length)}` }),
+      ]),
+    ]);
+  });
+
+  const nodes = [toolbar];
+  if (target) {
+    const lesson = lessonById(manifest, target.lessonId);
+    nodes.push(el('a', { class: 'btn btn-primary mt', href: `#/group/${target.lessonId}/${target.index}` }, [
+      iconLabel('play', `${t(L, 'continueWhere')} · ${lesson ? lesson.title : ''} · ${groupLabel(target, L)}`),
+    ]));
+  }
+  nodes.push(el('div', { class: 'section-grid mt' }, cards));
+  view.replaceChildren(...nodes);
+}
+
+async function viewLevel(view, levelId) {
+  loading(view);
+  const L = currentLang;
+  const level = getLevel(levelId);
+  if (!level) { navigate('sections'); return; }
+  docTitle(L === 'ar' ? level.ar : level.en);
+
+  const manifest = getManifest();
+  const groups = flattenGroups(manifest);
+  const done = await getDoneGroupIds();
+  const levelGroups = groups.filter((g) => g.levelId === level.id);
+
+  const rows = level.sections.map((sectionId) => {
+    const meta = SECTIONS_META.find((m) => m.id === sectionId);
+    if (!meta) return null;
+    const secGroups = levelGroups.filter((g) => g.sectionId === sectionId);
+    const doneCount = secGroups.filter((g) => done.has(g.id)).length;
+    const secPct = pct(doneCount, secGroups.length);
+    const lessons = manifest.filter((l) => l.section === sectionId).length;
+    return el('a', { class: 'lesson-item', href: `#/section/${sectionId}` }, [
+      el('span', { class: 'lesson-num' }, [icon(meta.icon)]),
+      el('div', { class: 'lesson-titles' }, [
+        el('div', { class: 't', text: L === 'ar' ? meta.ar : meta.en }),
+        el('div', { class: 's', text: `${formatNumber(lessons)} ${t(L, 'lessons')} · ${formatNumber(secGroups.length)} ${L === 'ar' ? 'مجموعة' : 'groups'}` }),
+      ]),
+      el('span', { class: `chip ${secPct === 100 ? 'chip-done' : ''}`, text: `${secPct}%` }),
+    ]);
+  }).filter(Boolean);
+
+  const doneAll = levelGroups.filter((g) => done.has(g.id)).length;
+  view.replaceChildren(
+    el('div', { class: 'breadcrumb' }, [
+      el('a', { href: '#/sections', text: L === 'ar' ? 'المنهج' : 'Your path' }), ' › ',
+      el('span', { text: L === 'ar' ? level.ar : level.en }),
+    ]),
+    el('div', { class: 'card' }, [
+      el('h2', { text: L === 'ar' ? level.ar : level.en, style: { margin: '.4rem 0' } }),
+      el('p', { class: 'muted', text: L === 'ar' ? level.descAr : level.descEn }),
+      el('div', { class: 'progress mt' }, [el('span', { style: { width: `${pct(doneAll, levelGroups.length)}%` } })]),
+      el('p', { class: 'small muted', text: `${formatNumber(doneAll)}/${formatNumber(levelGroups.length)} ${L === 'ar' ? 'مجموعة' : 'groups'}` }),
+    ]),
+    el('div', { class: 'mt' }),
+    el('div', { class: 'lesson-list' }, rows),
+  );
+}
+
 async function viewSection(view, sectionId) {
   loading(view);
   const L = currentLang;
   const meta = SECTIONS_META.find((s) => s.id === sectionId);
-  if (!meta) { navigate('home'); return; }
+  if (!meta) { navigate('sections'); return; }
   docTitle(L === 'ar' ? meta.ar : meta.en);
 
-  const list = getManifestBySection(sectionId);
-  const states = await getAllLessonStates();
-  const sectionSentences = list.reduce((s, l) => s + (l.exercises || 0), 0);
-  const doneCountAll = list.filter((l) => states[l.id]?.completed).length;
+  const manifest = getManifest();
+  const groups = flattenGroups(manifest).filter((g) => g.sectionId === sectionId);
+  const done = await getDoneGroupIds();
+  const answered = await getAnsweredByGroup();
+  const list = manifest.filter((l) => l.section === sectionId);
+  const sectionSentences = list.reduce((n, l) => n + (Number(l.exercises) || 0), 0);
+  const doneGroups = groups.filter((g) => done.has(g.id)).length;
+  const level = LEVELS.find((lv) => lv.sections.includes(sectionId));
 
   const items = el('div', { class: 'lesson-list' });
-  list.forEach((entry, i) => {
-    const st = states[entry.id];
-    // Unlock lessons in order: every earlier lesson in this section must be completed.
-    const locked = list.slice(0, i).some((previous) => !states[previous.id]?.completed);
-    const cls = [st?.completed ? 'done' : (st && Object.keys(st.attempted || {}).length ? 'active' : ''), locked ? 'locked' : ''].filter(Boolean).join(' ');
-    const itemTag = locked ? 'div' : 'a';
-    const itemAttrs = locked
-      ? { class: `lesson-item ${cls}`, 'aria-disabled': 'true', title: L === 'ar' ? 'أكمل الدروس السابقة لفتح هذا الدرس' : 'Complete previous lessons to unlock this lesson' }
-      : { class: `lesson-item ${cls}`, href: `#/lesson/${entry.id}` };
-    items.append(el(itemTag, itemAttrs, [
-      el('span', { class: 'lesson-num' }, locked ? [icon('lock')] : (st?.completed ? [icon('check')] : [el('span', { text: String(i + 1) })])),
-      el('div', { class: 'lesson-titles' }, [
-        el('div', { class: 't', text: entry.title }),
-        el('div', { class: 's', text: locked
-          ? (L === 'ar' ? 'أكمل الدروس السابقة لفتح هذا الدرس' : 'Complete previous lessons to unlock')
-          : `${entry.titleAr} · ${entry.level} · ${entry.exercises} ${t(L, 'exercises')}` }),
-      ]),
-      el('span', { class: `chip ${locked ? 'chip-locked' : (st?.completed ? 'chip-done' : 'chip')}`, text: locked
-        ? (L === 'ar' ? 'مقفل' : 'Locked')
-        : (st?.completed ? t(L, 'markDone') : `${pct(Object.keys(st?.attempted || {}).length, entry.exercises)}%`) }),
-    ]));
-  });
+  let anchor = Math.max(0, groups.findIndex((g) => !done.has(g.id)));
+  if (anchor < 0) anchor = 0;
+  let shown = 0;
+
+  const more = el('button', { class: 'btn btn-ghost mt', type: 'button' }, [
+    iconLabel('grid', L === 'ar' ? 'اعرض المزيد' : 'Show more'),
+  ]);
+
+  const appendWindow = () => {
+    const win = windowGroups(groups, { anchor: shown === 0 ? anchor : shown, size: GROUP_WINDOW });
+    for (const g of win.items) {
+      const lesson = lessonById(manifest, g.lessonId);
+      const status = groupStatus(g, done);
+      const total = groupsForLesson(lesson).length;
+      const answeredCount = groupAnswered(g, answered);
+      const isDone = status === 'done';
+      const locked = status === 'locked';
+      const tag = locked ? 'div' : 'a';
+      const attrs = locked
+        ? { class: 'lesson-item locked', 'aria-disabled': 'true', title: L === 'ar' ? 'كمّل المجموعة اللي قبلها' : 'Finish the group before this one' }
+        : { class: `lesson-item ${isDone ? 'done' : (answeredCount ? 'active' : '')}`, href: `#/group/${g.lessonId}/${g.index}` };
+      items.append(el(tag, attrs, [
+        el('span', { class: 'lesson-num' }, locked ? [icon('lock')] : (isDone ? [icon('check')] : [el('span', { text: String(g.index) })])),
+        el('div', { class: 'lesson-titles' }, [
+          el('div', { class: 't', text: lesson ? lesson.title : g.lessonId }),
+          el('div', { class: 's', text: `${groupLabel(g, L)} ${L === 'ar' ? 'من' : 'of'} ${total} · ${groupProgressLabel(answeredCount, g)} ${t(L, 'sentences')}` }),
+        ]),
+        el('span', { class: `chip ${locked ? 'chip-locked' : (isDone ? 'chip-done' : '')}`, text: locked
+          ? (L === 'ar' ? 'مقفل' : 'Locked')
+          : (isDone ? t(L, 'markDone') : groupProgressLabel(answeredCount, g)) }),
+      ]));
+    }
+    shown = win.to;
+    more.hidden = !win.hasMore;
+  };
+
+  appendWindow();
+  more.addEventListener('click', appendWindow);
 
   view.replaceChildren(
-    el('div', { class: 'breadcrumb' }, [el('a', { href: '#/sections', text: t(L, 'navSections') }), ' › ', el('span', { text: L === 'ar' ? meta.ar : meta.en })]),
+    el('div', { class: 'breadcrumb' }, [
+      el('a', { href: '#/sections', text: L === 'ar' ? 'المنهج' : 'Your path' }), ' › ',
+      level ? el('a', { href: `#/level/${level.id}`, text: L === 'ar' ? level.ar : level.en }) : null,
+      level ? ' › ' : null,
+      el('span', { text: L === 'ar' ? meta.ar : meta.en }),
+    ].filter(Boolean)),
     el('div', { class: 'card' }, [
       el('div', { class: 'row' }, [el('span', { class: 'section-icon' }, [icon(meta.icon)])]),
       el('h2', { text: L === 'ar' ? meta.ar : meta.en, style: { margin: '.4rem 0' } }),
       el('p', { class: 'muted', text: L === 'ar' ? meta.descAr : meta.descEn }),
-      el('div', { class: 'progress mt' }, [el('span', { style: { width: `${pct(doneCountAll, list.length)}%` } })]),
-      el('p', { class: 'small muted', text: `${doneCountAll}/${list.length} ${t(L, 'lessons')} · ${formatNumber(sectionSentences)} ${t(L, 'sentences')}` }),
+      el('div', { class: 'progress mt' }, [el('span', { style: { width: `${pct(doneGroups, groups.length)}%` } })]),
+      el('p', { class: 'small muted', text: `${formatNumber(doneGroups)}/${formatNumber(groups.length)} ${L === 'ar' ? 'مجموعة' : 'groups'} · ${formatNumber(sectionSentences)} ${t(L, 'sentences')}` }),
     ]),
     el('div', { class: 'mt' }),
     items,
+    more,
   );
+}
+
+async function viewGroup(view, lessonId, groupIndex) {
+  loading(view);
+  const L = currentLang;
+  const entry = getManifestEntry(lessonId);
+  if (!entry) { navigate('sections'); return; }
+  const gs = groupsForLesson(entry);
+  const g = gs.find((x) => x.index === Number(groupIndex));
+  if (!g) { navigate('section', [entry.section]); return; }
+
+  const done = await getDoneGroupIds();
+  if (!isUnlocked(g, done)) {
+    toast(L === 'ar' ? 'كمّل المجموعة اللي قبلها الأول' : 'Finish the group before this one first', 2600);
+    navigate('section', [entry.section]);
+    return;
+  }
+
+  await renderLessonPlayer(view, lessonId, {
+    group: { id: g.id, start: g.start, count: g.count, index: g.index, total: gs.length },
+  });
 }
 
 /* ============================================================

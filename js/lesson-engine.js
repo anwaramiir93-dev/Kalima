@@ -61,6 +61,7 @@ async function resolveAudioCapability({ force = false } = {}) {
   return audioCapability;
 }
 import { recordAttempt, updateLessonState, saveResume, getLessonState } from './progress.js';
+import { markGroupDone, setGroupAnswered } from './group-progress.js';
 import { upsertOnWrong, gradeReview } from './review.js';
 import { navigate } from './router.js';
 import { getManifestEntry, nextLessonInSection, loadLesson } from './lesson-loader.js';
@@ -161,6 +162,14 @@ export async function renderLessonPlayer(container, lessonId, opts = {}) {
     } else {
       lesson = await loadLesson(lessonId);
       exercises = lesson.exercises.map((ex) => ({ ...ex, lessonId }));
+      // A group session runs a slice of the lesson. origIdx keeps every
+      // answer keyed to the lesson's own exercise order.
+      if (opts.group && Number.isFinite(opts.group.start)) {
+        const from = Math.max(0, Number(opts.group.start) || 0);
+        const count = Math.max(1, Number(opts.group.count) || exercises.length);
+        exercises = exercises.slice(from, from + count)
+          .map((ex, i) => ({ ...ex, origIdx: from + i }));
+      }
     }
   } catch (err) {
     renderErrorState(container, L, err);
@@ -219,7 +228,10 @@ export async function renderLessonPlayer(container, lessonId, opts = {}) {
     head.replaceChildren();
     const backTarget = reviewMode ? '#/review' : `#/section/${lesson.section}`;
     const kicker = reviewMode ? t(L, 'reviewMode') : sectionLabel(lesson.section, L);
-    const title = reviewMode ? t(L, 'reviewTitle') : lesson.title;
+    const groupSuffix = opts.group
+      ? ` · ${L === 'ar' ? 'مجموعة' : 'group'} ${opts.group.index}`
+      : '';
+    const title = reviewMode ? t(L, 'reviewTitle') : `${lesson.title}${groupSuffix}`;
     const doneSoFar = results.filter((r) => r && rank[r.status] >= rank.minor).length;
     const ringPct = Math.round((doneSoFar / exercises.length) * 100);
 
@@ -1123,11 +1135,17 @@ export async function renderLessonPlayer(container, lessonId, opts = {}) {
         // Every exercise records under its ORIGINAL index so lesson
         // state keeps one consistent key space (alternatives carry
         // origIdx; retry sessions already do).
-        await updateLessonState(ex.lessonId, {
-          totalExercises: retryMode ? originalCount : exercises.length,
-          index: ex.origIdx ?? idx,
-          status,
-        });
+        if (opts.group) {
+          // a group keeps its own progress; the lesson pointer stays put
+          const done = results.filter((r) => r && (r.status === 'correct' || r.status === 'minor')).length;
+          setGroupAnswered(opts.group.id, done).catch(() => {});
+        } else {
+          await updateLessonState(ex.lessonId, {
+            totalExercises: retryMode ? originalCount : exercises.length,
+            index: ex.origIdx ?? idx,
+            status,
+          });
+        }
       }
     } catch (err) {
       console.warn('progress save failed', err);
@@ -1211,6 +1229,9 @@ export async function renderLessonPlayer(container, lessonId, opts = {}) {
   // ---------- summary ----------
   async function renderSummary() {
     if (exerciseTimerId) { clearInterval(exerciseTimerId); exerciseTimerId = null; }
+    if (opts.group) {
+      try { await markGroupDone(opts.group.id, results.filter(Boolean).length); } catch { /* progress is never fatal */ }
+    }
     dismissDuoSheet();
     const attempted = results.filter(Boolean);
     const good = attempted.filter((r) => r.status === 'correct').length;
@@ -1222,7 +1243,7 @@ export async function renderLessonPlayer(container, lessonId, opts = {}) {
     const wrongs = attempted.filter((r) => r.status === 'incorrect' || r.status === 'skipped');
 
     // one-time lesson-completion bonus (ledger in xp.js makes this safe to call)
-    if (!reviewMode && !retryMode) {
+    if (!reviewMode && !retryMode && !opts.group) {
       try {
         const bonus = await awardLessonComplete(lessonId);
         sessionXp += bonus.delta;
