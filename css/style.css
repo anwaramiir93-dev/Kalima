@@ -1182,7 +1182,7 @@ input.invalid { border-color: var(--danger); }
 .toast {
   position: fixed;
   inset-inline: 0;
-  bottom: calc(6.6rem + env(safe-area-inset-bottom, 0px));
+  top: calc(env(safe-area-inset-top, 0px) + 4.4rem);
   margin-inline: auto;
   width: fit-content;
   max-width: 90vw;
@@ -1197,7 +1197,7 @@ input.invalid { border-color: var(--danger); }
   animation: fb-in .2s ease;
 }
 @media (min-width: 640px) {
-  .toast { bottom: 1.4rem; }
+  .toast { top: 5rem; }
 }
 
 .sr-only {
@@ -2100,3 +2100,19 @@ kbd {
   .app-header, .app-footer, .audio-row, .answer-row, .btn, .mobile-bottom-nav { display: none !important; }
   body { background: #fff; color: #000; }
 }
+/* Reading mode (no English voice on the device): one note per session,
+   shown above the sentence instead of a toast on every exercise. */
+.audio-fallback-note {
+  display: flex;
+  flex-direction: column;
+  gap: .15rem;
+  margin: .35rem 0 .55rem;
+  padding: .6rem .8rem;
+  border: 1px solid var(--border);
+  border-inline-start: 3px solid var(--primary);
+  border-radius: 12px;
+  background: var(--surface);
+  font-size: .86rem;
+  line-height: 1.5;
+}
+.audio-fallback-note strong { font-size: .9rem; }
