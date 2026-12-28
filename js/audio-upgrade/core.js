@@ -154,7 +154,9 @@ export function loadVoices() {
     }
     if (!isSupported()) { resolve([]); return; }
     if (voicesReady && cachedVoices.length) { resolve(cachedVoices.slice()); return; }
-    if (voiceScanDone && cachedVoices.length === 0) { resolve([]); return; }
+    // NOTE: an empty result is never cached permanently. Android Chrome
+    // returns [] until the engine fires 'voiceschanged'; treating that as
+    // "no voice" locked real devices into reading mode for the session.
     const read = () => {
       const v = synth().getVoices() || [];
       if (v.length) { cachedVoices = v; voicesReady = true; }
@@ -170,7 +172,13 @@ export function loadVoices() {
     }, 250);
     try {
       if (typeof synth().addEventListener === 'function') {
-        synth().addEventListener('voiceschanged', () => read(), { once: true });
+        const onChanged = () => {
+          const v = read();
+          if (v.length) { voicesReady = true; voiceScanDone = false; }
+        };
+        synth().addEventListener('voiceschanged', onChanged);
+        // The listener stays attached for the page lifetime: a device can
+        // publish its voice list after the first scan has given up.
       }
     } catch { /* ignore */ }
   });
