@@ -304,6 +304,7 @@ export async function renderLessonPlayer(container, lessonId, opts = {}) {
     exStart = Date.now();
     stopWordByWordUi();
     if (fieldHandle) { try { fieldHandle.destroy(); } catch { /* ignore */ } fieldHandle = null; }
+    state.card = null;
     renderHead();
     body.replaceChildren();
 
@@ -958,6 +959,7 @@ export async function renderLessonPlayer(container, lessonId, opts = {}) {
     }
 
     state.feedbackBox.replaceChildren(fb);
+    try { state.card.classList.add('is-checked'); } catch { /* ignore */ }
     state.hintChip.replaceChildren(); // hint never survives the answer
     const hudValues = body.querySelectorAll('.lw-hud-item strong');
     if (hudValues.length >= 3) {
@@ -1169,6 +1171,7 @@ export async function renderLessonPlayer(container, lessonId, opts = {}) {
       ex.ar ? el('div', { class: 'ar-meaning', dir: 'rtl', text: ex.ar }) : null,
     ].filter(Boolean));
     state.feedbackBox.replaceChildren(fb);
+    try { state.card.classList.add('is-checked'); } catch { /* ignore */ }
 
     // 3) splice the alternative in right after the skipped position and
     //    remove it from its natural slot (it must appear exactly once).
