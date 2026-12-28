@@ -11,7 +11,7 @@
    Version bump replaces old caches on activate.
    ============================================================ */
 
-const VERSION = 'v10.0.8-kalima';
+const VERSION = 'v10.0.9-kalima';
 const SHELL_CACHE = `kalima-shell-${VERSION}`;
 const LESSON_CACHE = `kalima-lessons-${VERSION}`;
 const KNOWN_CACHES = [SHELL_CACHE, LESSON_CACHE];
@@ -30,6 +30,8 @@ const SHELL_ASSETS = [
   './css/premium.css?v=9',
   './css/kalima-theme.css?v=16',
   './js/app.js',
+  './js/curriculum.js',
+  './js/group-progress.js',
   './js/touch-typing.js',
   './js/achievements.js',
   './js/book-dialogues.js',
