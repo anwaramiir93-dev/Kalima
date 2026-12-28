@@ -30,6 +30,7 @@ import { t } from './i18n.js';
 import { getSettings } from './settings.js';
 import { checkAnswer, wordDiff } from './grading.js';
 import { speak, stopSpeaking, speakWordByWord, pausePlayback, resumePlayback, getAudioState, isSupported as speechSupported, loadVoices, englishVoices } from './speech.js';
+import { waitForEnglishVoices } from './voice-readiness.js';
 
 // Audio capability is decided ONCE per lesson session (not per sentence):
 // browsers expose the Web Speech API even when the device has no English
@@ -38,11 +39,25 @@ import { speak, stopSpeaking, speakWordByWord, pausePlayback, resumePlayback, ge
 let audioCapability = null;
 let audioNoticeShown = false;
 
-async function resolveAudioCapability() {
-  if (audioCapability !== null) return audioCapability;
+// A POSITIVE answer is cached for the session. A negative one is not:
+// Android Chrome publishes its voices only after 'voiceschanged', so a
+// first empty read must be re-checked, not remembered.
+let voiceWaitDone = false;
+
+async function resolveAudioCapability({ force = false } = {}) {
+  if (audioCapability === true) return true;
   if (!speechSupported()) { audioCapability = false; return false; }
   try { await loadVoices(); } catch { /* ignore */ }
-  try { audioCapability = englishVoices().length > 0; } catch { audioCapability = false; }
+  let list = [];
+  try { list = englishVoices(); } catch { list = []; }
+  if (!list.length) {
+    // First resolution waits properly (up to ~2s) for the engine to speak up.
+    // Later ones only re-read, unless the user asked again (force).
+    const waitMs = (!voiceWaitDone || force) ? 2000 : 0;
+    try { list = await waitForEnglishVoices({ timeoutMs: waitMs, pollMs: 100 }); } catch { list = []; }
+    if (waitMs) voiceWaitDone = true;
+  }
+  audioCapability = list.length > 0;
   return audioCapability;
 }
 import { recordAttempt, updateLessonState, saveResume, getLessonState } from './progress.js';
@@ -124,6 +139,10 @@ export async function renderLessonPlayer(container, lessonId, opts = {}) {
   stopSpeaking();
   audioCapability = null;
   audioNoticeShown = false;
+  // Start the voice check immediately: on Android Chrome the engine only
+  // publishes its voices after 'voiceschanged', which can land a second or
+  // two in. The wait overlaps lesson loading; the first render awaits it.
+  const audioReady = resolveAudioCapability();
 
   // ---------- resolve exercises ----------
   let exercises = [];
@@ -660,7 +679,15 @@ export async function renderLessonPlayer(container, lessonId, opts = {}) {
   }
 
   function playAudio(text, rateOverride) {
-    if (!audioCapability) return; // reading mode: nothing to play, nothing to announce
+    if (audioCapability !== true) {
+      // Reading mode may be wrong: the device can publish its voice list
+      // after we first looked. Re-check, and switch to audio if it appears.
+      resolveAudioCapability({ force: true }).then((ok) => {
+        if (!ok) return;
+        renderExercise(); // the fresh render auto-plays the sentence
+      });
+      return;
+    }
     stopWordByWordUi();
     resetPauseBtn();
     const ok = speak(text, {
@@ -668,8 +695,9 @@ export async function renderLessonPlayer(container, lessonId, opts = {}) {
       rate: rateOverride ?? settings.rate,
     });
     if (!ok) {
-      // A voice vanished mid-session: drop to reading mode for the rest of it.
-      audioCapability = false;
+      // A voice vanished mid-session. Do not remember that as permanent:
+      // the next render (or the user tapping Listen) re-checks.
+      audioCapability = null;
       renderExercise();
     }
   }
@@ -1291,6 +1319,7 @@ export async function renderLessonPlayer(container, lessonId, opts = {}) {
     renderExercise();
   }
 
+  try { await audioReady; } catch { /* fall back to reading mode */ }
   renderExercise();
 }
 
