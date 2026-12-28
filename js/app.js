@@ -868,7 +868,7 @@ async function viewSection(view, sectionId) {
         el('span', { class: 'lesson-num' }, locked ? [icon('lock')] : (isDone ? [icon('check')] : [el('span', { text: String(g.index) })])),
         el('div', { class: 'lesson-titles' }, [
           el('div', { class: 't', text: lesson ? lesson.title : g.lessonId }),
-          el('div', { class: 's', text: `${groupLabel(g, L)} ${L === 'ar' ? 'من' : 'of'} ${total} · ${groupProgressLabel(answeredCount, g)} ${t(L, 'sentences')}` }),
+          el('div', { class: 's', text: `${groupLabel(g, L)} ${L === 'ar' ? 'من' : 'of'} ${total} · ${formatNumber(g.count)} ${t(L, 'sentences')}` }),
         ]),
         el('span', { class: `chip ${locked ? 'chip-locked' : (isDone ? 'chip-done' : '')}`, text: locked
           ? (L === 'ar' ? 'مقفل' : 'Locked')
