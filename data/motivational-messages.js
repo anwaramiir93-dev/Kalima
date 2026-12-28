@@ -1,5 +1,5 @@
 /* ============================================================
-   LingoStep — data/motivational-messages.js
+   Kalima — data/motivational-messages.js
    Standalone motivational messages dataset (Arabic), as required
    by the spec: kept separate from logic, ≥ 50 messages, grouped
    by display context, optional {name} placeholder.
@@ -84,7 +84,7 @@ export const MOTIVATIONAL_MESSAGES = {
   ],
 
   firstVisit: [
-    'أهلًا بك في LingoStep! ابدأ بدرس واحد فقط اليوم، والباقي يأتي تلقائيًا.',
+    'أهلًا بك في كلمة! ابدأ بدرس واحد فقط اليوم، والباقي يأتي تلقائيًا.',
     'رحلتك مع الإنجليزية تبدأ الآن — استمع، اكتب، وتقدم خطوة.',
     'مرحبًا! تذكر: جملة واحدة يوميًا أفضل من عشرين جملة مرة في الشهر.',
     'نحن سعداء بوجودك! اضبط هدفك اليومي وابدأ أول تمرين إملاء.',
