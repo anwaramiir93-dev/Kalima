@@ -930,3 +930,23 @@ body.ss-ui .done-card .motivation-line { color: var(--ss-ink-2); }
 body.ss-ui .done-card .summary-rows .row-between { border-bottom: 0; }
 body.ss-ui .done-card .card-actions a.btn { background: transparent; box-shadow: none; color: var(--ss-ink-2); font-weight: 600; min-height: 44px; }
 body.ss-ui .done-card .card-actions .btn:not(.btn-primary) { box-shadow: none; border: 1px solid rgba(20,16,15,.1); }
+
+/* --- part 31: motion + touch detail (Emil Kowalski rules) --- */
+body.ss-ui {
+  --ss-ease-out: cubic-bezier(.23, 1, .32, 1);
+  --ss-ease-in-out: cubic-bezier(.77, 0, .175, 1);
+}
+body.ss-ui .btn { transition: transform 120ms var(--ss-ease-out), box-shadow 160ms var(--ss-ease-out), background-color 160ms ease, color 160ms ease; }
+body.ss-ui .btn:active { transform: scale(.97); transition-duration: 90ms; }
+body.ss-ui .path-card, body.ss-ui .lesson-item, body.ss-ui .section-card, body.ss-ui .more-profile { transition: transform 140ms var(--ss-ease-out), box-shadow 180ms var(--ss-ease-out); }
+body.ss-ui :focus-visible { outline: 2px solid var(--ss-red); outline-offset: 2px; }
+body.ss-ui .btn:focus-visible, body.ss-ui a:focus-visible { outline-offset: 3px; border-radius: 14px; }
+body.ss-ui .lw-hud-item strong, body.ss-ui .summary-score, body.ss-ui .hero-stat, body.ss-ui .goal-ring, body.ss-ui .stat-card, body.ss-ui .done-card .summary-rows b { font-variant-numeric: tabular-nums; }
+body.ss-ui .duo-sheet, body.ss-ui .duo-sheet-body, body.ss-ui .search-panel { overscroll-behavior: contain; }
+@media (hover: none) {
+  body.ss-ui .btn:hover { transform: none; }
+  body.ss-ui .path-card:hover, body.ss-ui .lesson-item:hover, body.ss-ui .section-card:hover { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.ss-ui *, body.ss-ui *::before, body.ss-ui *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+}
