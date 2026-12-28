@@ -412,8 +412,9 @@ export async function renderLessonPlayer(container, lessonId, opts = {}) {
       }, [icon(fxOn ? 'audio' : 'volumeX')]);
       audioRow.append(fxBtn);
       if (!audioCapability) {
-        // Reading mode: no English voice on this device. The sentence is shown
-        // and explained once per session; nothing is announced per sentence.
+        // No voice yet. This is a LISTENING exercise: the English sentence is
+        // never printed for the learner, because seeing it defeats the task.
+        // The control offers a retry; showing the text stays his choice.
         if (!audioNoticeShown) {
           audioNoticeShown = true;
           card.append(el('div', { class: 'audio-fallback-note', role: 'status' }, [
@@ -421,7 +422,25 @@ export async function renderLessonPlayer(container, lessonId, opts = {}) {
             el('span', { text: t(L, 'readingModeBody') }),
           ]));
         }
-        card.append(el('div', { class: 'sentence-text', dir: 'ltr', text: ex.en }));
+        const retryRow = el('div', { class: 'audio-row' });
+        retryRow.append(el('button', {
+          class: 'audio-slow lw-audio-retry',
+          'aria-label': L === 'ar' ? 'جرّب الصوت مرة أخرى' : 'Try the audio again',
+          title: L === 'ar' ? 'جرّب الصوت مرة أخرى' : 'Try the audio again',
+          onclick: () => playAudio(ex.en),
+        }, [icon('audio'), el('span', { class: 'audio-caption', text: L === 'ar' ? 'جرّب الصوت مرة أخرى' : 'Try the audio again' })]));
+        card.append(retryRow);
+        const revealWrap = el('div', { class: 'lw-reveal-wrap' });
+        const revealBtn = el('button', {
+          class: 'btn btn-ghost btn-sm',
+          text: L === 'ar' ? 'أظهر الجملة' : 'Show the sentence',
+          onclick: () => {
+            card.insertBefore(el('div', { class: 'sentence-text', dir: 'ltr', text: ex.en }), revealWrap);
+            revealWrap.remove();
+          },
+        });
+        revealWrap.append(revealBtn);
+        card.append(revealWrap);
       } else {
         audioRow.append(el('span', { class: 'audio-caption', text: `${t(L, 'play')} · ${t(L, 'pause')} · ${t(L, 'playSlow')}` }));
         card.append(audioRow);

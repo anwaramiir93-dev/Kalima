@@ -214,6 +214,20 @@ export function createWordSession(opts = {}) {
     }));
   }
 
+  /**
+   * Wrong letter in the active word: the whole word starts over.
+   * Completed words are locked and stay exactly as they are.
+   * Returns { cleared } — how many letters were removed.
+   */
+  function resetActiveWord() {
+    const w = activeWord();
+    if (!w || w.state === WORD_STATE.LOCKED) return { cleared: 0 };
+    const cleared = w.typed.length;
+    w.typed = [];
+    w.revealed = [];
+    return { cleared };
+  }
+
   /** Restart the whole attempt (explicit confirmation lives in the UI). */
   function reset() {
     for (const w of words) {
@@ -232,6 +246,7 @@ export function createWordSession(opts = {}) {
     activeWordIndex: () => activeIdx,
     placeLetter,
     removeLastLetter,
+    resetActiveWord,
     revealFirstLetter,
     activeFirstLetter,
     getValue,

@@ -353,6 +353,9 @@ export function createTouchTypingField(opts = {}) {
       }
     }
     if (rejected) {
+      // Wrong letter: the active word restarts from its first slot. Words
+      // already completed stay locked; the shake and buzz stay the same.
+      try { session.resetActiveWord(); } catch { /* older session object */ }
       soundWrong();
       shake();
       if (typeof opts.onWrong === 'function') opts.onWrong();
