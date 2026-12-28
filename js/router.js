@@ -72,5 +72,5 @@ export function stop() {
 /** Page title helper */
 export function docTitle(key) {
   if (typeof document === 'undefined') return;
-  const label = t(getLang(), key); document.title = `Kalima — ${label === key ? key : label}`;
+  const label = t(getLang(), key); document.title = `SayStep — ${label === key ? key : label}`;
 }
