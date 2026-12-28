@@ -73,6 +73,7 @@ import { messageForCorrect, messageForWrong, messageForXp, messageForLessonCompl
 import { analyzeSentence, renderWordCards } from './word-cards.js';
 import { saveSettings } from './settings.js';
 import { playCorrectFanfare, playWrongBuzz, playFinishFanfare, confettiBurst } from './feedback-fx.js';
+import { mascot } from './mascot.js';
 
 const rank = { correct: 3, minor: 2, incorrect: 1, skipped: 0 };
 const SPEEDS = [
@@ -227,8 +228,8 @@ export async function renderLessonPlayer(container, lessonId, opts = {}) {
   function renderHead() {
     head.replaceChildren();
     const backTarget = reviewMode ? '#/review' : `#/section/${lesson.section}`;
-    const kicker = reviewMode ? t(L, 'reviewMode') : sectionLabel(lesson.section, L);
-    const groupSuffix = opts.group
+    const kicker = reviewMode ? t(L, 'reviewMode') : (opts.sectionName || sectionLabel(lesson.section, L));
+    const groupSuffix = opts.group && opts.group.total > 1
       ? ` · ${L === 'ar' ? 'مجموعة' : 'group'} ${opts.group.index}`
       : '';
     const title = reviewMode ? t(L, 'reviewTitle') : `${lesson.title}${groupSuffix}`;
@@ -244,7 +245,7 @@ export async function renderLessonPlayer(container, lessonId, opts = {}) {
           onclick: (e) => { e.preventDefault(); confirmExit(); },
         }, [icon(reviewMode ? 'close' : 'arrowLeft')]),
         el('div', { class: 'lesson-top-titles' }, [
-          el('div', { class: 'lesson-top-kicker', text: `${t(L, 'sectionLabel')} · ${kicker}` }),
+          el('div', { class: 'lesson-top-kicker', text: kicker }),
           el('h2', { text: title }),
         ]),
         el('div', { class: 'ring-sm', style: { '--pct': String(ringPct) }, role: 'img', 'aria-label': `${ringPct}%`, text: `${ringPct}%` }),
@@ -408,7 +409,7 @@ export async function renderLessonPlayer(container, lessonId, opts = {}) {
           else playAudio(ex.en);
         },
       }, [icon('audio')]);
-      const slowBtn = el('button', { class: 'audio-slow', 'aria-label': t(L, 'playSlow'), title: t(L, 'playSlow'), onclick: () => playSlowWordByWord(ex.en, slowBtn) }, [icon('turtle')]);
+      const slowBtn = el('button', { class: 'audio-slow', 'aria-label': t(L, 'playSlow'), title: t(L, 'playSlow'), onclick: () => playSlowWordByWord(ex.en, slowBtn) }, [el('span', { class: 'slow-label', text: '0.7×' })]);
       // Speed and sound effects live in Settings, not on the exercise screen:
       // a crowded row was the complaint, and both already exist there.
       audioRow.append(listenBtn, slowBtn);
@@ -503,7 +504,7 @@ export async function renderLessonPlayer(container, lessonId, opts = {}) {
         disabled: true,
         onclick: onNext,
       });
-      footerControls.append(restartBtn, replayBtn, footerNext);
+      footerControls.append(restartBtn, replayBtn); // the Check button becomes Next; no second dead Next
       card.append(footerControls);
       state.footerNext = footerNext;
     }
@@ -633,9 +634,9 @@ export async function renderLessonPlayer(container, lessonId, opts = {}) {
       state.mcHintStep = 0; // 0 none → 1 excluded → 2 first letter
     }
 
-    // hint chip slot + feedback live inside the same card, after the actions
-    card.append(hintChip);
-    card.append(feedbackBox);
+    // feedback answers the sentence directly under it, above the buttons
+    card.insertBefore(hintChip, actions);
+    card.insertBefore(feedbackBox, actions);
     body.append(card);
 
     if (!reviewMode && entry && !retryMode) {
@@ -970,6 +971,13 @@ export async function renderLessonPlayer(container, lessonId, opts = {}) {
       } catch (err) { console.warn('xp award failed', err); }
     }
 
+    try {
+      const pose = result.status === 'correct' ? 'celebrate' : (result.status === 'minor' ? 'hello' : 'gentle');
+      const titleEl = fb.querySelector('.fb-title');
+      const head = el('div', { class: 'fb-head' }, [mascot(pose, { size: 64, className: 'fb-mascot', label: L === 'ar' ? 'ميرو' : 'Miro' })]);
+      if (titleEl) head.append(titleEl);
+      fb.prepend(head);
+    } catch { /* the mascot is decoration; never block the answer */ }
     state.feedbackBox.replaceChildren(fb);
     try { state.card.classList.add('is-checked'); } catch { /* ignore */ }
     state.hintChip.replaceChildren(); // hint never survives the answer
@@ -1010,7 +1018,7 @@ export async function renderLessonPlayer(container, lessonId, opts = {}) {
     if (state.skipBtn) state.skipBtn.disabled = true;
     const nextBtn = el('button', { class: 'btn btn-primary', onclick: onNext }, [iconLabel(idx === exercises.length - 1 ? 'trophy' : 'arrowRight', idx === exercises.length - 1 ? t(L, 'finishLesson') : t(L, 'nextExercise'))]);
     state.checkBtn.replaceWith(nextBtn);
-    nextBtn.focus(); // safe: buttons never open a system keyboard
+    nextBtn.focus({ preventScroll: true }); // keep the header in view; buttons never open a keyboard
 
     // Duolingo-style instant celebration (sound + confetti + bottom sheet)
     celebrate(result, ex, xpDelta);
@@ -1019,8 +1027,8 @@ export async function renderLessonPlayer(container, lessonId, opts = {}) {
   /* ---------- celebration + interactive feedback sheet ---------- */
 
   function celebrate(result, ex, xpDelta) {
-    if (result.status === 'correct') { playCorrectFanfare(); confettiBurst(26); }
-    else if (result.status === 'minor') { playCorrectFanfare(); }
+    if (result.status === 'correct') { playCorrectFanfare(); confettiBurst(26); hapticTick(); }
+    else if (result.status === 'minor') { playCorrectFanfare(); hapticTick(); }
     else { playWrongBuzz(); }
 
     // combo badge for 3+ correct answers in a row (all exercise types)
@@ -1028,7 +1036,13 @@ export async function renderLessonPlayer(container, lessonId, opts = {}) {
     for (let i = idx; i >= 0 && results[i]?.status === 'correct'; i--) combo++;
     if (combo >= 3) showComboBadge(combo);
 
-    showDuoSheet(result, ex, xpDelta);
+    // No blocking sheet: the answer card itself carries the mascot and the
+    // result, so the Next button stays reachable the moment he answers.
+  }
+
+  /** A short, gentle confirmation tap where the device supports it. */
+  function hapticTick() {
+    try { if (navigator.vibrate) navigator.vibrate(12); } catch { /* optional */ }
   }
 
   function showComboBadge(n) {
@@ -1205,7 +1219,7 @@ export async function renderLessonPlayer(container, lessonId, opts = {}) {
 
     const skipNext = el('button', { class: 'btn btn-primary', onclick: onNext }, [iconLabel('arrowRight', t(L, 'nextExercise'))]);
     state.checkBtn.replaceWith(skipNext);
-    skipNext.focus();
+    skipNext.focus({ preventScroll: true });
     showDuoSheet({ status: 'skipped' }, ex, 0);
   }
 
@@ -1280,7 +1294,7 @@ export async function renderLessonPlayer(container, lessonId, opts = {}) {
     const doneTitle = reviewMode ? t(L, 'reviewSessionDone') : (retryMode ? t(L, 'retryDoneTitle') : t(L, 'lessonComplete'));
 
     body.append(el('div', { class: 'done-card center' }, [
-      el('div', { class: 'done-medal duo-medal-bounce' }, [icon(acc >= 80 ? 'trophy' : 'flame')]),
+      el('div', { class: 'done-mascot' }, [mascot('celebrate', { size: 150 })]),
       el('h3', { text: doneTitle }),
       el('div', { class: 'motivation-line', dir: 'rtl', text: completeMsg }),
       el('div', { class: 'summary-score', text: `${acc}%` }),
