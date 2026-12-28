@@ -1,5 +1,5 @@
 /* ============================================================
-   Kalima — app.js
+   SayStep — app.js
    Application shell + views: dashboard, section list, review hub,
    statistics, settings. Wires router, settings, i18n, SW updates.
    ============================================================ */
@@ -135,7 +135,7 @@ function renderShell() {
     el('div', { class: 'header-inner' }, [
       el('a', { class: 'brand', href: '#/' }, [
         el('img', { class: 'brand-badge', src: './icons/icon-192.png', alt: '', width: '38', height: '38', decoding: 'async' }),
-        el('span', { class: 'brand-name', text: 'Kalima' }),
+        el('span', { class: 'brand-name', text: 'SayStep' }),
       ]),
       el('nav', { class: 'main-nav', 'aria-label': 'Main' }, [
         navLink('navHome', '#/', 'home'),
@@ -257,7 +257,7 @@ async function handleRoute(route) {
 
 function viewNotFound(view) {
   const L = currentLang;
-  document.title = `Kalima — ${L === 'ar' ? 'الصفحة غير موجودة' : 'Page not found'}`;
+  document.title = `SayStep — ${L === 'ar' ? 'الصفحة غير موجودة' : 'Page not found'}`;
   view.replaceChildren(el('div', { class: 'card not-found-card' }, [
     el('div', { class: 'not-found-code', text: '404', 'aria-hidden': 'true' }),
     el('h1', { text: L === 'ar' ? 'الصفحة دي مش موجودة' : 'This page does not exist' }),
@@ -273,9 +273,9 @@ function onboardingCard(L) {
   const dismiss = () => { try { localStorage.setItem('kalima_onboarded_v1', '1'); } catch {} card.remove(); };
   const steps = L === 'ar'
     ? ['اسمع الجملة الإنجليزية', 'ابنِها حرف حرف من البلاطات', 'التلميح والتخطي موجودين، والغلطات بترجع في المراجعة', 'تقدمك محفوظ على الجهاز ده بس — اعمل نسخة احتياطية من «المزيد»']
-    : ['Listen to the English sentence', 'Build it letter by letter from the tiles', 'Hint and Skip are there; mistakes return in Revision', 'Progress is saved on this device only — back it up from More'];
-  const card = el('section', { class: 'card onboarding-card', 'aria-label': L === 'ar' ? 'أهلًا بك في Kalima' : 'Welcome to Kalima' }, [
-    el('h2', { text: L === 'ar' ? 'أهلًا بك في Kalima 👋' : 'Welcome to Kalima 👋' }),
+    : ['Listen to the English sentence', 'Type the sentence on your keyboard', 'Hint and Skip are there; mistakes return in Revision', 'Progress is saved on this device only — back it up from More'];
+  const card = el('section', { class: 'card onboarding-card', 'aria-label': L === 'ar' ? 'أهلًا بك في SayStep' : 'Welcome to SayStep' }, [
+    el('h2', { text: L === 'ar' ? 'أهلًا بك في SayStep 👋' : 'Welcome to SayStep 👋' }),
     el('ol', { class: 'onboarding-steps' }, steps.map((x) => el('li', { text: x }))),
     el('div', { class: 'row onboarding-actions' }, [
       el('a', { class: 'btn btn-primary', href: '#/placement', text: L === 'ar' ? 'حدّد مستواك أولًا' : 'Check your level first', onclick: dismiss }),
@@ -1519,7 +1519,7 @@ async function viewAudioSettings(view) {
 }
 
 /* ============================================================
-   Help — how to use Kalima (real guide, bilingual)
+   Help — how to use SayStep (real guide, bilingual)
    ============================================================ */
 
 function helpSteps(L) {
@@ -1537,7 +1537,7 @@ function helpSteps(L) {
   }
   return [
     ['Start with Sections', 'Open the Sections tab and pick your level (A1 to C1). Each section contains ordered lessons; the next lesson unlocks when you complete the previous one.'],
-    ['Inside a lesson', 'Every lesson is a series of touch-only interactive exercises: listen and build with letter tiles, fill the blank, order the words, and choose the answer. There is no keyboard anywhere.'],
+    ['Inside a lesson', 'Every lesson is a series of short exercises: listen to the sentence, type it on your keyboard, fill the blank, order the words, and choose the answer.'],
     ['Correct words lock', 'When you complete a word correctly it turns green and locks in place — it cannot be deleted or edited for the rest of the attempt.'],
     ['Smart hints', 'The Hint button reveals only the FIRST letter of the current word, in blue. Repeated presses never reveal the whole word and never show the Arabic meaning.'],
     ['Skipping requires an answer', 'Skipping a question earns no points and presents a different question from the same lesson that you must answer before continuing.'],
@@ -1591,7 +1591,7 @@ function faqItems(L) {
     ];
   }
   return [
-    ['Do I need a keyboard?', 'No. Every exercise is touch-only: letter tiles, word chips and option cards. The system keyboard never appears during exercises.'],
+    ['Do I need a keyboard?', 'Yes, for the typing exercises: your own keyboard opens when you tap the answer line. Word chips and option cards stay touch-only.'],
     ['What does the Hint button do?', 'It reveals only the FIRST letter of the word you are working on, in blue. Repeated presses reveal at most half of the word — never the whole word and never the Arabic meaning.'],
     ['Why does a skipped question earn nothing?', 'Skipping gives no points and is never counted as correct. Instead, a different question from the same lesson appears and must be answered to earn the XP and continue.'],
     ['Does the app work offline?', 'Yes. Once lessons have loaded (or after downloading content from More → Offline Content), lessons and dialogues work without a network.'],
