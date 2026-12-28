@@ -295,8 +295,9 @@ html[lang="ar"] .brand-name, html[lang="ar"] h1, html[lang="ar"] h2, html[lang="
    - the answer area keeps clear space for the bottom navigation
    ============================================================ */
 .app-header {
-  position: static;
-  top: auto;
+  position: sticky;   /* pins as an opaque bar, so content slides under it
+                         instead of being cut by a bare screen edge */
+  top: 0;
 }
 #view {
   padding-bottom: calc(var(--m8-nav-h, 4.6rem) + 2.2rem + env(safe-area-inset-bottom, 0px));
@@ -315,3 +316,17 @@ html[lang="ar"] .brand-name, html[lang="ar"] h1, html[lang="ar"] h2, html[lang="
 .card-actions .btn-round, .card-actions .btn-ghost { flex: 0 0 auto; }
 .lw-footer-controls { display: none; }
 .sentence-card.is-checked .lw-footer-controls { display: flex; }
+
+/* ============================================================
+   v16: nothing reads as "cut" or "behind" at the screen edges.
+   - the header stays pinned and opaque; the lesson head scrolls
+     under it, so the section label is never clipped by the edge
+   - the bottom bar is opaque: page text can no longer show
+     through it while the page scrolls
+   ============================================================ */
+.mobile-bottom-nav {
+  background: var(--surface);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.app-footer { padding-bottom: .6rem; }
