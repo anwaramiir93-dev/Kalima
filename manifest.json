@@ -1,8 +1,8 @@
 {
-  "name": "كلمة — Learn English Step by Step",
-  "short_name": "كلمة",
+  "name": "SayStep — خطوة خطوة لحد ما تتكلم",
+  "short_name": "SayStep",
   "id": "/Kalima/",
-  "description": "Listen, build, and master English with 252 lessons across 11 sections, 14,000+ keyboard-free touch exercises, spaced revision and full offline support — in English and Arabic.",
+  "description": "SayStep (خطوة خطوة لحد ما تتكلم): listen, type and master English with 12,000+ sentences across 18 sections, spaced revision and full offline support — in English and Arabic.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -13,7 +13,7 @@
   ],
   "orientation": "portrait-primary",
   "background_color": "#f6f5f2",
-  "theme_color": "#4f46e5",
+  "theme_color": "#008f59",
   "lang": "en",
   "dir": "auto",
   "categories": [
