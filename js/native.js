@@ -1,5 +1,5 @@
 /* ============================================================
-   LingoStep — native.js  (v9 Android integration bridge)
+   Kalima — native.js  (v9 Android integration bridge)
    Native-app polish via Capacitor runtime plugins, accessed
    through window.Capacitor (NO npm imports — the web/PWA build
    keeps working with zero dependencies; on Android the plugins
@@ -69,7 +69,7 @@ export async function exitApp() {
 
 /* ---------------- status bar / edge-to-edge ---------------- */
 
-const STATUS_BG = '#0f4c81'; // deep LingoStep blue
+const STATUS_BG = '#0f4c81'; // deep Kalima blue
 
 export async function initStatusBar() {
   const StatusBar = plugin('StatusBar');
@@ -129,7 +129,7 @@ export async function setDailyReminder(enabled) {
       await LocalNotifications.schedule({
         notifications: [{
           id: hashCode(REMINDER_ID),
-          title: 'LingoStep',
+          title: 'كلمة',
           body: 'Time for today\u2019s English practice! \u{1F4AA}',
           schedule: { on: { hour: 8, minute: 0 }, allowWhileIdle: true, repeats: true },
         }],

@@ -1,5 +1,5 @@
 /* ============================================================
-   LingoStep — app.js
+   Kalima — app.js
    Application shell + views: dashboard, section list, review hub,
    statistics, settings. Wires router, settings, i18n, SW updates.
    ============================================================ */
@@ -130,7 +130,7 @@ function renderShell() {
     el('div', { class: 'header-inner' }, [
       el('a', { class: 'brand', href: '#/' }, [
         el('img', { class: 'brand-badge', src: './icons/icon-192.png', alt: '', width: '38', height: '38', decoding: 'async' }),
-        el('span', { class: 'brand-name', text: 'LingoStep' }),
+        el('span', { class: 'brand-name', text: 'كلمة' }),
       ]),
       el('nav', { class: 'main-nav', 'aria-label': 'Main' }, [
         navLink('navHome', '#/', 'home'),
@@ -1088,7 +1088,7 @@ async function viewMore(view) {
     const backup = await exportBackup();
     const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
-    const a = el('a', { href: url, download: `lingostep-backup-${new Date().toISOString().slice(0, 10)}.json` });
+    const a = el('a', { href: url, download: `kalima-backup-${new Date().toISOString().slice(0, 10)}.json` });
     document.body.append(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 4000);
     toast(t(L, 'dataExported'));
@@ -1299,7 +1299,7 @@ async function viewAudioSettings(view) {
 }
 
 /* ============================================================
-   Help — how to use LingoStep (real guide, bilingual)
+   Help — how to use Kalima (real guide, bilingual)
    ============================================================ */
 
 function helpSteps(L) {
