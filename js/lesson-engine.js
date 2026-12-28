@@ -355,9 +355,11 @@ export async function renderLessonPlayer(container, lessonId, opts = {}) {
     // every sentence lives in its own self-contained card:
     // number chip, media/prompt, answer surface, check action, hint and feedback
     const card = el('div', { class: 'sentence-card' });
+    // Declutter: a listening exercise shows only its own number line, not a
+    // second chip repeating the exercise type.
     const cardHead = el('div', { class: 'sentence-head' }, [
       el('span', { class: 'sc-num', text: reviewMode ? t(L, 'exerciseCounter', { i: idx + 1, n: exercises.length }) : t(L, 'sentenceCounter', { i: idx + 1, n: exercises.length }) }),
-      el('span', { class: 'chip sc-type', text: typeLabel(ex.type, L) }),
+      ...(ex.type === 'listen-and-type' ? [] : [el('span', { class: 'chip sc-type', text: typeLabel(ex.type, L) })]),
       ...(ex.isAlternative ? [el('span', { class: 'chip chip-alt', text: t(L, 'altQuestionTag') })] : []),
       ...(doneCount ? [el('span', { class: 'chip chip-done' }, [iconLabel('check', String(doneCount))])] : []),
     ]);
@@ -382,7 +384,6 @@ export async function renderLessonPlayer(container, lessonId, opts = {}) {
     state.skipBtn = skipBtn;
 
     if (ex.type === 'listen-and-type') {
-      card.append(el('div', { class: 'prompt-label', text: t(L, 'typeWhatYouHear') }));
       const audioRow = el('div', { class: 'audio-row' });
       // One control per action: play/pause is a single toggle, then the
       // word-by-word button, then the speed chip. No legend under the row.
@@ -395,29 +396,10 @@ export async function renderLessonPlayer(container, lessonId, opts = {}) {
         },
       }, [icon('audio')]);
       const slowBtn = el('button', { class: 'audio-slow', 'aria-label': t(L, 'playSlow'), title: t(L, 'playSlow'), onclick: () => playSlowWordByWord(ex.en, slowBtn) }, [icon('turtle')]);
-      // quick playback-speed cycle (slow → normal → fast)
-      const speedBtn = el('button', {
-        class: 'audio-slow audio-speed', 'aria-label': t(L, 'speedTitle'), title: t(L, 'speedTitle'),
-        onclick: () => cycleSpeed(speedBtn),
-      }, [icon('gauge'), el('span', { class: 'audio-speed-label', text: speedLabel() })]);
-      audioRow.append(listenBtn, slowBtn, speedBtn);
-      // mute toggle for the typing sound effects (correct / wrong tones)
-      const fxLabel = (on) => t(L, on ? 'soundFxOn' : 'soundFxOff');
-      const fxOn = getSettings().soundEffects !== false;
-      const fxBtn = el('button', {
-        class: 'audio-slow lw-fx-toggle',
-        'aria-label': fxLabel(fxOn),
-        title: fxLabel(fxOn),
-        onclick: () => {
-          const next = getSettings().soundEffects === false; // muted → enable
-          saveSettings({ soundEffects: next });
-          fxBtn.replaceChildren(icon(next ? 'waves' : 'volumeX'));
-          fxBtn.setAttribute('aria-label', fxLabel(next));
-          fxBtn.title = fxLabel(next);
-          toast(fxLabel(next), 1400);
-        },
-      }, [icon(fxOn ? 'waves' : 'volumeX')]);
-      audioRow.append(fxBtn);
+      // Speed and sound effects live in Settings, not on the exercise screen:
+      // a crowded row was the complaint, and both already exist there.
+      audioRow.append(listenBtn, slowBtn);
+
       if (!audioCapability) {
         // No voice yet. This is a LISTENING exercise: the English sentence is
         // never printed for the learner, because seeing it defeats the task.
