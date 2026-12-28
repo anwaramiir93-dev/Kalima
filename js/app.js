@@ -609,7 +609,11 @@ async function viewDashboard(view) {
   ]);
 
   const onboard = (overview.totalAnswers === 0 && overview.completedLessons === 0) ? onboardingCard(L) : null;
-  view.replaceChildren(homeHead, searchRow, catRow, hero, pathsSection, quickActions, statGrid, achSection, goalCard, reviewCard, ...(firstVisitCard ? [firstVisitCard] : []), ...(onboard ? [onboard] : []));
+  view.replaceChildren(
+    el('div', { class: 'home-band' }, [homeHead, searchRow, catRow]),
+    hero, pathsSection, quickActions, statGrid, achSection, goalCard, reviewCard,
+    ...(firstVisitCard ? [firstVisitCard] : []), ...(onboard ? [onboard] : []),
+  );
 
   // achievements strip loads async (real data) without blocking the dashboard
   renderAchievementsStrip().then((strip) => {
