@@ -11,7 +11,7 @@
    Version bump replaces old caches on activate.
    ============================================================ */
 
-const VERSION = 'v10.0.18-kalima';
+const VERSION = 'v10.0.19-kalima';
 const SHELL_CACHE = `kalima-shell-${VERSION}`;
 const LESSON_CACHE = `kalima-lessons-${VERSION}`;
 const KNOWN_CACHES = [SHELL_CACHE, LESSON_CACHE];
@@ -30,7 +30,7 @@ const SHELL_ASSETS = [
   './css/premium.css?v=9',
   './css/kalima-theme.css?v=16',
   './css/modern.css?v=1',
-  './css/saystep.css?v=24',
+  './css/saystep.css?v=25',
   './fonts/nunito-400.woff2',
   './fonts/nunito-600.woff2',
   './fonts/nunito-700.woff2',
