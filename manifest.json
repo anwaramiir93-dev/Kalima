@@ -1,8 +1,8 @@
 {
-  "name": "Kalima — كلمة فوق كلمة",
-  "short_name": "Kalima",
+  "name": "SayStep — خطوة خطوة لحد ما تتكلم",
+  "short_name": "SayStep",
   "id": "/Kalima/",
-  "description": "Kalima (كلمة فوق كلمة): listen, type and master English with 12,000+ sentences across 18 sections, spaced revision and full offline support — in English and Arabic.",
+  "description": "SayStep (خطوة خطوة لحد ما تتكلم): listen, type and master English with 12,000+ sentences across 18 sections, spaced revision and full offline support — in English and Arabic.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
