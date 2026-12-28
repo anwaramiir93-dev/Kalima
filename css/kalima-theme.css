@@ -175,3 +175,12 @@ html[lang="ar"] .brand-name, html[lang="ar"] h1, html[lang="ar"] h2, html[lang="
   padding-block: 2px;
 }
 [data-theme="dark"] .brand-name { color: var(--primary); }
+
+/* 320-360px: five bottom-bar labels cannot fit at .6rem; step down instead
+   of letting "Vocabulary" truncate to "Vocabu...". */
+@media (max-width: 360px) {
+  .mobile-bottom-nav { width: min(97vw, 520px); padding-left: .3rem; padding-right: .3rem; }
+  .mobile-nav-link { padding: .45rem .08rem; gap: .12rem; }
+  .mobile-nav-link .mobile-nav-icon { width: 20px; height: 20px; }
+  .mobile-nav-label { font-size: .54rem; letter-spacing: -.01em; }
+}
