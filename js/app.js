@@ -705,6 +705,13 @@ async function viewSections(view) {
    hundreds of groups and the page must stay light on a phone.
    ============================================================ */
 
+/** "1 section" / "2 sections" — never "1 sections". */
+function countLabel(n, L, one, many, arOne = one, arMany = many) {
+  const v = Number(n) || 0;
+  const word = L === 'ar' ? (v === 1 ? arOne : arMany) : (v === 1 ? one : many);
+  return `${formatNumber(v)} ${word}`;
+}
+
 const LEVEL_ICONS = { beginner: 'basics', elementary: 'sun', intermediate: 'chart' };
 const LEVEL_ACCENTS = { beginner: 'green', elementary: 'blue', intermediate: 'purple' };
 const GROUP_WINDOW = 30;
@@ -763,7 +770,7 @@ async function viewLevels(view) {
       ]),
       el('div', { class: 'progress' }, [el('span', { style: { width: `${levelPct}%` } })]),
       el('div', { class: 'row-between small' }, [
-        el('span', { text: `${formatNumber(level.sections.length)} ${L === 'ar' ? 'أقسام' : 'sections'} · ${formatNumber(level.groups)} ${L === 'ar' ? 'مجموعة' : 'groups'}` }),
+        el('span', { text: `${countLabel(level.sections.length, L, 'section', 'sections', 'قسم', 'أقسام')} · ${countLabel(level.groups, L, 'group', 'groups', 'مجموعة', 'مجموعات')}` }),
         el('span', { text: `${formatNumber(doneCount)}/${formatNumber(levelGroups.length)}` }),
       ]),
     ]);
@@ -803,7 +810,7 @@ async function viewLevel(view, levelId) {
       el('span', { class: 'lesson-num' }, [icon(meta.icon)]),
       el('div', { class: 'lesson-titles' }, [
         el('div', { class: 't', text: L === 'ar' ? meta.ar : meta.en }),
-        el('div', { class: 's', text: `${formatNumber(lessons)} ${t(L, 'lessons')} · ${formatNumber(secGroups.length)} ${L === 'ar' ? 'مجموعة' : 'groups'}` }),
+        el('div', { class: 's', text: `${countLabel(lessons, L, 'lesson', 'lessons', 'درس', 'دروس')} · ${countLabel(secGroups.length, L, 'group', 'groups', 'مجموعة', 'مجموعات')}` }),
       ]),
       el('span', { class: `chip ${secPct === 100 ? 'chip-done' : ''}`, text: `${secPct}%` }),
     ]);
@@ -819,7 +826,7 @@ async function viewLevel(view, levelId) {
       el('h2', { text: L === 'ar' ? level.ar : level.en, style: { margin: '.4rem 0' } }),
       el('p', { class: 'muted', text: L === 'ar' ? level.descAr : level.descEn }),
       el('div', { class: 'progress mt' }, [el('span', { style: { width: `${pct(doneAll, levelGroups.length)}%` } })]),
-      el('p', { class: 'small muted', text: `${formatNumber(doneAll)}/${formatNumber(levelGroups.length)} ${L === 'ar' ? 'مجموعة' : 'groups'}` }),
+      el('p', { class: 'small muted', text: `${formatNumber(doneAll)}/${countLabel(levelGroups.length, L, 'group', 'groups', 'مجموعة', 'مجموعات')}` }),
     ]),
     el('div', { class: 'mt' }),
     el('div', { class: 'lesson-list' }, rows),
@@ -868,7 +875,7 @@ async function viewSection(view, sectionId) {
         el('span', { class: 'lesson-num' }, locked ? [icon('lock')] : (isDone ? [icon('check')] : [el('span', { text: String(g.index) })])),
         el('div', { class: 'lesson-titles' }, [
           el('div', { class: 't', text: lesson ? lesson.title : g.lessonId }),
-          el('div', { class: 's', text: `${groupLabel(g, L)} ${L === 'ar' ? 'من' : 'of'} ${total} · ${formatNumber(g.count)} ${t(L, 'sentences')}` }),
+          el('div', { class: 's', text: `${groupLabel(g, L)} ${L === 'ar' ? 'من' : 'of'} ${total} · ${countLabel(g.count, L, 'sentence', 'sentences', 'جملة', 'جمل')}` }),
         ]),
         el('span', { class: `chip ${locked ? 'chip-locked' : (isDone ? 'chip-done' : '')}`, text: locked
           ? (L === 'ar' ? 'مقفل' : 'Locked')
@@ -895,7 +902,7 @@ async function viewSection(view, sectionId) {
       el('h2', { text: L === 'ar' ? meta.ar : meta.en, style: { margin: '.4rem 0' } }),
       el('p', { class: 'muted', text: L === 'ar' ? meta.descAr : meta.descEn }),
       el('div', { class: 'progress mt' }, [el('span', { style: { width: `${pct(doneGroups, groups.length)}%` } })]),
-      el('p', { class: 'small muted', text: `${formatNumber(doneGroups)}/${formatNumber(groups.length)} ${L === 'ar' ? 'مجموعة' : 'groups'} · ${formatNumber(sectionSentences)} ${t(L, 'sentences')}` }),
+      el('p', { class: 'small muted', text: `${formatNumber(doneGroups)}/${countLabel(groups.length, L, 'group', 'groups', 'مجموعة', 'مجموعات')} · ${countLabel(sectionSentences, L, 'sentence', 'sentences', 'جملة', 'جمل')}` }),
     ]),
     el('div', { class: 'mt' }),
     items,
