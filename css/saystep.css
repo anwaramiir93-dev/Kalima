@@ -595,3 +595,90 @@ body.ss-ui, body.ss-ui button, body.ss-ui input, body.ss-ui select, body.ss-ui t
 body.ss-ui[dir='rtl'], body.ss-ui [dir='rtl'] {
   font-family: 'Cairo', 'Nunito', ui-rounded, system-ui, 'Segoe UI', Tahoma, sans-serif;
 }
+
+/* ---------- part 16: native-style More screen ---------- */
+body.ss-ui .more-head { padding-bottom: 4px; }
+body.ss-ui .more-head h2 { font-size: 1.5rem; }
+
+body.ss-ui .more-profile {
+  display: flex; align-items: center; gap: 14px;
+  padding: 16px 18px; margin: 6px 0 4px;
+  background: #fff; border-radius: 22px;
+  box-shadow: 0 8px 22px rgba(180, 120, 90, .10);
+  text-decoration: none; color: var(--ss-ink);
+}
+body.ss-ui .more-profile:active { transform: scale(.985); }
+body.ss-ui .more-avatar {
+  width: 52px; height: 52px; border-radius: 50%;
+  display: grid; place-items: center; flex: 0 0 52px;
+  background: var(--ss-red); color: #fff;
+  font-weight: 800; font-size: 1.05rem; letter-spacing: .5px;
+}
+body.ss-ui .more-profile.is-empty .more-avatar { background: var(--ss-peach); color: var(--ss-red); }
+body.ss-ui .more-avatar svg { width: 24px; height: 24px; }
+body.ss-ui .more-profile-texts { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+body.ss-ui .more-profile-texts strong { font-size: 1.05rem; font-weight: 800; }
+body.ss-ui .more-profile-sub { font-size: .82rem; color: var(--ss-ink-2); }
+body.ss-ui .more-profile > svg { width: 16px; height: 16px; color: var(--ss-ink-3); }
+
+body.ss-ui .more-group { margin-top: 18px; }
+body.ss-ui .more-group-title {
+  margin: 0 0 8px 6px; font-size: .78rem; font-weight: 800;
+  letter-spacing: .06em; text-transform: uppercase; color: var(--ss-ink-2);
+}
+body.ss-ui .more-group-card, body.ss-ui .more-disclosure {
+  background: #fff; border-radius: 20px; overflow: hidden;
+  box-shadow: 0 6px 18px rgba(180, 120, 90, .08);
+}
+body.ss-ui .more-group-card > * + *, body.ss-ui .more-disclosure + .more-disclosure { border-top: 1px solid var(--ss-line); }
+body.ss-ui .more-disclosure { margin-top: 10px; }
+body.ss-ui .more-disclosure summary { list-style: none; cursor: pointer; }
+body.ss-ui .more-disclosure summary::-webkit-details-marker { display: none; }
+body.ss-ui .more-disclosure[open] summary > svg { transform: rotate(90deg); }
+body.ss-ui .more-disclosure-body { padding: 2px 16px 8px; border-top: 1px solid var(--ss-line); }
+
+body.ss-ui .more-hub-row {
+  display: flex; align-items: center; gap: 14px;
+  min-height: 56px; padding: 0 16px;
+  text-decoration: none; color: var(--ss-ink);
+  -webkit-tap-highlight-color: transparent;
+  transition: background .12s ease;
+}
+body.ss-ui .more-hub-row:active { background: var(--ss-peach-soft); }
+body.ss-ui .more-hub-label { flex: 1; font-size: 1rem; font-weight: 700; }
+body.ss-ui .more-hub-row .more-icon {
+  width: 34px; height: 34px; border-radius: 10px; flex: 0 0 34px;
+  display: grid; place-items: center;
+  background: var(--ss-peach-soft); color: var(--ss-red);
+}
+body.ss-ui .more-hub-row .more-icon svg { width: 19px; height: 19px; }
+body.ss-ui .more-hub-row > svg { width: 15px; height: 15px; color: var(--ss-ink-3); opacity: .8; }
+body.ss-ui .more-group-card > * + * .more-hub-row { border-top: 1px solid var(--ss-line); }
+
+body.ss-ui .more-foot { margin: 22px 0 6px; text-align: center; }
+body.ss-ui .more-foot-meta {
+  margin: 0; font-size: .78rem; color: var(--ss-ink-2);
+  display: flex; justify-content: center; align-items: center; gap: 6px; flex-wrap: wrap;
+}
+body.ss-ui .more-foot-dot { opacity: .5; }
+body.ss-ui .more-foot-line { margin: 4px 0 0; font-size: .78rem; color: var(--ss-ink-3); }
+body.ss-ui .more-danger-zone { margin-top: 18px; }
+body.ss-ui .app-main, body.ss-ui #view { padding-bottom: 96px; }
+
+/* ---------- part 17: group titles stay muted grey ---------- */
+body.ss-ui .more-group-title {
+  color: var(--ss-ink-2) !important;
+  -webkit-text-fill-color: var(--ss-ink-2) !important;
+  background: none !important;
+}
+body.ss-ui .more-foot, body.ss-ui .more-foot p {
+  -webkit-text-fill-color: currentColor;
+}
+
+/* part 18: literal colour, no inheritance surprises */
+body.ss-ui h3.more-group-title, body.ss-ui .more-group > .more-group-title {
+  color: #8B7671 !important;
+  -webkit-text-fill-color: #8B7671 !important;
+  background: transparent !important;
+  background-image: none !important;
+}
