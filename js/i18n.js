@@ -433,7 +433,7 @@ export const I18N = {
     themeAppearanceDesc: 'Light, dark or system',
     offlineContent: 'Offline Content',
     offlineContentDesc: 'Download lessons for offline use',
-    howToUse: 'How to Use Kalima',
+    howToUse: 'How to Use SayStep',
     howToUseDesc: 'A quick guide to the app',
     faqTitle: 'Frequently Asked Questions',
     faqDesc: 'Answers to common questions',
