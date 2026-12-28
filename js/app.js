@@ -135,7 +135,7 @@ function renderShell() {
     el('div', { class: 'header-inner' }, [
       el('a', { class: 'brand', href: '#/' }, [
         el('img', { class: 'brand-badge', src: './icons/icon-192.png', alt: '', width: '38', height: '38', decoding: 'async' }),
-        el('span', { class: 'brand-name', text: 'SayStep' }),
+        el('span', { class: 'brand-name', text: 'Kalima' }),
       ]),
       el('nav', { class: 'main-nav', 'aria-label': 'Main' }, [
         navLink('navHome', '#/', 'home'),
@@ -225,6 +225,8 @@ async function handleRoute(route) {
   stopSpeaking(); // never let practice audio leak into the next screen
   window.scrollTo(0, 0);
   updateNavState(route.name);
+  const TITLE_KEYS = { home:'navHome', sections:'navSections', level:'navSections', section:'navSections', group:'navSections', lesson:'navSections', vocabulary:'navVocabulary', dialogues:'navDialogues', 'dialogue-practice':'navDialogues', review:'navReview', progress:'navProgress', stats:'navProgress', achievements:'achTitle', placement:'placeTitle', more:'navMore', profile:'profileTitle', audio:'audioSettings', help:'howToUse', faq:'faqTitle', history:'learningHistory' };
+  if (TITLE_KEYS[route.name]) docTitle(TITLE_KEYS[route.name]);
 
   try {
     if (route.name === 'home') return await viewDashboard(view);
@@ -247,10 +249,40 @@ async function handleRoute(route) {
     if (route.name === 'help') return await viewHelp(view);
     if (route.name === 'faq') return await viewFaq(view);
     if (route.name === 'history') return await viewHistory(view);
-    return await viewDashboard(view);
+    return viewNotFound(view);
   } catch (err) {
     renderErrorState(view, currentLang, err);
   }
+}
+
+function viewNotFound(view) {
+  const L = currentLang;
+  document.title = `Kalima — ${L === 'ar' ? 'الصفحة غير موجودة' : 'Page not found'}`;
+  view.replaceChildren(el('div', { class: 'card not-found-card' }, [
+    el('div', { class: 'not-found-code', text: '404', 'aria-hidden': 'true' }),
+    el('h1', { text: L === 'ar' ? 'الصفحة دي مش موجودة' : 'This page does not exist' }),
+    el('p', { class: 'muted', text: L === 'ar' ? 'يمكن الرابط قديم أو اتكتب غلط. ارجع للرئيسية وكمل من مكان ما وقفت.' : 'The link may be old or mistyped. Head home and continue where you left off.' }),
+    el('a', { class: 'btn btn-primary', href: '#/', text: L === 'ar' ? 'الرجوع للرئيسية' : 'Back to home' }),
+  ]));
+}
+
+function onboardingCard(L) {
+  let seen = false;
+  try { seen = localStorage.getItem('kalima_onboarded_v1') === '1'; } catch { seen = false; }
+  if (seen) return null;
+  const dismiss = () => { try { localStorage.setItem('kalima_onboarded_v1', '1'); } catch {} card.remove(); };
+  const steps = L === 'ar'
+    ? ['اسمع الجملة الإنجليزية', 'ابنِها حرف حرف من البلاطات', 'التلميح والتخطي موجودين، والغلطات بترجع في المراجعة', 'تقدمك محفوظ على الجهاز ده بس — اعمل نسخة احتياطية من «المزيد»']
+    : ['Listen to the English sentence', 'Build it letter by letter from the tiles', 'Hint and Skip are there; mistakes return in Revision', 'Progress is saved on this device only — back it up from More'];
+  const card = el('section', { class: 'card onboarding-card', 'aria-label': L === 'ar' ? 'أهلًا بك في Kalima' : 'Welcome to Kalima' }, [
+    el('h2', { text: L === 'ar' ? 'أهلًا بك في Kalima 👋' : 'Welcome to Kalima 👋' }),
+    el('ol', { class: 'onboarding-steps' }, steps.map((x) => el('li', { text: x }))),
+    el('div', { class: 'row onboarding-actions' }, [
+      el('a', { class: 'btn btn-primary', href: '#/placement', text: L === 'ar' ? 'حدّد مستواك أولًا' : 'Check your level first', onclick: dismiss }),
+      el('button', { class: 'btn', text: L === 'ar' ? 'ابدأ على طول' : 'Start right away', onclick: dismiss }),
+    ]),
+  ]);
+  return card;
 }
 
 function loading(view) {
@@ -539,7 +571,8 @@ async function viewDashboard(view) {
     pathsGrid,
   ]);
 
-  view.replaceChildren(homeHead, searchRow, catRow, pathsSection, hero, quickActions, statGrid, achSection, ...(firstVisitCard ? [firstVisitCard] : []), goalCard, reviewCard);
+  const onboard = (overview.totalAnswers === 0 && overview.completedLessons === 0) ? onboardingCard(L) : null;
+  view.replaceChildren(...(onboard ? [onboard] : []), homeHead, searchRow, catRow, pathsSection, hero, quickActions, statGrid, achSection, ...(firstVisitCard ? [firstVisitCard] : []), goalCard, reviewCard);
 
   // achievements strip loads async (real data) without blocking the dashboard
   renderAchievementsStrip().then((strip) => {
@@ -1418,14 +1451,7 @@ async function viewMore(view) {
       el('span', { class: 'chip', text: `v${APP_VERSION}` }),
     ]),
     el('p', { class: 'small more-note', text: t(L, 'designedBy') }),
-    el('a', {
-      class: 'small more-note more-contact',
-      href: 'https://wa.me/20' + '1066227553',
-      target: '_blank',
-      rel: 'noopener noreferrer',
-      text: `${t(L, 'contactFeedback')}: 01066227553`,
-      'aria-label': `${t(L, 'contactFeedback')} 01066227553`,
-    }),
+    el('p', { class: 'small muted more-note', text: L === 'ar' ? 'تقدمك محفوظ على هذا الجهاز فقط — صدّر نسخة احتياطية من الإعدادات قبل تغيير الموبايل.' : 'Your progress is saved on this device only — export a backup from Settings before changing phones.' }),
   ]);
 
   view.replaceChildren(

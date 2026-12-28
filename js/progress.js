@@ -31,13 +31,14 @@ async function loadMap(key) {
  * Record one answered exercise.
  * status: 'correct' | 'minor' | 'incorrect' | 'skipped'
  */
-export async function recordAttempt({ lessonId, exerciseId, type, status, timeMs = 0, tags = [] }) {
+export async function recordAttempt({ lessonId, exerciseId, type, status, timeMs = 0, tags = [], usedHint = false }) {
   const attempts = await loadMap(K.attempts);
   const list = attempts[exerciseId] || [];
   list.push({
     lessonId,
     type,
     status,
+    usedHint: !!usedHint,
     tags,
     timeMs,
     at: Date.now(),
@@ -143,9 +144,8 @@ export async function getOverview() {
   let total = 0, correct = 0, timeMs = 0;
   for (const list of Object.values(attempts)) {
     for (const a of list) {
-      if (a.status === 'skipped') continue;
-      total += 1;
-      if (a.status === 'correct') correct += 1;
+      total += 1; // skipped counts too: accuracy must not flatter
+      if (a.status === 'correct') correct += a.usedHint ? 0.5 : 1;
       timeMs += Math.min(a.timeMs || 0, 5 * 60000);
     }
   }

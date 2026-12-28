@@ -1125,6 +1125,7 @@ export async function renderLessonPlayer(container, lessonId, opts = {}) {
         status,
         timeMs,
         tags: ex.grammarTags || [],
+        usedHint: hintUsedSet.has(ex.id),
       });
       if (reviewMode) {
         await gradeReview(ex.id, status === 'correct' || status === 'minor');
