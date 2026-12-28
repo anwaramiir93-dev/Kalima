@@ -307,3 +307,11 @@ html[lang="ar"] .brand-name, html[lang="ar"] h1, html[lang="ar"] h2, html[lang="
    pinned and printed the section label on top of the lesson title. */
 .player-head { position: static; top: auto; z-index: auto; }
 .card-actions { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+
+/* Resting screen: one action. Check and Skip share a row; the secondary
+   controls (restart, replay, next) appear only with the result. */
+.card-actions { display: flex; flex-wrap: nowrap; gap: .5rem; align-items: center; }
+.card-actions .btn-primary { flex: 1 1 auto; }
+.card-actions .btn-round, .card-actions .btn-ghost { flex: 0 0 auto; }
+.lw-footer-controls { display: none; }
+.sentence-card.is-checked .lw-footer-controls { display: flex; }
