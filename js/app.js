@@ -500,7 +500,7 @@ async function viewDashboard(view) {
   const heroStats = el('div', { class: 'hero-stats' }, [
     el('div', { class: 'hero-stat' }, [icon('pen'), el('span', { text: `${formatNumber(today.count)} / ${formatNumber(settings.dailyGoal)} ${t(L, 'goalDoneToday')}` })]),
     el('div', { class: 'hero-stat' }, [icon('clock'), el('span', { text: `${formatDuration(today.timeMs)} ${t(L, 'todayTime')}` })]),
-    el('div', { class: 'hero-stat' }, [icon('flame'), el('span', { text: `${formatNumber(overview.streak)} ${t(L, 'streakDays')}` })]),
+    el('div', { class: 'hero-stat' }, [icon('flame'), el('span', { text: countPhrase(overview.streak, L, 'streakDays') })]),
   ]);
 
   const hero = el('section', { class: 'hero', 'aria-label': t(L, 'todaysPlan') }, [
@@ -525,10 +525,10 @@ async function viewDashboard(view) {
 
   // ---- 2 x 2 stat tiles (real data, real icons, pastel per spec) ----
   const statGrid = el('div', { class: 'stat-grid mb' }, [
-    statCard(formatNumber(overview.completedLessons), t(L, 'completedLessons'), 'books'),
-    statCard(formatNumber(overview.totalAnswers), t(L, 'practicedSentences'), 'pen'),
+    statCard(formatNumber(overview.completedLessons), countPhrase(overview.completedLessons, L, 'completedLessons', false), 'books'),
+    statCard(formatNumber(overview.totalAnswers), countPhrase(overview.totalAnswers, L, 'practicedSentences', false), 'pen'),
     statCard(`${overview.accuracy}%`, t(L, 'accuracy'), 'target'),
-    statCard(formatNumber(overview.streak), t(L, 'streakDays'), 'flame'),
+    statCard(formatNumber(overview.streak), countPhrase(overview.streak, L, 'streakDays', false), 'flame'),
     statCard(formatNumber(totalXp), t(L, 'xpTotal'), 'sparkle'),
   ]);
 
@@ -635,6 +635,24 @@ function statCard(value, label, iconName) {
 
 function formatNumber(n) {
   return new Intl.NumberFormat(currentLang === 'ar' ? 'ar-EG' : 'en-US').format(n);
+}
+
+/* Arabic-aware count phrase: 1 singular, 2 dual, 3-10 plural, 11+ singular, 0 plural. */
+const AR_COUNT_FORMS = {
+  streakDays: ['يوم ورا بعض', 'يومين ورا بعض', 'أيام ورا بعض'],
+  practicedSentences: ['جملة اتدربت عليها', 'جملتين اتدربت عليهم', 'جمل اتدربت عليها'],
+  completedLessons: ['درس خلّصته', 'درسّين خلّصتهم', 'دروس خلّصتها'],
+};
+function countPhrase(n, L, key, withNumber = true) {
+  const v = Number(n) || 0;
+  const forms = AR_COUNT_FORMS[key];
+  if (L !== 'ar' || !forms) {
+    const label = t(L, key);
+    return withNumber ? `${formatNumber(v)} ${label}` : label;
+  }
+  const phrase = v === 1 ? forms[0] : v === 2 ? forms[1] : (v === 0 || (v >= 3 && v <= 10)) ? forms[2] : forms[0];
+  if (!withNumber) return phrase;
+  return v === 2 ? phrase : `${formatNumber(v)} ${phrase}`;
 }
 
 /* ============================================================
