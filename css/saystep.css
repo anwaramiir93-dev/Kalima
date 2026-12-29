@@ -51,7 +51,7 @@ body.ss-ui
   --ss-sh-1: 0 4px 14px rgba(196, 116, 82, .10);
   --ss-sh-2: 0 10px 30px rgba(196, 116, 82, .13);
   --ss-sh-3: 0 18px 44px rgba(196, 116, 82, .18);
-  --ss-font: 'Nunito', ui-rounded, 'SF Pro Rounded', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ss-font: 'Nunito', 'Cairo', ui-rounded, 'SF Pro Rounded', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --ss-font-ar: 'Cairo', 'Noto Naskh Arabic', 'Geeza Pro', Tahoma, sans-serif;
   --ss-font-ar-read: 'Noto Naskh Arabic', 'Cairo', 'Geeza Pro', Tahoma, serif;
   --ss-tap: 48px;
@@ -595,7 +595,7 @@ body.ss-ui .more-section-heading .ui-icon { color: var(--ss-red); }
 
 /* ---------- part 15: font stack (self-hosted first, system fallback) ---------- */
 body.ss-ui, body.ss-ui button, body.ss-ui input, body.ss-ui select, body.ss-ui textarea {
-  font-family: 'Nunito', ui-rounded, 'SF Pro Rounded', 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  font-family: 'Nunito', 'Cairo', ui-rounded, 'SF Pro Rounded', 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
 }
 body.ss-ui[dir='rtl'], body.ss-ui [dir='rtl'] {
   font-family: 'Cairo', 'Nunito', ui-rounded, system-ui, 'Segoe UI', Tahoma, sans-serif;
