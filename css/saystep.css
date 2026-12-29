@@ -16,7 +16,11 @@ body.ss-ui
   unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+08E3-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFF; }
 @font-face { font-family: 'Cairo'; font-style: normal; font-weight: 400; font-display: swap;
   src: url('../fonts/cairo-latin-400.woff2') format('woff2');
-  unicode-range: U+0000-00FF, U+2000-206F; }:root {
+  unicode-range: U+0000-00FF, U+2000-206F; }
+/* Noto Naskh Arabic Regular — the Arabic reading face (sentences, translations) */
+@font-face { font-family: 'Noto Naskh Arabic'; font-style: normal; font-weight: 400; font-display: swap;
+  src: url('../fonts/noto-naskh-400.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC; }:root {
   
   --ss-cream: #FFF6EC;
   --ss-cream-deep: #FFEDDD;
@@ -49,6 +53,7 @@ body.ss-ui
   --ss-sh-3: 0 18px 44px rgba(196, 116, 82, .18);
   --ss-font: 'Nunito', ui-rounded, 'SF Pro Rounded', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --ss-font-ar: 'Cairo', 'Noto Naskh Arabic', 'Geeza Pro', Tahoma, sans-serif;
+  --ss-font-ar-read: 'Noto Naskh Arabic', 'Cairo', 'Geeza Pro', Tahoma, serif;
   --ss-tap: 48px;
 
   
@@ -950,3 +955,17 @@ body.ss-ui .duo-sheet, body.ss-ui .duo-sheet-body, body.ss-ui .search-panel { ov
 @media (prefers-reduced-motion: reduce) {
   body.ss-ui *, body.ss-ui *::before, body.ss-ui *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
 }
+
+/* ---------- part 17: Arabic reading text uses Noto Naskh Arabic Regular ---------- */
+/* Sentences and their Arabic meanings are read, not scanned: naskh at regular weight. */
+body.ss-ui .sentence-ar,
+body.ss-ui .ar-meaning,
+body.ss-ui .book-chat-ar,
+body.ss-ui .book-dialogue-ar,
+body.ss-ui .wc-ar,
+body.ss-ui .vocab-ar {
+  font-family: var(--ss-font-ar-read);
+  font-weight: 400;
+}
+body.ss-ui .sentence-ar { font-size: 1.22rem; line-height: 1.75; }
+body.ss-ui .feedback .ar-meaning, body.ss-ui .ar-meaning { line-height: 1.7; }
