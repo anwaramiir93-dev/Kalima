@@ -3,7 +3,7 @@ const dialogue = {
   id: 42,
   level: 2,
   title: "How lovely to hear from you!",
-  titleAr: "مكالمة بين صاحبين",
+  titleAr: "مكالمة بين صحاب",
   groups:[
     {
       label: "",

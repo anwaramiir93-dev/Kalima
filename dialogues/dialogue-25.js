@@ -31,7 +31,7 @@ const dialogue = {
         [
           "Mike",
           "What are the people like?",
-          "الناس هناك إيه؟"
+          "الناس هناك طبعهم إيه؟"
         ],
         [
           "Mary",

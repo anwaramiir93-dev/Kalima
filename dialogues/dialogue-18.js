@@ -4,7 +4,7 @@ const dialogue = {
   dialogueId: 18,
   level: 2,
   title: "Can you spell your name?",
-  titleAr: "التهجئة والجمارك",
+  titleAr: "تهجّي وجمارك",
   section: "daily-life",
   level: "A1",
   estimatedMinutes: 9,

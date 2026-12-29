@@ -3,7 +3,7 @@ const dialogue = {
   id: 38,
   level: 2,
   title: "You have to pay for the prescription",
-  titleAr: "زيارة للدكتور",
+  titleAr: "رايح للدكتور",
   groups:[
     {
       label: "",

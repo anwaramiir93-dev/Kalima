@@ -3,7 +3,7 @@ const dialogue = {
   id: 37,
   level: 2,
   title: "There's a little but not much",
-  titleAr: "شراء وحاجات بالكمية",
+  titleAr: "بنشتري وحاجات",
   groups:[
     {
       label: "",

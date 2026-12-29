@@ -3,7 +3,7 @@ const dialogue = {
   id: 40,
   level: 2,
   title: "It's a lovely day, isn't it?",
-  titleAr: "أسئلة في آخر الجملة",
+  titleAr: "أسئلة في آخر الكلام",
   groups:[
     {
       label: "",

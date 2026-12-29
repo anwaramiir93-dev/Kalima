@@ -3,7 +3,7 @@ const dialogue = {
   id: 44,
   level: 2,
   title: "What's... Like?",
-  titleAr: "الشخصية والتفضيلات",
+  titleAr: "طبعك وتحب إيه",
   groups:[
     {
       label: "",
@@ -41,7 +41,7 @@ const dialogue = {
         [
           "Sam",
           "What a pretty name! What's she like?",
-          "اسم جميل! هي عاملة إيه؟"
+          "اسم جميل! هي طبيعتها إيه؟"
         ],
         [
           "Peter",

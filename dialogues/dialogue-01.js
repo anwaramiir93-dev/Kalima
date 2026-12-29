@@ -3,7 +3,7 @@ export default{
   dialogueId: 1,
 
   title: "Hello, I'm Khaled",
-  titleAr: "التعرف على بعض",
+  titleAr: "نتعرف على بعض",
   section: "foundations",
   level: "A1",
   estimatedMinutes: 5,

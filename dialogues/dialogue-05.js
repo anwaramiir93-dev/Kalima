@@ -18,7 +18,7 @@ export default{
     examples: [
       {
         "en": "Quiet please.",
-        "ar": "بصوت واطي لو سمحت."
+        "ar": "اسكتوا شوية."
       },
       {
         "en": "Let's play a game.",
@@ -33,7 +33,7 @@ export default{
   vocabulary: [
     {
       "word": "Quiet please",
-      "meaningAr": "بصوت واطي لو سمحت.",
+      "meaningAr": "اسكتوا شوية.",
       "example": "Quiet please."
     },
     {
@@ -76,7 +76,7 @@ export default{
     {
       "type": "listen-and-type",
       "en": "Quiet please.",
-      "ar": "بصوت واطي لو سمحت.",
+      "ar": "اسكتوا شوية.",
       "difficulty": 1,
       "acceptedAnswers": [
         "Quiet please."
@@ -128,7 +128,7 @@ export default{
     {
       "type": "fill-blank",
       "en": "Quiet please.",
-      "ar": "بصوت واطي لو سمحت.",
+      "ar": "اسكتوا شوية.",
       "display": "___ please.",
       "blankWord": "Quiet",
       "acceptedAnswers": [
@@ -205,9 +205,9 @@ export default{
     {
       "type": "multiple-choice",
       "question": "What does “Quiet please.” mean?",
-      "ar": "بصوت واطي لو سمحت.",
+      "ar": "اسكتوا شوية.",
       "options": [
-        "بصوت واطي لو سمحت.",
+        "اسكتوا شوية.",
         "يلا نلعب لعبة.",
         "دي فكرة حلوة أوي!"
       ],
@@ -224,7 +224,7 @@ export default{
       "ar": "يلا نلعب لعبة.",
       "options": [
         "يلا نلعب لعبة.",
-        "بصوت واطي لو سمحت.",
+        "اسكتوا شوية.",
         "دي فكرة حلوة أوي!"
       ],
       "answerIndex": 0,
@@ -243,7 +243,7 @@ export default{
         [
           "Mary",
           "Quiet please.",
-          "بصوت واطي لو سمحت."
+          "اسكتوا شوية."
         ],
         [
           "John",
