@@ -26,7 +26,7 @@
 
 import { el, toast } from './utils.js';
 import { icon, iconLabel } from './icons.js';
-import { t } from './i18n.js';
+import { t, countLabel } from './i18n.js';
 import { getSettings } from './settings.js';
 import { checkAnswer, wordDiff } from './grading.js';
 import { speak, stopSpeaking, speakWordByWord, pausePlayback, resumePlayback, getAudioState, isSupported as speechSupported, loadVoices, englishVoices } from './speech.js';
@@ -191,6 +191,10 @@ export async function renderLessonPlayer(container, lessonId, opts = {}) {
   let lastResult = null;      // {status, ...}
   let exStart = Date.now();
   let sessionStart = Date.now();
+  // A long lesson is played in short sessions: a break every SESSION_SIZE sentences.
+  const SESSION_SIZE = 10;
+  let sessionFrom = 0;              // first exercise index of the current session
+  let sessionFromAt = sessionStart;
   let results = new Array(exercises.length).fill(null);
   let retryMode = false;      // session re-runs previously wrong exercises
   const originalExercises = exercises; // for retry index mapping
@@ -1232,13 +1236,52 @@ export async function renderLessonPlayer(container, lessonId, opts = {}) {
     dismissDuoSheet();
     stopSpeaking();
     stopWordByWordUi();
-    if (idx < exercises.length - 1) {
-      idx += 1;
-      renderExercise();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    } else {
-      renderSummary();
-    }
+    if (idx >= exercises.length - 1) { renderSummary(); return; }
+    const nextIdx = idx + 1;
+    const atSessionEnd = !reviewMode && !retryMode && !opts.group && nextIdx % SESSION_SIZE === 0;
+    if (atSessionEnd) { renderSessionBreak(nextIdx); return; }
+    idx = nextIdx;
+    renderExercise();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // ---------- session break ----------
+  // Says what was done in this block, without congratulating, then continues.
+  function renderSessionBreak(nextIdx) {
+    if (exerciseTimerId) { clearInterval(exerciseTimerId); exerciseTimerId = null; }
+    dismissDuoSheet();
+    stopSpeaking();
+    stopWordByWordUi();
+    const ar = L === 'ar';
+    const fmt = (n) => new Intl.NumberFormat(ar ? 'ar-EG' : 'en-US').format(n);
+    const slice = results.slice(sessionFrom, nextIdx).filter(Boolean);
+    const firstTry = slice.filter((r) => r.status === 'correct').length;
+    const remaining = exercises.length - nextIdx;
+    const mins = Math.max(1, Math.round((Date.now() - sessionFromAt) / 60000));
+    const row = (k, v) => el('div', { class: 'row-between' }, [el('span', { class: 'muted', text: k }), el('b', { text: v })]);
+    body.replaceChildren(el('div', { class: 'done-card' }, [
+      el('h3', { text: t(L, 'sessionBreakTitle') }),
+      el('p', { class: 'muted', text: t(L, 'sessionBreakSub', { n: fmt(slice.length) }) }),
+      el('div', { class: 'summary-rows' }, [
+        row(t(L, 'sessionFirstTry'), `${fmt(firstTry)} / ${fmt(slice.length)}`),
+        row(t(L, 'timeSpent'), `${fmt(mins)} ${t(L, 'minutes')}`),
+        row(t(L, 'sessionRemaining'), countLabel('sentencesLeft', remaining, L)),
+      ]),
+      el('p', { class: 'muted small', text: t(L, 'sessionSavedNote') }),
+      el('div', { class: 'card-actions' }, [
+        el('button', {
+          class: 'btn btn-primary',
+          onclick: () => {
+            sessionFrom = nextIdx;
+            sessionFromAt = Date.now();
+            idx = nextIdx;
+            renderExercise();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          },
+        }, [iconLabel('arrowRight', t(L, 'continueSession'))]),
+      ]),
+    ]));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   // ---------- summary ----------
