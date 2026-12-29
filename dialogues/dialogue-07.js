@@ -2,7 +2,7 @@ export default{
   id: "lesson-007",
   dialogueId: 7,
   title: "Personal Details",
-  titleAr: "مقابلة عمل وبيانات شخصية",
+  titleAr: "مقابلة شغل وبيانات شخصية",
 
   section: "foundations",
   level: "A1",
@@ -14,46 +14,46 @@ export default{
   ],
   grammar: {
     explanation: "In this lesson, learn common expressions used for personal details. Notice the word order and the way each speaker asks or answers questions. Read each example aloud and compare it with the Arabic meaning.",
-    explanationAr: "في هذا الدرس هتتعلم التعبيرات الأساسية المرتبطة بموضوع «مقابلة عمل وبيانات شخصية». لاحظ ترتيب الكلمات وطريقة السؤال والإجابة في كل جملة، واقرأ الأمثلة بصوت عالٍ مع مقارنة معناها بالعربية.",
+    explanationAr: "في الدرس ده هتتعلم التعبيرات الأساسية بتاعة «مقابلة عمل وبيانات شخصية». خد بالك من ترتيب الكلمات وطريقة السؤال والجواب في كل جملة، واقرا الأمثلة بصوت عالي وقارنها بمعناها بالعربي.",
     examples: [
       {
         "en": "Good morning, sir.",
-        "ar": "صباح الخير سيدي."
+        "ar": "صباح الخير يا فندم."
       },
       {
         "en": "Good morning. Sit down please.",
-        "ar": "صباح الخير. تفضل بالجلوس من فضلك."
+        "ar": "صباح الخير. اتفضل اقعد."
       },
       {
         "en": "Thank you.",
-        "ar": "شكراً لك."
+        "ar": "شكرًا."
       }
     ]
   },
   vocabulary: [
     {
       "word": "Good morning sir",
-      "meaningAr": "صباح الخير سيدي.",
+      "meaningAr": "صباح الخير يا فندم.",
       "example": "Good morning, sir."
     },
     {
       "word": "Good morning Sit down please",
-      "meaningAr": "صباح الخير. تفضل بالجلوس من فضلك.",
+      "meaningAr": "صباح الخير. اتفضل اقعد.",
       "example": "Good morning. Sit down please."
     },
     {
       "word": "Thank you",
-      "meaningAr": "شكراً لك.",
+      "meaningAr": "شكرًا.",
       "example": "Thank you."
     },
     {
       "word": "How are you",
-      "meaningAr": "كيف حالك؟",
+      "meaningAr": "إزيك؟",
       "example": "How are you?"
     },
     {
       "word": "I'm very well and you",
-      "meaningAr": "أنا بخير جداً، وأنتم؟",
+      "meaningAr": "أنا كويس جدًا، وإنت؟",
       "example": "I'm very well, and you?"
     },
     {
@@ -63,12 +63,12 @@ export default{
     },
     {
       "word": "How old are you",
-      "meaningAr": "كم عمرك؟",
+      "meaningAr": "عندك كام سنة؟",
       "example": "How old are you?"
     },
     {
       "word": "I'm twenty-five years old",
-      "meaningAr": "عمري خمسة وعشرون عاماً.",
+      "meaningAr": "عندي خمسة وعشرين سنة.",
       "example": "I'm twenty-five years old."
     }
   ],
@@ -76,7 +76,7 @@ export default{
     {
       "type": "listen-and-type",
       "en": "Good morning, sir.",
-      "ar": "صباح الخير سيدي.",
+      "ar": "صباح الخير يا فندم.",
       "difficulty": 1,
       "acceptedAnswers": [
         "Good morning, sir."
@@ -89,7 +89,7 @@ export default{
     {
       "type": "listen-and-type",
       "en": "Good morning. Sit down please.",
-      "ar": "صباح الخير. تفضل بالجلوس من فضلك.",
+      "ar": "صباح الخير. اتفضل اقعد.",
       "difficulty": 1,
       "acceptedAnswers": [
         "Good morning. Sit down please."
@@ -102,7 +102,7 @@ export default{
     {
       "type": "listen-and-type",
       "en": "Thank you.",
-      "ar": "شكراً لك.",
+      "ar": "شكرًا.",
       "difficulty": 1,
       "acceptedAnswers": [
         "Thank you."
@@ -115,7 +115,7 @@ export default{
     {
       "type": "listen-and-type",
       "en": "How are you?",
-      "ar": "كيف حالك؟",
+      "ar": "إزيك؟",
       "difficulty": 1,
       "acceptedAnswers": [
         "How are you?"
@@ -128,7 +128,7 @@ export default{
     {
       "type": "fill-blank",
       "en": "Good morning, sir.",
-      "ar": "صباح الخير سيدي.",
+      "ar": "صباح الخير يا فندم.",
       "display": "___ morning, sir.",
       "blankWord": "Good",
       "acceptedAnswers": [
@@ -143,7 +143,7 @@ export default{
     {
       "type": "fill-blank",
       "en": "Good morning. Sit down please.",
-      "ar": "صباح الخير. تفضل بالجلوس من فضلك.",
+      "ar": "صباح الخير. اتفضل اقعد.",
       "display": "___ morning. Sit down please.",
       "blankWord": "Good",
       "acceptedAnswers": [
@@ -158,7 +158,7 @@ export default{
     {
       "type": "fill-blank",
       "en": "Thank you.",
-      "ar": "شكراً لك.",
+      "ar": "شكرًا.",
       "display": "___ you.",
       "blankWord": "Thank",
       "acceptedAnswers": [
@@ -173,7 +173,7 @@ export default{
     {
       "type": "word-order",
       "en": "Good morning, sir.",
-      "ar": "صباح الخير سيدي.",
+      "ar": "صباح الخير يا فندم.",
       "words": [
         "sir",
         "morning,",
@@ -188,7 +188,7 @@ export default{
     {
       "type": "word-order",
       "en": "Good morning. Sit down please.",
-      "ar": "صباح الخير. تفضل بالجلوس من فضلك.",
+      "ar": "صباح الخير. اتفضل اقعد.",
       "words": [
         "please",
         "down",
@@ -205,11 +205,11 @@ export default{
     {
       "type": "multiple-choice",
       "question": "What does “Good morning, sir.” mean?",
-      "ar": "صباح الخير سيدي.",
+      "ar": "صباح الخير يا فندم.",
       "options": [
-        "صباح الخير سيدي.",
-        "صباح الخير. تفضل بالجلوس من فضلك.",
-        "شكراً لك."
+        "صباح الخير يا فندم.",
+        "صباح الخير. اتفضل اقعد.",
+        "شكرًا."
       ],
       "answerIndex": 0,
       "difficulty": 1,
@@ -221,11 +221,11 @@ export default{
     {
       "type": "multiple-choice",
       "question": "What does “Good morning. Sit down please.” mean?",
-      "ar": "صباح الخير. تفضل بالجلوس من فضلك.",
+      "ar": "صباح الخير. اتفضل اقعد.",
       "options": [
-        "صباح الخير. تفضل بالجلوس من فضلك.",
-        "صباح الخير سيدي.",
-        "شكراً لك."
+        "صباح الخير. اتفضل اقعد.",
+        "صباح الخير يا فندم.",
+        "شكرًا."
       ],
       "answerIndex": 0,
       "difficulty": 1,
@@ -243,32 +243,32 @@ export default{
         [
           "Sam",
           "Good morning, sir.",
-          "صباح الخير سيدي."
+          "صباح الخير يا فندم."
         ],
         [
           "Manager",
           "Good morning. Sit down please.",
-          "صباح الخير. تفضل بالجلوس من فضلك."
+          "صباح الخير. اتفضل اقعد."
         ],
         [
           "Sam",
           "Thank you.",
-          "شكراً لك."
+          "شكرًا."
         ],
         [
           "Manager",
           "How are you?",
-          "كيف حالك؟"
+          "إزيك؟"
         ],
         [
           "Sam",
           "I'm very well, and you?",
-          "أنا بخير جداً، وأنتم؟"
+          "أنا كويس جدًا، وإنت؟"
         ],
         [
           "Manager",
           "I'm very well. What's your name?",
-          "أنا بخير، شكراً لك. ما اسمك؟"
+          "أنا بخير، شكرًا. ما اسمك؟"
         ],
         [
           "Sam",
@@ -278,47 +278,47 @@ export default{
         [
           "Manager",
           "How old are you?",
-          "كم عمرك؟"
+          "عندك كام سنة؟"
         ],
         [
           "Sam",
           "I'm twenty-five years old.",
-          "عمري خمسة وعشرون عاماً."
+          "عندي خمسة وعشرين سنة."
         ],
         [
           "Manager",
           "What's your address?",
-          "ما عنوانك؟"
+          "ساكن فين؟"
         ],
         [
           "Sam",
           "1, Ahmed Orabi St.",
-          "1 شارع أحمد عرابي."
+          "١ شارع أحمد عرابي."
         ],
         [
           "Manager",
           "What's your telephone number?",
-          "ما رقم هاتفك؟"
+          "رقم تليفونك كام؟"
         ],
         [
           "Sam",
-          "5660071.",
-          "5660071."
+          "٥٦٦٠٠٧١.",
+          "٥٦٦٠٠٧١."
         ],
         [
           "Manager",
           "Are you married?",
-          "هل أنت متزوج؟"
+          "متجوز؟"
         ],
         [
           "Sam",
           "No, I'm not.",
-          "لا، لست متزوجاً."
+          "لأ، مش متجوز."
         ],
         [
           "Manager",
           "Where are you from?",
-          "من أي بلد أنت؟"
+          "إنت منين؟"
         ],
         [
           "Sam",
@@ -328,17 +328,17 @@ export default{
         [
           "Manager",
           "I'll call you.",
-          "سوف أتصل بك."
+          "هكلمك."
         ],
         [
           "Sam",
           "Thank you sir, good bye.",
-          "شكراً لك سيدي، وداعاً."
+          "شكرًا يا فندم، سلام."
         ],
         [
           "Manager",
           "Good bye.",
-          "وداعاً."
+          "سلام."
         ]
       ]
     }

@@ -3,7 +3,7 @@ const dialogue = {
   id: 34,
   level: 2,
   title: "Holiday plans",
-  titleAr: "خطط الإجازة",
+  titleAr: "خطط الأجازة",
   groups:[
     {
       label: "",
@@ -11,27 +11,27 @@ const dialogue = {
         [
           "Peter",
           "We are planning a holiday.",
-          "نخطط لقضاء عطلة."
+          "إحنا بنخطط لأجازة."
         ],
         [
           "Agent",
           "What about Tunisia?",
-          "ما رأيك في تونس؟"
+          "إيه رأيك في تونس؟"
         ],
         [
           "Peter",
           "We have been there already.",
-          "لقد زرناها من قبل."
+          "إحنا رحناها قبل كده."
         ],
         [
           "Agent",
           "Have you visited Sudan?",
-          "هل زرت السودان؟"
+          "زرت السودان؟"
         ],
         [
           "Peter",
           "No, I haven't.",
-          "لا، لم أزره."
+          "لأ، عمري ما رحت."
         ]
       ]
     }

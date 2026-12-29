@@ -2,7 +2,7 @@ export default{
   id: "lesson-014",
   dialogueId: 14,
   title: "How old is your grandmother?",
-  titleAr: "السؤال عن العمر",
+  titleAr: "تسأل عن السن",
   section: "daily-life",
   level: "A1",
   estimatedMinutes: 7,
@@ -13,61 +13,61 @@ export default{
   ],
   grammar: {
     explanation: "In this lesson, learn common expressions used for how old is your grandmother?. Notice the word order and the way each speaker asks or answers questions. Read each example aloud and compare it with the Arabic meaning.",
-    explanationAr: "في هذا الدرس هتتعلم التعبيرات الأساسية المرتبطة بموضوع «السؤال عن العمر». لاحظ ترتيب الكلمات وطريقة السؤال والإجابة في كل جملة، واقرأ الأمثلة بصوت عالٍ مع مقارنة معناها بالعربية.",
+    explanationAr: "في الدرس ده هتتعلم التعبيرات الأساسية بتاعة «السؤال عن العمر». خد بالك من ترتيب الكلمات وطريقة السؤال والجواب في كل جملة، واقرا الأمثلة بصوت عالي وقارنها بمعناها بالعربي.",
     examples: [
       {
         "en": "Hi. How are you, Sue?",
-        "ar": "مرحباً، كيف حالكِ يا سو؟"
+        "ar": "أهلًا، إزيك يا سو؟"
       },
       {
         "en": "I'm fine Jack, and you?",
-        "ar": "أنا بخير يا جاك، وأنت؟"
+        "ar": "أنا كويس يا جاك، وإنت؟"
       },
       {
         "en": "Fine. How is work?",
-        "ar": "بخير، كيف حال العمل؟"
+        "ar": "كويس. الشغل إيه أخباره؟"
       }
     ]
   },
   vocabulary: [
     {
       "word": "Hi How are you Sue",
-      "meaningAr": "مرحباً، كيف حالكِ يا سو؟",
+      "meaningAr": "أهلًا، إزيك يا سو؟",
       "example": "Hi. How are you, Sue?"
     },
     {
       "word": "I'm fine Jack and you",
-      "meaningAr": "أنا بخير يا جاك، وأنت؟",
+      "meaningAr": "أنا كويس يا جاك، وإنت؟",
       "example": "I'm fine Jack, and you?"
     },
     {
       "word": "Fine How is work",
-      "meaningAr": "بخير، كيف حال العمل؟",
+      "meaningAr": "كويس. الشغل إيه أخباره؟",
       "example": "Fine. How is work?"
     },
     {
       "word": "Not bad",
-      "meaningAr": "لا بأس.",
+      "meaningAr": "مش وحش.",
       "example": "Not bad."
     },
     {
       "word": "How is your grandmother",
-      "meaningAr": "كيف حال جدتكِ؟",
+      "meaningAr": "ستك إيه أخبارها؟",
       "example": "How is your grandmother?"
     },
     {
       "word": "She's seventy-five",
-      "meaningAr": "خمسة وسبعون عاماً.",
+      "meaningAr": "عندها خمسة وسبعين سنة.",
       "example": "She's seventy-five."
     },
     {
       "word": "Happy birthday to her",
-      "meaningAr": "عيد ميلاد سعيد لها.",
+      "meaningAr": "كل سنة وهي طيبة.",
       "example": "Happy birthday to her."
     },
     {
       "word": "Thank you Jack Bye",
-      "meaningAr": "شكراً لك يا جاك، إلى اللقاء.",
+      "meaningAr": "شكراً لك يا جاك، سلام.",
       "example": "Thank you, Jack. Bye."
     }
   ],
@@ -75,7 +75,7 @@ export default{
     {
       "type": "listen-and-type",
       "en": "Hi. How are you, Sue?",
-      "ar": "مرحباً، كيف حالكِ يا سو؟",
+      "ar": "أهلًا، إزيك يا سو؟",
       "difficulty": 1,
       "acceptedAnswers": [
         "Hi. How are you, Sue?"
@@ -88,7 +88,7 @@ export default{
     {
       "type": "listen-and-type",
       "en": "I'm fine Jack, and you?",
-      "ar": "أنا بخير يا جاك، وأنت؟",
+      "ar": "أنا كويس يا جاك، وإنت؟",
       "difficulty": 1,
       "acceptedAnswers": [
         "I'm fine Jack, and you?"
@@ -101,7 +101,7 @@ export default{
     {
       "type": "listen-and-type",
       "en": "Fine. How is work?",
-      "ar": "بخير، كيف حال العمل؟",
+      "ar": "كويس. الشغل إيه أخباره؟",
       "difficulty": 1,
       "acceptedAnswers": [
         "Fine. How is work?"
@@ -114,7 +114,7 @@ export default{
     {
       "type": "listen-and-type",
       "en": "Not bad.",
-      "ar": "لا بأس.",
+      "ar": "مش وحش.",
       "difficulty": 1,
       "acceptedAnswers": [
         "Not bad."
@@ -127,7 +127,7 @@ export default{
     {
       "type": "fill-blank",
       "en": "Hi. How are you, Sue?",
-      "ar": "مرحباً، كيف حالكِ يا سو؟",
+      "ar": "أهلًا، إزيك يا سو؟",
       "display": "Hi. ___ are you, Sue?",
       "blankWord": "How",
       "acceptedAnswers": [
@@ -142,7 +142,7 @@ export default{
     {
       "type": "fill-blank",
       "en": "I'm fine Jack, and you?",
-      "ar": "أنا بخير يا جاك، وأنت؟",
+      "ar": "أنا كويس يا جاك، وإنت؟",
       "display": "___ fine Jack, and you?",
       "blankWord": "I'm",
       "acceptedAnswers": [
@@ -157,7 +157,7 @@ export default{
     {
       "type": "fill-blank",
       "en": "Fine. How is work?",
-      "ar": "بخير، كيف حال العمل؟",
+      "ar": "كويس. الشغل إيه أخباره؟",
       "display": "___. How is work?",
       "blankWord": "Fine",
       "acceptedAnswers": [
@@ -172,7 +172,7 @@ export default{
     {
       "type": "word-order",
       "en": "Hi. How are you, Sue?",
-      "ar": "مرحباً، كيف حالكِ يا سو؟",
+      "ar": "أهلًا، إزيك يا سو؟",
       "words": [
         "Sue",
         "you,",
@@ -189,7 +189,7 @@ export default{
     {
       "type": "word-order",
       "en": "I'm fine Jack, and you?",
-      "ar": "أنا بخير يا جاك، وأنت؟",
+      "ar": "أنا كويس يا جاك، وإنت؟",
       "words": [
         "you",
         "and",
@@ -206,11 +206,11 @@ export default{
     {
       "type": "multiple-choice",
       "question": "What does “Hi. How are you, Sue?” mean?",
-      "ar": "مرحباً، كيف حالكِ يا سو؟",
+      "ar": "أهلًا، إزيك يا سو؟",
       "options": [
-        "مرحباً، كيف حالكِ يا سو؟",
-        "أنا بخير يا جاك، وأنت؟",
-        "بخير، كيف حال العمل؟"
+        "أهلًا، إزيك يا سو؟",
+        "أنا كويس يا جاك، وإنت؟",
+        "كويس. الشغل إيه أخباره؟"
       ],
       "answerIndex": 0,
       "difficulty": 1,
@@ -222,11 +222,11 @@ export default{
     {
       "type": "multiple-choice",
       "question": "What does “I'm fine Jack, and you?” mean?",
-      "ar": "أنا بخير يا جاك، وأنت؟",
+      "ar": "أنا كويس يا جاك، وإنت؟",
       "options": [
-        "أنا بخير يا جاك، وأنت؟",
-        "مرحباً، كيف حالكِ يا سو؟",
-        "بخير، كيف حال العمل؟"
+        "أنا كويس يا جاك، وإنت؟",
+        "أهلًا، إزيك يا سو؟",
+        "كويس. الشغل إيه أخباره؟"
       ],
       "answerIndex": 0,
       "difficulty": 1,
@@ -244,57 +244,57 @@ export default{
         [
           "Jack",
           "Hi. How are you, Sue?",
-          "مرحباً، كيف حالكِ يا سو؟"
+          "أهلًا، إزيك يا سو؟"
         ],
         [
           "Sue",
           "I'm fine Jack, and you?",
-          "أنا بخير يا جاك، وأنت؟"
+          "أنا كويس يا جاك، وإنت؟"
         ],
         [
           "Jack",
           "Fine. How is work?",
-          "بخير، كيف حال العمل؟"
+          "كويس. الشغل إيه أخباره؟"
         ],
         [
           "Sue",
           "Not bad.",
-          "لا بأس."
+          "مش وحش."
         ],
         [
           "Jack",
           "How is your grandmother?",
-          "كيف حال جدتكِ؟"
+          "ستك إيه أخبارها؟"
         ],
         [
           "Sue",
           "She's fine. Today is her birthday.",
-          "إنها بخير. اليوم عيد ميلادها."
+          "إنها أنا كويسة. اليوم عيد ميلادها."
         ],
         [
           "Jack",
           "Really! How old is she now?",
-          "حقاً! كم عمرها الآن؟"
+          "بجد! عندها كام سنة دلوقتي؟"
         ],
         [
           "Sue",
           "She's seventy-five.",
-          "خمسة وسبعون عاماً."
+          "عندها خمسة وسبعين سنة."
         ],
         [
           "Jack",
           "Happy birthday to her.",
-          "عيد ميلاد سعيد لها."
+          "كل سنة وهي طيبة."
         ],
         [
           "Sue",
           "Thank you, Jack. Bye.",
-          "شكراً لك يا جاك، إلى اللقاء."
+          "شكراً لك يا جاك، سلام."
         ],
         [
           "Jack",
           "Bye.",
-          "إلى اللقاء."
+          "سلام."
         ]
       ]
     }

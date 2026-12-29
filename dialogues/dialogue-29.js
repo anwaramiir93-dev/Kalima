@@ -11,17 +11,17 @@ const dialogue = {
         [
           "Chris",
           "Have we got any bread?",
-          "هل لدينا أي خبز؟"
+          "عندنا عيش؟"
         ],
         [
           "Laura",
           "Yes, we've got some.",
-          "نعم، لدينا بعضه."
+          "أيوه، عندنا شوية."
         ],
         [
           "Chris",
           "How much bread have we got?",
-          "كم لدينا من الخبز؟"
+          "عندنا عيش قد إيه؟"
         ],
         [
           "Laura",
@@ -31,57 +31,57 @@ const dialogue = {
         [
           "Chris",
           "There aren't many biscuits but we've got a lot of crisps.",
-          "لا يوجد الكثير من البسكويت، لكن لدينا الكثير من رقائق البطاطس."
+          "البسكوت مش كتير، بس عندنا شيبسي كتير."
         ],
         [
           "Laura",
           "Ok. We'll get some biscuits. What about peas?",
-          "حسناً، سنحضر بعض البسكويت. وماذا عن البازلاء؟"
+          "طيب. هنجيب شوية بسكوت. والبسلة؟"
         ],
         [
           "Chris",
           "There aren't many peas.",
-          "لا توجد بازلاء كثيرة."
+          "البسلة مش كتير."
         ],
         [
           "Laura",
           "Ok. Is there much rice?",
-          "حسناً، هل يوجد الكثير من الأرز؟"
+          "طيب. الرز كتير؟"
         ],
         [
           "Chris",
           "No, there isn't much rice, we'll buy some.",
-          "لا، لا يوجد الكثير من الأرز، سنشتري بعضاً منه."
+          "لأ، الرز مش كتير، هنجيب شوية."
         ],
         [
           "Laura",
           "How much rice do we need?",
-          "كم نحتاج من الأرز؟"
+          "محتاجين رز قد إيه؟"
         ],
         [
           "Chris",
           "Two packs.",
-          "عبوتان."
+          "كيسين."
         ],
         [
           "Laura",
           "Have we got any milk?",
-          "هل لدينا حليب؟"
+          "عندنا لبن؟"
         ],
         [
           "Chris",
           "No, we've got to buy some.",
-          "لا، علينا شراء بعضه."
+          "لأ، لازم نجيب."
         ],
         [
           "Laura",
           "How many boxes of milk?",
-          "كم علبة حليب؟"
+          "كام علبة لبن؟"
         ],
         [
           "Chris",
           "Four boxes.",
-          "أربع علب."
+          "أربع علبات."
         ]
       ]
     }

@@ -3,7 +3,7 @@ const dialogue = {
   id: 37,
   level: 2,
   title: "There's a little but not much",
-  titleAr: "التسوق والكميات",
+  titleAr: "شراء وحاجات بالكمية",
   groups:[
     {
       label: "",
@@ -11,62 +11,62 @@ const dialogue = {
         [
           "Jane",
           "How much milk do we need?",
-          "كم نحتاج من الحليب؟"
+          "محتاجين لبن قد إيه؟"
         ],
         [
           "Sarah",
           "Two pints.",
-          "مكيالان."
+          "لترين."
         ],
         [
           "Jane",
           "And how many eggs?",
-          "وكم بيضة؟"
+          "وكام بيضة؟"
         ],
         [
           "Sarah",
           "A dozen.",
-          "دزينة."
+          "دستة."
         ],
         [
           "Jane",
           "How many tomatoes?",
-          "كم نحتاج من الطماطم؟"
+          "وكام طماطم؟"
         ],
         [
           "Sarah",
           "A kilo is enough.",
-          "كيلو واحد يكفي."
+          "كيلو يكفي."
         ],
         [
           "Jane",
           "And butter, how much?",
-          "والزبدة، كم نحتاج؟"
+          "والزبدة، قد إيه؟"
         ],
         [
           "Sarah",
           "Just one packet.",
-          "عبوة واحدة فقط."
+          "باكو واحد بس."
         ],
         [
           "Jane",
           "Do we need anything else?",
-          "هل نحتاج شيئاً آخر؟"
+          "محتاجين حاجة تانية؟"
         ],
         [
           "Sarah",
           "We've got some bananas but there aren't any grapes.",
-          "لدينا بعض الموز لكن لا يوجد عنب."
+          "عندنا موز، بس مفيش عنب."
         ],
         [
           "Jane",
           "What about coffee?",
-          "وماذا عن القهوة؟"
+          "والقهوة؟"
         ],
         [
           "Sarah",
           "There is a little, but not much.",
-          "يوجد القليل، لكن ليس الكثير."
+          "في شوية، بس مش كتير."
         ]
       ]
     }

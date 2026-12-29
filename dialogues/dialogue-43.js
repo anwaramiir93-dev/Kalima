@@ -3,7 +3,7 @@ const dialogue = {
   id: 43,
   level: 2,
   title: "Phone conversations",
-  titleAr: "مكالمات هاتفية",
+  titleAr: "مكالمات تليفون",
   groups:[
     {
       label: "Call 1",
@@ -11,37 +11,37 @@ const dialogue = {
         [
           "A",
           "Hello.",
-          "مرحباً."
+          "أهلًا."
         ],
         [
           "B",
           "Hello. Is that Sandy?",
-          "مرحباً، هل هذه ساندي؟"
+          "أهلًا. ساندي؟"
         ],
         [
           "A",
           "No, I'm afraid she's out at the moment. Can I take a message?",
-          "هي بالخارج حالياً. هل يمكنني أخذ رسالة؟"
+          "لأ، هي برة دلوقتي للأسف. ممكن أسجلك رسالة؟"
         ],
         [
           "B",
           "Can you tell her that Clare phoned, and I'll try again later? Do you know what time she'll be back?",
-          "أخبريها أن كلار اتصلت وسأحاول لاحقاً. هل تعرفين متى ستعود؟"
+          "قولها إن كلير كلمت، وهحاول تاني بعدين. تعرف هي هترجع الساعة كام؟"
         ],
         [
           "A",
           "In about an hour, I think.",
-          "خلال ساعة تقريباً على ما أعتقد."
+          "بعد حوالي ساعة، على ما أظن."
         ],
         [
           "B",
           "Thanks. Good bye.",
-          "شكراً، وداعاً."
+          "شكراً، سلام."
         ],
         [
           "A",
           "Good bye.",
-          "وداعاً."
+          "سلام."
         ]
       ]
     },
@@ -51,57 +51,57 @@ const dialogue = {
         [
           "A",
           "Hello. 793421.",
-          "مرحباً، رقم 793421."
+          "أهلًا. ٧٩٣٤٢١."
         ],
         [
           "B",
           "Hello John. This is Sam.",
-          "أهلاً جون، معك سام."
+          "أهلًا جون. أنا سام."
         ],
         [
           "A",
           "Hi, Sam. How are you?",
-          "أهلاً سام، كيف حالك؟"
+          "أهلاً سام، إزيك؟"
         ],
         [
           "B",
           "Fine, thanks, and you?",
-          "بخير شكراً، وأنت؟"
+          "كويس، شكرًا، وإنت؟"
         ],
         [
           "A",
           "Did you have a nice weekend? You went away, didn't you?",
-          "هل قضيت عطلة أسبوع جيدة؟ لقد سافرت، أليس كذلك؟"
+          "قضيت ويك إند حلو؟ إنت سافرت، صح؟"
         ],
         [
           "B",
           "Yes, I went to London. It was lovely. I had a good time.",
-          "نعم، ذهبت إلى لندن. كانت رائعة وقضيت وقتاً ممتعاً."
+          "أيوه، رحت لندن. كانت حلوة. قضيت وقت كويس."
         ],
         [
           "B",
           "Can I borrow your racket? Mine is broken.",
-          "هل أستعير مضربك؟ مضربي مكسور."
+          "ممكن تسلفني المضرب؟ بتاعي مكسور."
         ],
         [
           "A",
           "Sure.",
-          "بالتأكيد."
+          "أكيد."
         ],
         [
           "B",
           "I'll come and get it in half an hour.",
-          "سآتي لآخذه بعد نصف ساعة."
+          "هجيلك آخده بعد نص ساعة."
         ],
         [
           "A",
           "Ok, I'll be in.",
-          "حسناً، سأكون في المنزل."
+          "طيب، هكون في البيت."
         ],
         [
           "B",
           "Ok. Bye.",
-          "حسناً، إلى اللقاء."
+          "حسناً، سلام."
         ]
       ]
     }

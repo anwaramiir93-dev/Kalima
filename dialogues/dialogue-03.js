@@ -14,31 +14,31 @@ export default{
   ],
   grammar: {
     explanation: "In this lesson, learn common expressions used for colours. Notice the word order and the way each speaker asks or answers questions. Read each example aloud and compare it with the Arabic meaning.",
-    explanationAr: "في هذا الدرس هتتعلم التعبيرات الأساسية المرتبطة بموضوع «الألوان». لاحظ ترتيب الكلمات وطريقة السؤال والإجابة في كل جملة، واقرأ الأمثلة بصوت عالٍ مع مقارنة معناها بالعربية.",
+    explanationAr: "في الدرس ده هتتعلم التعبيرات الأساسية بتاعة «الألوان». خد بالك من ترتيب الكلمات وطريقة السؤال والجواب في كل جملة، واقرا الأمثلة بصوت عالي وقارنها بمعناها بالعربي.",
     examples: [
       {
         "en": "Hi Samy, can I borrow your pen please?",
-        "ar": "مرحبا سامي، هل لي أن أستعير قلمك من فضلك؟"
+        "ar": "أهلًا سامي، ممكن تسلفني قلمك؟"
       },
       {
         "en": "I'm sorry Shadi, I lost it.",
-        "ar": "آسف يا شادي، لقد فقدته."
+        "ar": "معلش يا شادي، ضيّعته."
       },
       {
         "en": "Wait. I found a pen today.",
-        "ar": "لحظة، لقد وجدت قلماً اليوم."
+        "ar": "استنى، لقيت قلم النهارده."
       }
     ]
   },
   vocabulary: [
     {
       "word": "Is it green",
-      "meaningAr": "هل لونه أخضر؟",
+      "meaningAr": "لونه أخضر؟",
       "example": "Is it green?"
     },
     {
       "word": "What colour is your pen",
-      "meaningAr": "ما لون قلمك؟",
+      "meaningAr": "قلمك لونه إيه؟",
       "example": "What colour is your pen?"
     },
     {
@@ -48,7 +48,7 @@ export default{
     },
     {
       "word": "Is it green?",
-      "meaningAr": "هل لونه أخضر؟",
+      "meaningAr": "لونه أخضر؟",
       "example": "Is it green?"
     }
   ],
@@ -56,7 +56,7 @@ export default{
     {
       "type": "listen-and-type",
       "en": "Hi Samy, can I borrow your pen please?",
-      "ar": "مرحبا سامي، هل لي أن أستعير قلمك من فضلك؟",
+      "ar": "أهلًا سامي، ممكن تسلفني قلمك؟",
       "difficulty": 1,
       "acceptedAnswers": [
         "Hi Samy, can I borrow your pen please?"
@@ -69,7 +69,7 @@ export default{
     {
       "type": "listen-and-type",
       "en": "I'm sorry Shadi, I lost it.",
-      "ar": "آسف يا شادي، لقد فقدته.",
+      "ar": "معلش يا شادي، ضيّعته.",
       "difficulty": 1,
       "acceptedAnswers": [
         "I'm sorry Shadi, I lost it."
@@ -82,7 +82,7 @@ export default{
     {
       "type": "listen-and-type",
       "en": "Wait. I found a pen today.",
-      "ar": "لحظة، لقد وجدت قلماً اليوم.",
+      "ar": "استنى، لقيت قلم النهارده.",
       "difficulty": 1,
       "acceptedAnswers": [
         "Wait. I found a pen today."
@@ -95,7 +95,7 @@ export default{
     {
       "type": "listen-and-type",
       "en": "Is it green?",
-      "ar": "هل لونه أخضر؟",
+      "ar": "لونه أخضر؟",
       "difficulty": 1,
       "acceptedAnswers": [
         "Is it green?"
@@ -108,7 +108,7 @@ export default{
     {
       "type": "fill-blank",
       "en": "Hi Samy, can I borrow your pen please?",
-      "ar": "مرحبا سامي، هل لي أن أستعير قلمك من فضلك؟",
+      "ar": "أهلًا سامي، ممكن تسلفني قلمك؟",
       "display": "Hi ___, can I borrow your pen please?",
       "blankWord": "Samy",
       "acceptedAnswers": [
@@ -123,7 +123,7 @@ export default{
     {
       "type": "fill-blank",
       "en": "I'm sorry Shadi, I lost it.",
-      "ar": "آسف يا شادي، لقد فقدته.",
+      "ar": "معلش يا شادي، ضيّعته.",
       "display": "___ sorry Shadi, I lost it.",
       "blankWord": "I'm",
       "acceptedAnswers": [
@@ -138,7 +138,7 @@ export default{
     {
       "type": "fill-blank",
       "en": "Wait. I found a pen today.",
-      "ar": "لحظة، لقد وجدت قلماً اليوم.",
+      "ar": "استنى، لقيت قلم النهارده.",
       "display": "___. I found a pen today.",
       "blankWord": "Wait",
       "acceptedAnswers": [
@@ -153,7 +153,7 @@ export default{
     {
       "type": "word-order",
       "en": "I'm sorry Shadi, I lost it.",
-      "ar": "آسف يا شادي، لقد فقدته.",
+      "ar": "معلش يا شادي، ضيّعته.",
       "words": [
         "it",
         "lost",
@@ -171,7 +171,7 @@ export default{
     {
       "type": "word-order",
       "en": "Wait. I found a pen today.",
-      "ar": "لحظة، لقد وجدت قلماً اليوم.",
+      "ar": "استنى، لقيت قلم النهارده.",
       "words": [
         "today",
         "pen",
@@ -189,11 +189,11 @@ export default{
     {
       "type": "multiple-choice",
       "question": "What does “Hi Samy, can I borrow your pen please?” mean?",
-      "ar": "مرحبا سامي، هل لي أن أستعير قلمك من فضلك؟",
+      "ar": "أهلًا سامي، ممكن تسلفني قلمك؟",
       "options": [
-        "مرحبا سامي، هل لي أن أستعير قلمك من فضلك؟",
-        "آسف يا شادي، لقد فقدته.",
-        "لحظة، لقد وجدت قلماً اليوم."
+        "أهلًا سامي، ممكن تسلفني قلمك؟",
+        "معلش يا شادي، ضيّعته.",
+        "استنى، لقيت قلم النهارده."
       ],
       "answerIndex": 0,
       "difficulty": 1,
@@ -205,11 +205,11 @@ export default{
     {
       "type": "multiple-choice",
       "question": "What does “I'm sorry Shadi, I lost it.” mean?",
-      "ar": "آسف يا شادي، لقد فقدته.",
+      "ar": "معلش يا شادي، ضيّعته.",
       "options": [
-        "آسف يا شادي، لقد فقدته.",
-        "مرحبا سامي، هل لي أن أستعير قلمك من فضلك؟",
-        "لحظة، لقد وجدت قلماً اليوم."
+        "معلش يا شادي، ضيّعته.",
+        "أهلًا سامي، ممكن تسلفني قلمك؟",
+        "استنى، لقيت قلم النهارده."
       ],
       "answerIndex": 0,
       "difficulty": 1,
@@ -227,32 +227,32 @@ export default{
         [
           "Shadi",
           "Hi Samy, can I borrow your pen please?",
-          "مرحبا سامي، هل لي أن أستعير قلمك من فضلك؟"
+          "أهلًا سامي، ممكن تسلفني قلمك؟"
         ],
         [
           "Samy",
           "I'm sorry Shadi, I lost it.",
-          "آسف يا شادي، لقد فقدته."
+          "معلش يا شادي، ضيّعته."
         ],
         [
           "Shadi",
           "Wait. I found a pen today.",
-          "لحظة، لقد وجدت قلماً اليوم."
+          "استنى، لقيت قلم النهارده."
         ],
         [
           "Samy",
           "Is it green?",
-          "هل لونه أخضر؟"
+          "لونه أخضر؟"
         ],
         [
           "Shadi",
           "No, it isn't. It is red.",
-          "لا، ليس كذلك. إنه أحمر."
+          "لأ، ده أحمر."
         ],
         [
           "Samy",
           "What colour is your pen?",
-          "ما لون قلمك؟"
+          "قلمك لونه إيه؟"
         ],
         [
           "Shadi",

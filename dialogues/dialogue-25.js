@@ -3,7 +3,7 @@ const dialogue = {
   id: 25,
   level: 2,
   title: "It's colder than here",
-  titleAr: "المقارنات والوصف",
+  titleAr: "مقارنة ووصف",
   groups:[
     {
       label: "",
@@ -11,42 +11,42 @@ const dialogue = {
         [
           "Mike",
           "Where were you last week?",
-          "أين كنتِ الأسبوع الماضي؟"
+          "كنت فين الأسبوع اللي فات؟"
         ],
         [
           "Mary",
           "I was in Paris, the most romantic city in the world.",
-          "كنت في باريس، أروع مدينة رومانسية في العالم."
+          "كنت في باريس، أجمل مدينة في الدنيا."
         ],
         [
           "Mike",
           "What's the weather like there?",
-          "كيف الطقس هناك؟"
+          "الجو هناك إيه؟"
         ],
         [
           "Mary",
           "Wonderful, but it is colder than here.",
-          "رائع، لكنه أبرد من هنا."
+          "تحفة، بس أبرد من هنا."
         ],
         [
           "Mike",
           "What are the people like?",
-          "وكيف يبدو الناس؟"
+          "الناس هناك إيه؟"
         ],
         [
           "Mary",
           "They are more romantic and friendlier than the people here.",
-          "إنهم أكثر رومانسية ووداً من الناس هنا."
+          "أرومانسيين وألطف من الناس هنا."
         ],
         [
           "Mike",
           "What's the food like?",
-          "وماذا عن الطعام؟"
+          "الأكل هناك إيه؟"
         ],
         [
           "Mary",
           "The food is fantastic, but more expensive.",
-          "الطعام ممتاز لكنه أغلى ثمناً."
+          "الأكل جامد، بس أغلى."
         ]
       ]
     }

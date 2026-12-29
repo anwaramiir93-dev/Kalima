@@ -13,41 +13,41 @@ export default{
   ],
   grammar: {
     explanation: "In this lesson, learn common expressions used for a lot of arabs speak english. Notice the word order and the way each speaker asks or answers questions. Read each example aloud and compare it with the Arabic meaning.",
-    explanationAr: "في هذا الدرس هتتعلم التعبيرات الأساسية المرتبطة بموضوع «لغات العرب». لاحظ ترتيب الكلمات وطريقة السؤال والإجابة في كل جملة، واقرأ الأمثلة بصوت عالٍ مع مقارنة معناها بالعربية.",
+    explanationAr: "في الدرس ده هتتعلم التعبيرات الأساسية بتاعة «لغات العرب». خد بالك من ترتيب الكلمات وطريقة السؤال والجواب في كل جملة، واقرا الأمثلة بصوت عالي وقارنها بمعناها بالعربي.",
     examples: [
       {
         "en": "We are British and we speak English.",
-        "ar": "نحن بريطانيون ونتحدث الإنجليزية."
+        "ar": "إحنا إنجليز وبنكلم إنجليزي."
       },
       {
         "en": "What do the Arabs speak?",
-        "ar": "ماذا يتحدث العرب؟"
+        "ar": "العرب بيتكلموا إيه؟"
       },
       {
         "en": "They speak Arabic, but a lot of Arabs speak English too.",
-        "ar": "يتحدثون العربية، والكثير منهم يتحدث الإنجليزية أيضاً."
+        "ar": "بيتكلموا عربي، وكذا واحد منهم بيتكلم إنجليزي كمان."
       }
     ]
   },
   vocabulary: [
     {
       "word": "What do the Arabs speak",
-      "meaningAr": "ماذا يتحدث العرب؟",
+      "meaningAr": "العرب بيتكلموا إيه؟",
       "example": "What do the Arabs speak?"
     },
     {
       "word": "Sometimes we do",
-      "meaningAr": "في بعض الأحيان.",
+      "meaningAr": "ساعات.",
       "example": "Sometimes we do."
     },
     {
       "word": "They speak Arabic, but a lot of Arabs speak English too.",
-      "meaningAr": "يتحدثون العربية، والكثير منهم يتحدث الإنجليزية أيضاً.",
+      "meaningAr": "بيتكلموا عربي، وكذا واحد منهم بيتكلم إنجليزي كمان.",
       "example": "They speak Arabic, but a lot of Arabs speak English too."
     },
     {
       "word": "Do we learn other languages in Britain?",
-      "meaningAr": "هل نتعلم لغات أخرى في بريطانيا؟",
+      "meaningAr": "بنتعلم لغات تانية في إنجلترا؟",
       "example": "Do we learn other languages in Britain?"
     }
   ],
@@ -55,7 +55,7 @@ export default{
     {
       "type": "listen-and-type",
       "en": "We are British and we speak English.",
-      "ar": "نحن بريطانيون ونتحدث الإنجليزية.",
+      "ar": "إحنا إنجليز وبنكلم إنجليزي.",
       "difficulty": 1,
       "acceptedAnswers": [
         "We are British and we speak English."
@@ -68,7 +68,7 @@ export default{
     {
       "type": "listen-and-type",
       "en": "What do the Arabs speak?",
-      "ar": "ماذا يتحدث العرب؟",
+      "ar": "العرب بيتكلموا إيه؟",
       "difficulty": 1,
       "acceptedAnswers": [
         "What do the Arabs speak?"
@@ -81,7 +81,7 @@ export default{
     {
       "type": "listen-and-type",
       "en": "They speak Arabic, but a lot of Arabs speak English too.",
-      "ar": "يتحدثون العربية، والكثير منهم يتحدث الإنجليزية أيضاً.",
+      "ar": "بيتكلموا عربي، وكذا واحد منهم بيتكلم إنجليزي كمان.",
       "difficulty": 1,
       "acceptedAnswers": [
         "They speak Arabic, but a lot of Arabs speak English too."
@@ -94,7 +94,7 @@ export default{
     {
       "type": "listen-and-type",
       "en": "Do we learn other languages in Britain?",
-      "ar": "هل نتعلم لغات أخرى في بريطانيا؟",
+      "ar": "بنتعلم لغات تانية في إنجلترا؟",
       "difficulty": 1,
       "acceptedAnswers": [
         "Do we learn other languages in Britain?"
@@ -107,7 +107,7 @@ export default{
     {
       "type": "fill-blank",
       "en": "We are British and we speak English.",
-      "ar": "نحن بريطانيون ونتحدث الإنجليزية.",
+      "ar": "إحنا إنجليز وبنكلم إنجليزي.",
       "display": "We ___ British and we speak English.",
       "blankWord": "are",
       "acceptedAnswers": [
@@ -122,7 +122,7 @@ export default{
     {
       "type": "fill-blank",
       "en": "What do the Arabs speak?",
-      "ar": "ماذا يتحدث العرب؟",
+      "ar": "العرب بيتكلموا إيه؟",
       "display": "___ do the Arabs speak?",
       "blankWord": "What",
       "acceptedAnswers": [
@@ -137,7 +137,7 @@ export default{
     {
       "type": "fill-blank",
       "en": "They speak Arabic, but a lot of Arabs speak English too.",
-      "ar": "يتحدثون العربية، والكثير منهم يتحدث الإنجليزية أيضاً.",
+      "ar": "بيتكلموا عربي، وكذا واحد منهم بيتكلم إنجليزي كمان.",
       "display": "___ speak Arabic, but a lot of Arabs speak English too.",
       "blankWord": "They",
       "acceptedAnswers": [
@@ -152,7 +152,7 @@ export default{
     {
       "type": "word-order",
       "en": "We are British and we speak English.",
-      "ar": "نحن بريطانيون ونتحدث الإنجليزية.",
+      "ar": "إحنا إنجليز وبنكلم إنجليزي.",
       "words": [
         "English",
         "speak",
@@ -171,7 +171,7 @@ export default{
     {
       "type": "word-order",
       "en": "What do the Arabs speak?",
-      "ar": "ماذا يتحدث العرب؟",
+      "ar": "العرب بيتكلموا إيه؟",
       "words": [
         "speak",
         "Arabs",
@@ -188,11 +188,11 @@ export default{
     {
       "type": "multiple-choice",
       "question": "What does “We are British and we speak English.” mean?",
-      "ar": "نحن بريطانيون ونتحدث الإنجليزية.",
+      "ar": "إحنا إنجليز وبنكلم إنجليزي.",
       "options": [
-        "نحن بريطانيون ونتحدث الإنجليزية.",
-        "ماذا يتحدث العرب؟",
-        "يتحدثون العربية، والكثير منهم يتحدث الإنجليزية أيضاً."
+        "إحنا إنجليز وبنكلم إنجليزي.",
+        "العرب بيتكلموا إيه؟",
+        "بيتكلموا عربي، وكذا واحد منهم بيتكلم إنجليزي كمان."
       ],
       "answerIndex": 0,
       "difficulty": 1,
@@ -204,11 +204,11 @@ export default{
     {
       "type": "multiple-choice",
       "question": "What does “What do the Arabs speak?” mean?",
-      "ar": "ماذا يتحدث العرب؟",
+      "ar": "العرب بيتكلموا إيه؟",
       "options": [
-        "ماذا يتحدث العرب؟",
-        "نحن بريطانيون ونتحدث الإنجليزية.",
-        "يتحدثون العربية، والكثير منهم يتحدث الإنجليزية أيضاً."
+        "العرب بيتكلموا إيه؟",
+        "إحنا إنجليز وبنكلم إنجليزي.",
+        "بيتكلموا عربي، وكذا واحد منهم بيتكلم إنجليزي كمان."
       ],
       "answerIndex": 0,
       "difficulty": 1,
@@ -226,37 +226,37 @@ export default{
         [
           "Tom",
           "We are British and we speak English.",
-          "نحن بريطانيون ونتحدث الإنجليزية."
+          "إحنا إنجليز وبنكلم إنجليزي."
         ],
         [
           "Steve",
           "What do the Arabs speak?",
-          "ماذا يتحدث العرب؟"
+          "العرب بيتكلموا إيه؟"
         ],
         [
           "Tom",
           "They speak Arabic, but a lot of Arabs speak English too.",
-          "يتحدثون العربية، والكثير منهم يتحدث الإنجليزية أيضاً."
+          "بيتكلموا عربي، وكذا واحد منهم بيتكلم إنجليزي كمان."
         ],
         [
           "Steve",
           "Do we learn other languages in Britain?",
-          "هل نتعلم لغات أخرى في بريطانيا؟"
+          "بنتعلم لغات تانية في إنجلترا؟"
         ],
         [
           "Tom",
           "Sometimes we do.",
-          "في بعض الأحيان."
+          "ساعات."
         ],
         [
           "Steve",
           "Do many Arabs come to Britain?",
-          "هل يأتي الكثير من العرب إلى بريطانيا؟"
+          "بييجي عرب كتير إنجلترا؟"
         ],
         [
           "Tom",
           "Yes, a lot of Arabs visit Britain, and they practice their English too.",
-          "نعم، يزور الكثير من العرب بريطانيا ويمارسون الإنجليزية أيضاً."
+          "أيوه، عرب كتير بيزوروا إنجلترا، وبيتمرنوا على إنجليزيتهم كمان."
         ]
       ]
     }

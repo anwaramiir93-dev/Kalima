@@ -3,7 +3,7 @@ const dialogue = {
   id: 28,
   level: 2,
   title: "It's going to rain",
-  titleAr: "التنبؤ بالمستقبل",
+  titleAr: "كلام عن اللي جاي",
   groups:[
     {
       label: "",
@@ -11,42 +11,42 @@ const dialogue = {
         [
           "A",
           "Where's Jack?",
-          "أين جاك؟"
+          "جاك فين؟"
         ],
         [
           "B",
           "Look! He's on the wall. He's going to fall.",
-          "انظر! إنه فوق السور، وسوف يسقط."
+          "بص! هو على الحيطة. هيقع."
         ],
         [
           "A",
           "Hurry up! You're going to be late.",
-          "أسرع! سوف تتأخر."
+          "بسرعة! هتتأخر."
         ],
         [
           "A",
           "She's going to marry John.",
-          "سوف تتزوج جون."
+          "هي هتجوز جون."
         ],
         [
           "A",
           "The team is bad today.",
-          "الفريق سيئ اليوم."
+          "الفريق وحش النهارده."
         ],
         [
           "B",
           "They are going to lose the match.",
-          "سوف يخسرون المباراة."
+          "هيخسروا الماتش."
         ],
         [
           "A",
           "Look at those black clouds.",
-          "انظر إلى هذه السحب السوداء."
+          "بص على السحاب الأسود ده."
         ],
         [
           "B",
           "It's going to rain.",
-          "إنها سوف تمطر."
+          "هتنزل مطر."
         ]
       ]
     }

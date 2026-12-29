@@ -4,7 +4,7 @@ const dialogue = {
   dialogueId: 19,
   level: 2,
   title: "Directions",
-  titleAr: "الاتجاهات",
+  titleAr: "الطريق والاتجاهات",
   section: "daily-life",
   level: "A1",
   estimatedMinutes: 6,
@@ -15,41 +15,41 @@ const dialogue = {
   ],
   grammar: {
     explanation: "In this lesson, learn common expressions used for directions. Notice the word order and the way each speaker asks or answers questions. Read each example aloud and compare it with the Arabic meaning.",
-    explanationAr: "في هذا الدرس هتتعلم التعبيرات الأساسية المرتبطة بموضوع «الاتجاهات». لاحظ ترتيب الكلمات وطريقة السؤال والإجابة في كل جملة، واقرأ الأمثلة بصوت عالٍ مع مقارنة معناها بالعربية.",
+    explanationAr: "في الدرس ده هتتعلم التعبيرات الأساسية بتاعة «الاتجاهات». خد بالك من ترتيب الكلمات وطريقة السؤال والجواب في كل جملة، واقرا الأمثلة بصوت عالي وقارنها بمعناها بالعربي.",
     examples: [
       {
         "en": "Excuse me, sir.",
-        "ar": "معذرة سيدي."
+        "ar": "لو سمحت يا فندم."
       },
       {
         "en": "Yes.",
-        "ar": "أجل."
+        "ar": "أيوه."
       },
       {
         "en": "Can you tell me how to go to the post office?",
-        "ar": "هل تستطيع أن تخبرني كيف أذهب إلى مكتب البريد؟"
+        "ar": "ممكن تقولي أروح مكتب البريد إزاي؟"
       }
     ]
   },
   vocabulary: [
     {
       "word": "Excuse me sir",
-      "meaningAr": "معذرة سيدي.",
+      "meaningAr": "لو سمحت يا فندم.",
       "example": "Excuse me, sir."
     },
     {
       "word": "Yes",
-      "meaningAr": "أجل.",
+      "meaningAr": "أيوه.",
       "example": "Yes."
     },
     {
       "word": "Thank you",
-      "meaningAr": "شكراً لك.",
+      "meaningAr": "شكرًا.",
       "example": "Thank you."
     },
     {
       "word": "Yes of course",
-      "meaningAr": "نعم بالطبع.",
+      "meaningAr": "نعم أيوه، في.",
       "example": "Yes, of course."
     }
   ],
@@ -57,7 +57,7 @@ const dialogue = {
     {
       "type": "listen-and-type",
       "en": "Excuse me, sir.",
-      "ar": "معذرة سيدي.",
+      "ar": "لو سمحت يا فندم.",
       "difficulty": 1,
       "acceptedAnswers": [
         "Excuse me, sir."
@@ -70,7 +70,7 @@ const dialogue = {
     {
       "type": "listen-and-type",
       "en": "Yes.",
-      "ar": "أجل.",
+      "ar": "أيوه.",
       "difficulty": 1,
       "acceptedAnswers": [
         "Yes."
@@ -83,7 +83,7 @@ const dialogue = {
     {
       "type": "listen-and-type",
       "en": "Can you tell me how to go to the post office?",
-      "ar": "هل تستطيع أن تخبرني كيف أذهب إلى مكتب البريد؟",
+      "ar": "ممكن تقولي أروح مكتب البريد إزاي؟",
       "difficulty": 1,
       "acceptedAnswers": [
         "Can you tell me how to go to the post office?"
@@ -96,7 +96,7 @@ const dialogue = {
     {
       "type": "listen-and-type",
       "en": "Go down this street, then turn left. It's on the right next to the bank.",
-      "ar": "اسلكي هذا الشارع، ثم اتجهي يساراً. إنه على اليمين بجوار البنك.",
+      "ar": "امشي في الشارع ده، وبعدين خد شمال. هو على اليمين جنب البنك.",
       "difficulty": 1,
       "acceptedAnswers": [
         "Go down this street, then turn left. It's on the right next to the bank."
@@ -109,7 +109,7 @@ const dialogue = {
     {
       "type": "fill-blank",
       "en": "Excuse me, sir.",
-      "ar": "معذرة سيدي.",
+      "ar": "لو سمحت يا فندم.",
       "display": "___ me, sir.",
       "blankWord": "Excuse",
       "acceptedAnswers": [
@@ -124,7 +124,7 @@ const dialogue = {
     {
       "type": "fill-blank",
       "en": "Yes.",
-      "ar": "أجل.",
+      "ar": "أيوه.",
       "display": "___.",
       "blankWord": "Yes",
       "acceptedAnswers": [
@@ -139,7 +139,7 @@ const dialogue = {
     {
       "type": "fill-blank",
       "en": "Can you tell me how to go to the post office?",
-      "ar": "هل تستطيع أن تخبرني كيف أذهب إلى مكتب البريد؟",
+      "ar": "ممكن تقولي أروح مكتب البريد إزاي؟",
       "display": "___ you tell me how to go to the post office?",
       "blankWord": "Can",
       "acceptedAnswers": [
@@ -154,7 +154,7 @@ const dialogue = {
     {
       "type": "word-order",
       "en": "Excuse me, sir.",
-      "ar": "معذرة سيدي.",
+      "ar": "لو سمحت يا فندم.",
       "words": [
         "sir",
         "me,",
@@ -169,7 +169,7 @@ const dialogue = {
     {
       "type": "word-order",
       "en": "Can you tell me how to go to the post office?",
-      "ar": "هل تستطيع أن تخبرني كيف أذهب إلى مكتب البريد؟",
+      "ar": "ممكن تقولي أروح مكتب البريد إزاي؟",
       "words": [
         "office",
         "post",
@@ -192,11 +192,11 @@ const dialogue = {
     {
       "type": "multiple-choice",
       "question": "What does “Excuse me, sir.” mean?",
-      "ar": "معذرة سيدي.",
+      "ar": "لو سمحت يا فندم.",
       "options": [
-        "معذرة سيدي.",
-        "أجل.",
-        "هل تستطيع أن تخبرني كيف أذهب إلى مكتب البريد؟"
+        "لو سمحت يا فندم.",
+        "أيوه.",
+        "ممكن تقولي أروح مكتب البريد إزاي؟"
       ],
       "answerIndex": 0,
       "difficulty": 1,
@@ -208,11 +208,11 @@ const dialogue = {
     {
       "type": "multiple-choice",
       "question": "What does “Yes.” mean?",
-      "ar": "أجل.",
+      "ar": "أيوه.",
       "options": [
-        "أجل.",
-        "معذرة سيدي.",
-        "هل تستطيع أن تخبرني كيف أذهب إلى مكتب البريد؟"
+        "أيوه.",
+        "لو سمحت يا فندم.",
+        "ممكن تقولي أروح مكتب البريد إزاي؟"
       ],
       "answerIndex": 0,
       "difficulty": 1,
@@ -230,27 +230,27 @@ const dialogue = {
         [
           "Sara",
           "Excuse me, sir.",
-          "معذرة سيدي."
+          "لو سمحت يا فندم."
         ],
         [
           "Sam",
           "Yes.",
-          "أجل."
+          "أيوه."
         ],
         [
           "Sara",
           "Can you tell me how to go to the post office?",
-          "هل تستطيع أن تخبرني كيف أذهب إلى مكتب البريد؟"
+          "ممكن تقولي أروح مكتب البريد إزاي؟"
         ],
         [
           "Sam",
           "Go down this street, then turn left. It's on the right next to the bank.",
-          "اسلكي هذا الشارع، ثم اتجهي يساراً. إنه على اليمين بجوار البنك."
+          "امشي في الشارع ده، وبعدين خد شمال. هو على اليمين جنب البنك."
         ],
         [
           "Sara",
           "Thank you.",
-          "شكراً لك."
+          "شكرًا."
         ]
       ]
     },
@@ -260,27 +260,27 @@ const dialogue = {
         [
           "Tarek",
           "Excuse me, can you help me?",
-          "عذراً، هل تستطيعين مساعدتي؟"
+          "لو سمحت، ممكن تساعدني؟"
         ],
         [
           "Noha",
           "Yes, of course.",
-          "نعم بالطبع."
+          "نعم أيوه، في."
         ],
         [
           "Tarek",
           "Is there a bank near here?",
-          "هل يوجد بنك بالقرب من هنا؟"
+          "في بنك قريب من هنا؟"
         ],
         [
           "Noha",
           "Yes, go straight ahead, then turn right. It's between the hotel and the library.",
-          "نعم، سر إلى الأمام ثم اتجه يميناً. إنه بين الفندق والمكتبة."
+          "أيوه، كمّل على طول، وبعدين خد يمين. هو بين الفندق والمكتبة."
         ],
         [
           "Tarek",
           "Thank you.",
-          "شكراً لك."
+          "شكرًا."
         ]
       ]
     }

@@ -3,7 +3,7 @@ export default{
   dialogueId: 1,
 
   title: "Hello, I'm Khaled",
-  titleAr: "التعارف",
+  titleAr: "التعرف على بعض",
   section: "foundations",
   level: "A1",
   estimatedMinutes: 5,
@@ -14,41 +14,41 @@ export default{
   ],
   grammar: {
     explanation: "In this lesson, learn common expressions used for hello, i'm khaled. Notice the word order and the way each speaker asks or answers questions. Read each example aloud and compare it with the Arabic meaning.",
-    explanationAr: "في هذا الدرس هتتعلم التعبيرات الأساسية المرتبطة بموضوع «التعارف». لاحظ ترتيب الكلمات وطريقة السؤال والإجابة في كل جملة، واقرأ الأمثلة بصوت عالٍ مع مقارنة معناها بالعربية.",
+    explanationAr: "في الدرس ده هتتعلم التعبيرات الأساسية بتاعة «التعارف». خد بالك من ترتيب الكلمات وطريقة السؤال والجواب في كل جملة، واقرا الأمثلة بصوت عالي وقارنها بمعناها بالعربي.",
     examples: [
       {
         "en": "Hello, I'm Khaled, what is your name?",
-        "ar": "مرحبا اسمي خالد، ما اسمك؟"
+        "ar": "أهلًا، أنا خالد. اسمك إيه؟"
       },
       {
         "en": "Hello. I'm Ahmed.",
-        "ar": "مرحبا. أنا أحمد."
+        "ar": "أهلًا. أنا أحمد."
       },
       {
         "en": "Nice to meet you, Ahmed.",
-        "ar": "سعيد للقائك يا أحمد."
+        "ar": "تشرّفنا يا أحمد."
       }
     ]
   },
   vocabulary: [
     {
       "word": "Hello I'm Ahmed",
-      "meaningAr": "مرحبا. أنا أحمد.",
+      "meaningAr": "أهلًا. أنا أحمد.",
       "example": "Hello. I'm Ahmed."
     },
     {
       "word": "Nice to meet you Ahmed",
-      "meaningAr": "سعيد للقائك يا أحمد.",
+      "meaningAr": "تشرّفنا يا أحمد.",
       "example": "Nice to meet you, Ahmed."
     },
     {
       "word": "Nice to meet you too",
-      "meaningAr": "سعيد للقائك أيضاً.",
+      "meaningAr": "تشرّفنا بيك إنت كمان.",
       "example": "Nice to meet you too."
     },
     {
       "word": "Bye",
-      "meaningAr": "إلى اللقاء.",
+      "meaningAr": "سلام.",
       "example": "Bye."
     }
   ],
@@ -56,7 +56,7 @@ export default{
     {
       "type": "listen-and-type",
       "en": "Hello, I'm Khaled, what is your name?",
-      "ar": "مرحبا اسمي خالد، ما اسمك؟",
+      "ar": "أهلًا، أنا خالد. اسمك إيه؟",
       "difficulty": 1,
       "acceptedAnswers": [
         "Hello, I'm Khaled, what is your name?"
@@ -69,7 +69,7 @@ export default{
     {
       "type": "listen-and-type",
       "en": "Hello. I'm Ahmed.",
-      "ar": "مرحبا. أنا أحمد.",
+      "ar": "أهلًا. أنا أحمد.",
       "difficulty": 1,
       "acceptedAnswers": [
         "Hello. I'm Ahmed."
@@ -82,7 +82,7 @@ export default{
     {
       "type": "listen-and-type",
       "en": "Nice to meet you, Ahmed.",
-      "ar": "سعيد للقائك يا أحمد.",
+      "ar": "تشرّفنا يا أحمد.",
       "difficulty": 1,
       "acceptedAnswers": [
         "Nice to meet you, Ahmed."
@@ -95,7 +95,7 @@ export default{
     {
       "type": "listen-and-type",
       "en": "Nice to meet you too.",
-      "ar": "سعيد للقائك أيضاً.",
+      "ar": "تشرّفنا بيك إنت كمان.",
       "difficulty": 1,
       "acceptedAnswers": [
         "Nice to meet you too."
@@ -108,7 +108,7 @@ export default{
     {
       "type": "fill-blank",
       "en": "Hello, I'm Khaled, what is your name?",
-      "ar": "مرحبا اسمي خالد، ما اسمك؟",
+      "ar": "أهلًا، أنا خالد. اسمك إيه؟",
       "display": "___, I'm Khaled, what is your name?",
       "blankWord": "Hello",
       "acceptedAnswers": [
@@ -123,7 +123,7 @@ export default{
     {
       "type": "fill-blank",
       "en": "Hello. I'm Ahmed.",
-      "ar": "مرحبا. أنا أحمد.",
+      "ar": "أهلًا. أنا أحمد.",
       "display": "___. I'm Ahmed.",
       "blankWord": "Hello",
       "acceptedAnswers": [
@@ -138,7 +138,7 @@ export default{
     {
       "type": "fill-blank",
       "en": "Nice to meet you, Ahmed.",
-      "ar": "سعيد للقائك يا أحمد.",
+      "ar": "تشرّفنا يا أحمد.",
       "display": "___ to meet you, Ahmed.",
       "blankWord": "Nice",
       "acceptedAnswers": [
@@ -153,7 +153,7 @@ export default{
     {
       "type": "word-order",
       "en": "Hello. I'm Ahmed.",
-      "ar": "مرحبا. أنا أحمد.",
+      "ar": "أهلًا. أنا أحمد.",
       "words": [
         "Ahmed",
         "I'm",
@@ -168,7 +168,7 @@ export default{
     {
       "type": "word-order",
       "en": "Nice to meet you, Ahmed.",
-      "ar": "سعيد للقائك يا أحمد.",
+      "ar": "تشرّفنا يا أحمد.",
       "words": [
         "Ahmed",
         "you,",
@@ -185,11 +185,11 @@ export default{
     {
       "type": "multiple-choice",
       "question": "What does “Hello, I'm Khaled, what is your name?” mean?",
-      "ar": "مرحبا اسمي خالد، ما اسمك؟",
+      "ar": "أهلًا، أنا خالد. اسمك إيه؟",
       "options": [
-        "مرحبا اسمي خالد، ما اسمك؟",
-        "مرحبا. أنا أحمد.",
-        "سعيد للقائك يا أحمد."
+        "أهلًا، أنا خالد. اسمك إيه؟",
+        "أهلًا. أنا أحمد.",
+        "تشرّفنا يا أحمد."
       ],
       "answerIndex": 0,
       "difficulty": 1,
@@ -201,11 +201,11 @@ export default{
     {
       "type": "multiple-choice",
       "question": "What does “Hello. I'm Ahmed.” mean?",
-      "ar": "مرحبا. أنا أحمد.",
+      "ar": "أهلًا. أنا أحمد.",
       "options": [
-        "مرحبا. أنا أحمد.",
-        "مرحبا اسمي خالد، ما اسمك؟",
-        "سعيد للقائك يا أحمد."
+        "أهلًا. أنا أحمد.",
+        "أهلًا، أنا خالد. اسمك إيه؟",
+        "تشرّفنا يا أحمد."
       ],
       "answerIndex": 0,
       "difficulty": 1,
@@ -223,27 +223,27 @@ export default{
         [
           "Khaled",
           "Hello, I'm Khaled, what is your name?",
-          "مرحبا اسمي خالد، ما اسمك؟"
+          "أهلًا، أنا خالد. اسمك إيه؟"
         ],
         [
           "Ahmed",
           "Hello. I'm Ahmed.",
-          "مرحبا. أنا أحمد."
+          "أهلًا. أنا أحمد."
         ],
         [
           "Khaled",
           "Nice to meet you, Ahmed.",
-          "سعيد للقائك يا أحمد."
+          "تشرّفنا يا أحمد."
         ],
         [
           "Ahmed",
           "Nice to meet you too.",
-          "سعيد للقائك أيضاً."
+          "تشرّفنا بيك إنت كمان."
         ],
         [
           "Khaled",
           "Bye.",
-          "إلى اللقاء."
+          "سلام."
         ]
       ]
     }

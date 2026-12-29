@@ -11,52 +11,52 @@ const dialogue = {
         [
           "Waiter",
           "Good evening, sir. Can I help you?",
-          "مساء الخير سيدي، هل يمكنني مساعدتك؟"
+          "مساء الخير يا فندم. أقدر أساعدك؟"
         ],
         [
           "Customer",
           "Have you got a table for two?",
-          "هل لديك طاولة لشخصين؟"
+          "في ترابيزة لاتنين؟"
         ],
         [
           "Waiter",
           "Yes sir, over here, by the window.",
-          "نعم سيدي، هنا بجوار النافذة."
+          "أيوه يا فندم، من هنا، جنب الشباك."
         ],
         [
           "Customer",
           "The menu, please.",
-          "قائمة الطعام من فضلك."
+          "المنيو لو سمحت."
         ],
         [
           "Customer",
           "Can I have a beef burger and a pizza please?",
-          "هل يمكنني طلب برغر لحم بقري وبيتزا؟"
+          "ممكن برجر لحمة وبيتزا؟"
         ],
         [
           "Madam",
           "I'll have chicken and chips.",
-          "سأطلب دجاجاً وبطاطس."
+          "أنا هاخد فراخ وبطاطس."
         ],
         [
           "Waiter",
           "Anything to drink?",
-          "هل تريدان شيئاً للشرب؟"
+          "تشربوا حاجة؟"
         ],
         [
           "Customer",
           "An orange juice and a cup of coffee.",
-          "عصير برتقال وفنجان قهوة."
+          "عصير برتقان وكوباية قهوة."
         ],
         [
           "Customer",
           "Could you bring us the bill, please?",
-          "هل يمكنك إحضار الفاتورة؟"
+          "ممكن تجيب لنا الحساب لو سمحت؟"
         ],
         [
           "Waiter",
           "That's one hundred eighty pounds.",
-          "الحساب مائة وثمانون جنيهاً."
+          "ده مية وتمانين جنيه."
         ]
       ]
     }

@@ -3,7 +3,7 @@ const dialogue = {
   id: 23,
   level: 2,
   title: "What's the date today?",
-  titleAr: "تاريخ اليوم",
+  titleAr: "تاريخ النهارده",
   groups:[
     {
       label: "",
@@ -11,17 +11,17 @@ const dialogue = {
         [
           "Mike",
           "Happy Valentine!",
-          "عيد حب سعيد!"
+          "كل سنة وإنت طيب!"
         ],
         [
           "Peter",
           "What is the date today?",
-          "ما تاريخ اليوم؟"
+          "تاريخ النهارده كام؟"
         ],
         [
           "Mike",
           "It's the fourteenth of February.",
-          "إنه الرابع عشر من فبراير."
+          "أربعتاشر فبراير."
         ]
       ]
     }

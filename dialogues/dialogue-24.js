@@ -3,7 +3,7 @@ const dialogue = {
   id: 24,
   level: 2,
   title: "At the dentist",
-  titleAr: "عند طبيب الأسنان",
+  titleAr: "عند دكتور الأسنان",
   groups:[
     {
       label: "",
@@ -11,72 +11,72 @@ const dialogue = {
         [
           "Doctor",
           "Good morning. What's the problem?",
-          "صباح الخير. ما المشكلة؟"
+          "صباح الخير. في إيه؟"
         ],
         [
           "Ahmed",
           "Well, my tooth hurts and I've got a bad headache.",
-          "ضِرسي يؤلمني، ولدي صداع شديد."
+          "سني وجعني، وعندي صداع جامد."
         ],
         [
           "Doctor",
           "I see. Does it hurt very badly?",
-          "فهمت. هل الألم شديد جداً؟"
+          "طيب. الوجع شديد أوي؟"
         ],
         [
           "Ahmed",
           "Yes, too much all the time.",
-          "نعم، طوال الوقت."
+          "أيوه، على طول."
         ],
         [
           "Doctor",
           "How long have you had this?",
-          "منذ متى وأنت تعاني من هذا؟"
+          "من إمتى ده؟"
         ],
         [
           "Ahmed",
           "Two days ago.",
-          "منذ يومين."
+          "من يومين."
         ],
         [
           "Doctor",
           "Yes, right. I'd like to examine you.",
-          "حسناً، أود أن أفحصك."
+          "طيب، خليني أكشف عليك."
         ],
         [
           "Ahmed",
           "Does it look too bad?",
-          "هل يبدو الأمر سيئاً للغاية؟"
+          "شكله وحش أوي؟"
         ],
         [
           "Doctor",
           "No, it doesn't. Here's a prescription for some medicine.",
-          "لا، تفضل هذه وصفة لبعض الدواء."
+          "لأ، مش وحش. ده روشتة دوا."
         ],
         [
           "Ahmed",
           "If it hurts me again?",
-          "ماذا لو آلمني مجدداً؟"
+          "ولو وجعني تاني؟"
         ],
         [
           "Doctor",
           "Call me immediately if you are not better by the day after tomorrow.",
-          "اتصل بي فوراً إذا لم تتحسن بعد غد."
+          "كلمني على طول لو مش بقيت أحسن بعد بكرة."
         ],
         [
           "Ahmed",
           "Thank you doc.",
-          "شكراً يا دكتور."
+          "شكرًا يا دكتور."
         ],
         [
           "Doctor",
           "Good bye.",
-          "إلى اللقاء."
+          "سلام."
         ],
         [
           "Ahmed",
           "Good bye.",
-          "إلى اللقاء."
+          "سلام."
         ]
       ]
     }

@@ -4,7 +4,7 @@ const dialogue = {
   dialogueId: 17,
   level: 2,
   title: "She has got long straight hair",
-  titleAr: "وصف الشخص",
+  titleAr: "وصف شخص",
   section: "daily-life",
   level: "A1",
   estimatedMinutes: 5,
@@ -15,46 +15,46 @@ const dialogue = {
   ],
   grammar: {
     explanation: "In this lesson, learn common expressions used for she has got long straight hair. Notice the word order and the way each speaker asks or answers questions. Read each example aloud and compare it with the Arabic meaning.",
-    explanationAr: "في هذا الدرس هتتعلم التعبيرات الأساسية المرتبطة بموضوع «وصف الشخص». لاحظ ترتيب الكلمات وطريقة السؤال والإجابة في كل جملة، واقرأ الأمثلة بصوت عالٍ مع مقارنة معناها بالعربية.",
+    explanationAr: "في الدرس ده هتتعلم التعبيرات الأساسية بتاعة «وصف الشخص». خد بالك من ترتيب الكلمات وطريقة السؤال والجواب في كل جملة، واقرا الأمثلة بصوت عالي وقارنها بمعناها بالعربي.",
     examples: [
       {
         "en": "Hey Ramy.",
-        "ar": "مرحباً رامي."
+        "ar": "أهلًا رامي."
       },
       {
         "en": "Ayman, nice to see you.",
-        "ar": "سعيد لرؤيتك يا أيمن."
+        "ar": "أيمن، منور."
       },
       {
         "en": "Where are you going?",
-        "ar": "إلى أين أنت ذاهب؟"
+        "ar": "رايح فين؟"
       }
     ]
   },
   vocabulary: [
     {
       "word": "Hey Ramy",
-      "meaningAr": "مرحباً رامي.",
+      "meaningAr": "أهلًا رامي.",
       "example": "Hey Ramy."
     },
     {
       "word": "Ayman nice to see you",
-      "meaningAr": "سعيد لرؤيتك يا أيمن.",
+      "meaningAr": "أيمن، منور.",
       "example": "Ayman, nice to see you."
     },
     {
       "word": "Where are you going",
-      "meaningAr": "إلى أين أنت ذاهب؟",
+      "meaningAr": "رايح فين؟",
       "example": "Where are you going?"
     },
     {
       "word": "Congratulations",
-      "meaningAr": "تهانينا!",
+      "meaningAr": "مبروك!",
       "example": "Congratulations!"
     },
     {
       "word": "She's pretty",
-      "meaningAr": "إنها جميلة.",
+      "meaningAr": "هي جميلة.",
       "example": "She's pretty."
     }
   ],
@@ -62,7 +62,7 @@ const dialogue = {
     {
       "type": "listen-and-type",
       "en": "Hey Ramy.",
-      "ar": "مرحباً رامي.",
+      "ar": "أهلًا رامي.",
       "difficulty": 1,
       "acceptedAnswers": [
         "Hey Ramy."
@@ -75,7 +75,7 @@ const dialogue = {
     {
       "type": "listen-and-type",
       "en": "Ayman, nice to see you.",
-      "ar": "سعيد لرؤيتك يا أيمن.",
+      "ar": "أيمن، منور.",
       "difficulty": 1,
       "acceptedAnswers": [
         "Ayman, nice to see you."
@@ -88,7 +88,7 @@ const dialogue = {
     {
       "type": "listen-and-type",
       "en": "Where are you going?",
-      "ar": "إلى أين أنت ذاهب؟",
+      "ar": "رايح فين؟",
       "difficulty": 1,
       "acceptedAnswers": [
         "Where are you going?"
@@ -101,7 +101,7 @@ const dialogue = {
     {
       "type": "listen-and-type",
       "en": "I'm going to the hairdresser. Tomorrow is my wedding party.",
-      "ar": "أنا ذاهب إلى الحلاق. غداً حفل زفافي.",
+      "ar": "رايح للحلاق. بكرة فرحي.",
       "difficulty": 1,
       "acceptedAnswers": [
         "I'm going to the hairdresser. Tomorrow is my wedding party."
@@ -114,7 +114,7 @@ const dialogue = {
     {
       "type": "fill-blank",
       "en": "Hey Ramy.",
-      "ar": "مرحباً رامي.",
+      "ar": "أهلًا رامي.",
       "display": "___ Ramy.",
       "blankWord": "Hey",
       "acceptedAnswers": [
@@ -129,7 +129,7 @@ const dialogue = {
     {
       "type": "fill-blank",
       "en": "Ayman, nice to see you.",
-      "ar": "سعيد لرؤيتك يا أيمن.",
+      "ar": "أيمن، منور.",
       "display": "___, nice to see you.",
       "blankWord": "Ayman",
       "acceptedAnswers": [
@@ -144,7 +144,7 @@ const dialogue = {
     {
       "type": "fill-blank",
       "en": "Where are you going?",
-      "ar": "إلى أين أنت ذاهب؟",
+      "ar": "رايح فين؟",
       "display": "___ are you going?",
       "blankWord": "Where",
       "acceptedAnswers": [
@@ -159,7 +159,7 @@ const dialogue = {
     {
       "type": "word-order",
       "en": "Ayman, nice to see you.",
-      "ar": "سعيد لرؤيتك يا أيمن.",
+      "ar": "أيمن، منور.",
       "words": [
         "you",
         "see",
@@ -176,7 +176,7 @@ const dialogue = {
     {
       "type": "word-order",
       "en": "Where are you going?",
-      "ar": "إلى أين أنت ذاهب؟",
+      "ar": "رايح فين؟",
       "words": [
         "going",
         "you",
@@ -192,11 +192,11 @@ const dialogue = {
     {
       "type": "multiple-choice",
       "question": "What does “Hey Ramy.” mean?",
-      "ar": "مرحباً رامي.",
+      "ar": "أهلًا رامي.",
       "options": [
-        "مرحباً رامي.",
-        "سعيد لرؤيتك يا أيمن.",
-        "إلى أين أنت ذاهب؟"
+        "أهلًا رامي.",
+        "أيمن، منور.",
+        "رايح فين؟"
       ],
       "answerIndex": 0,
       "difficulty": 1,
@@ -208,11 +208,11 @@ const dialogue = {
     {
       "type": "multiple-choice",
       "question": "What does “Ayman, nice to see you.” mean?",
-      "ar": "سعيد لرؤيتك يا أيمن.",
+      "ar": "أيمن، منور.",
       "options": [
-        "سعيد لرؤيتك يا أيمن.",
-        "مرحباً رامي.",
-        "إلى أين أنت ذاهب؟"
+        "أيمن، منور.",
+        "أهلًا رامي.",
+        "رايح فين؟"
       ],
       "answerIndex": 0,
       "difficulty": 1,
@@ -230,37 +230,37 @@ const dialogue = {
         [
           "Ayman",
           "Hey Ramy.",
-          "مرحباً رامي."
+          "أهلًا رامي."
         ],
         [
           "Ramy",
           "Ayman, nice to see you.",
-          "سعيد لرؤيتك يا أيمن."
+          "أيمن، منور."
         ],
         [
           "Ayman",
           "Where are you going?",
-          "إلى أين أنت ذاهب؟"
+          "رايح فين؟"
         ],
         [
           "Ramy",
           "I'm going to the hairdresser. Tomorrow is my wedding party.",
-          "أنا ذاهب إلى الحلاق. غداً حفل زفافي."
+          "رايح للحلاق. بكرة فرحي."
         ],
         [
           "Ayman",
           "Congratulations!",
-          "تهانينا!"
+          "مبروك!"
         ],
         [
           "Ramy",
           "Sarah. This is her photo. She's got long straight hair and brown eyes.",
-          "سارة. هذه صورتها. شعرها طويل ناعم وعيناها بنيتان."
+          "سارة. دي صورتها. شعرها طويل وناعم وعينيها بني."
         ],
         [
           "Ayman",
           "She's pretty.",
-          "إنها جميلة."
+          "هي جميلة."
         ]
       ]
     }

@@ -3,7 +3,7 @@ const dialogue = {
   id: 26,
   level: 2,
   title: "Comparisons",
-  titleAr: "المقارنات السريعة",
+  titleAr: "مقارنات سريعة",
   groups:[
     {
       label: "",
@@ -16,17 +16,17 @@ const dialogue = {
         [
           "B",
           "But your house is older than mine.",
-          "ولكن بيتك أقدم من بيتي."
+          "بس بيتك أقدم من بيتي."
         ],
         [
           "A",
           "My dress is newer than yours.",
-          "فستاني أحدث من فستانك."
+          "فسّتي أحدث من فسّتك."
         ],
         [
           "B",
           "But my dress is more expensive.",
-          "ولكن فستاني أغلى ثمناً."
+          "بس فسّتي أغلى."
         ],
         [
           "A",
@@ -36,7 +36,7 @@ const dialogue = {
         [
           "B",
           "But I am stronger than you.",
-          "ولكنني أقوى منك."
+          "بس أنا أقوى منك."
         ]
       ]
     }

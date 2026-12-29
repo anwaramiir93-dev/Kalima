@@ -3,7 +3,7 @@ const dialogue = {
   id: 40,
   level: 2,
   title: "It's a lovely day, isn't it?",
-  titleAr: "الأسئلة المذيلة",
+  titleAr: "أسئلة في آخر الجملة",
   groups:[
     {
       label: "",
@@ -11,52 +11,52 @@ const dialogue = {
         [
           "A",
           "It's a lovely day, isn't it?",
-          "إنه يوم جميل، أليس كذلك؟"
+          "النهارده يوم جميل، مش كده؟"
         ],
         [
           "B",
           "Yes, it's brilliant.",
-          "نعم، إنه رائع."
+          "أيوه، تحفة."
         ],
         [
           "A",
           "Look! These flowers are nice, aren't they?",
-          "انظر! هذه الزهور جميلة، أليست كذلك؟"
+          "بص! الورد ده حلو، مش كده؟"
         ],
         [
           "B",
           "Yes, what are they?",
-          "نعم، ما نوعها؟"
+          "أيوه، ده إيه؟"
         ],
         [
           "A",
           "You haven't got a car, have you?",
-          "ليس لديك سيارة، أليس كذلك؟"
+          "معاكش عربية، صح؟"
         ],
         [
           "B",
           "No, I can't drive.",
-          "لا، لا أستطيع القيادة."
+          "لأ، مش بعرف أسوق."
         ],
         [
           "A",
           "You won't tell anybody what I said, will you?",
-          "لن تخبر أحداً بما قلته، أليس كذلك؟"
+          "مش هتقول لحد اللي قلته، صح؟"
         ],
         [
           "B",
           "No, of course not.",
-          "لا، بالطبع لا."
+          "لا، بالطبع لأ، مفيش."
         ],
         [
           "A",
           "You will help me, won't you?",
-          "ستساعدني، أليس كذلك؟"
+          "هتساعدني، صح؟"
         ],
         [
           "B",
           "Yes, of course I will.",
-          "نعم، بالطبع سأفعل."
+          "أيوه، طبعًا هساعدك."
         ]
       ]
     }

@@ -2,7 +2,7 @@ export default{
   id: "lesson-008",
   dialogueId: 8,
   title: "Is there...?",
-  titleAr: "السؤال عن المكان",
+  titleAr: "تسأل عن المكان",
 
   section: "foundations",
   level: "A1",
@@ -14,51 +14,51 @@ export default{
   ],
   grammar: {
     explanation: "In this lesson, learn common expressions used for is there...?. Notice the word order and the way each speaker asks or answers questions. Read each example aloud and compare it with the Arabic meaning.",
-    explanationAr: "في هذا الدرس هتتعلم التعبيرات الأساسية المرتبطة بموضوع «السؤال عن المكان». لاحظ ترتيب الكلمات وطريقة السؤال والإجابة في كل جملة، واقرأ الأمثلة بصوت عالٍ مع مقارنة معناها بالعربية.",
+    explanationAr: "في الدرس ده هتتعلم التعبيرات الأساسية بتاعة «السؤال عن المكان». خد بالك من ترتيب الكلمات وطريقة السؤال والجواب في كل جملة، واقرا الأمثلة بصوت عالي وقارنها بمعناها بالعربي.",
     examples: [
       {
         "en": "Hi Huda! How are you?",
-        "ar": "مرحباً هدى، كيف حالك؟"
+        "ar": "مرحباً هدى، إزيك؟"
       },
       {
         "en": "I'm fine.",
-        "ar": "بخير."
+        "ar": "أنا كويسة."
       },
       {
         "en": "Is there a living room in your flat?",
-        "ar": "هل توجد غرفة جلوس في شقتك؟"
+        "ar": "في أنتريه في شقتك؟"
       }
     ]
   },
   vocabulary: [
     {
       "word": "Hi Huda How are you",
-      "meaningAr": "مرحباً هدى، كيف حالك؟",
+      "meaningAr": "مرحباً هدى، إزيك؟",
       "example": "Hi Huda! How are you?"
     },
     {
       "word": "I'm fine",
-      "meaningAr": "بخير.",
+      "meaningAr": "أنا كويسة.",
       "example": "I'm fine."
     },
     {
       "word": "Yes there is",
-      "meaningAr": "نعم، يوجد.",
+      "meaningAr": "أيوه، في.",
       "example": "Yes, there is."
     },
     {
       "word": "Yes there are two tables",
-      "meaningAr": "نعم، هناك طاولتان.",
+      "meaningAr": "أيوه، في ترابيزتين.",
       "example": "Yes, there are two tables."
     },
     {
       "word": "Are there any dogs",
-      "meaningAr": "هل لديكِ كلاب؟",
+      "meaningAr": "في كلاب؟",
       "example": "Are there any dogs?"
     },
     {
       "word": "No there aren't",
-      "meaningAr": "لا.",
+      "meaningAr": "لأ، مفيش.",
       "example": "No, there aren't."
     }
   ],
@@ -66,7 +66,7 @@ export default{
     {
       "type": "listen-and-type",
       "en": "Hi Huda! How are you?",
-      "ar": "مرحباً هدى، كيف حالك؟",
+      "ar": "مرحباً هدى، إزيك؟",
       "difficulty": 1,
       "acceptedAnswers": [
         "Hi Huda! How are you?"
@@ -79,7 +79,7 @@ export default{
     {
       "type": "listen-and-type",
       "en": "I'm fine.",
-      "ar": "بخير.",
+      "ar": "أنا كويسة.",
       "difficulty": 1,
       "acceptedAnswers": [
         "I'm fine."
@@ -92,7 +92,7 @@ export default{
     {
       "type": "listen-and-type",
       "en": "Is there a living room in your flat?",
-      "ar": "هل توجد غرفة جلوس في شقتك؟",
+      "ar": "في أنتريه في شقتك؟",
       "difficulty": 1,
       "acceptedAnswers": [
         "Is there a living room in your flat?"
@@ -105,7 +105,7 @@ export default{
     {
       "type": "listen-and-type",
       "en": "Yes, there is.",
-      "ar": "نعم، يوجد.",
+      "ar": "أيوه، في.",
       "difficulty": 1,
       "acceptedAnswers": [
         "Yes, there is."
@@ -118,7 +118,7 @@ export default{
     {
       "type": "fill-blank",
       "en": "Hi Huda! How are you?",
-      "ar": "مرحباً هدى، كيف حالك؟",
+      "ar": "مرحباً هدى، إزيك؟",
       "display": "Hi ___! How are you?",
       "blankWord": "Huda",
       "acceptedAnswers": [
@@ -133,7 +133,7 @@ export default{
     {
       "type": "fill-blank",
       "en": "I'm fine.",
-      "ar": "بخير.",
+      "ar": "أنا كويسة.",
       "display": "___ fine.",
       "blankWord": "I'm",
       "acceptedAnswers": [
@@ -148,7 +148,7 @@ export default{
     {
       "type": "fill-blank",
       "en": "Is there a living room in your flat?",
-      "ar": "هل توجد غرفة جلوس في شقتك؟",
+      "ar": "في أنتريه في شقتك؟",
       "display": "Is ___ a living room in your flat?",
       "blankWord": "there",
       "acceptedAnswers": [
@@ -163,7 +163,7 @@ export default{
     {
       "type": "word-order",
       "en": "Hi Huda! How are you?",
-      "ar": "مرحباً هدى، كيف حالك؟",
+      "ar": "مرحباً هدى، إزيك؟",
       "words": [
         "you",
         "are",
@@ -180,7 +180,7 @@ export default{
     {
       "type": "word-order",
       "en": "Is there a living room in your flat?",
-      "ar": "هل توجد غرفة جلوس في شقتك؟",
+      "ar": "في أنتريه في شقتك؟",
       "words": [
         "flat",
         "your",
@@ -200,11 +200,11 @@ export default{
     {
       "type": "multiple-choice",
       "question": "What does “Hi Huda! How are you?” mean?",
-      "ar": "مرحباً هدى، كيف حالك؟",
+      "ar": "مرحباً هدى، إزيك؟",
       "options": [
-        "مرحباً هدى، كيف حالك؟",
-        "بخير.",
-        "هل توجد غرفة جلوس في شقتك؟"
+        "مرحباً هدى، إزيك؟",
+        "أنا كويسة.",
+        "في أنتريه في شقتك؟"
       ],
       "answerIndex": 0,
       "difficulty": 1,
@@ -216,11 +216,11 @@ export default{
     {
       "type": "multiple-choice",
       "question": "What does “I'm fine.” mean?",
-      "ar": "بخير.",
+      "ar": "أنا كويسة.",
       "options": [
-        "بخير.",
-        "مرحباً هدى، كيف حالك؟",
-        "هل توجد غرفة جلوس في شقتك؟"
+        "أنا كويسة.",
+        "مرحباً هدى، إزيك؟",
+        "في أنتريه في شقتك؟"
       ],
       "answerIndex": 0,
       "difficulty": 1,
@@ -238,57 +238,57 @@ export default{
         [
           "Majed",
           "Hi Huda! How are you?",
-          "مرحباً هدى، كيف حالك؟"
+          "مرحباً هدى، إزيك؟"
         ],
         [
           "Huda",
           "I'm fine.",
-          "بخير."
+          "أنا كويسة."
         ],
         [
           "Majed",
           "Is there a living room in your flat?",
-          "هل توجد غرفة جلوس في شقتك؟"
+          "في أنتريه في شقتك؟"
         ],
         [
           "Huda",
           "Yes, there is.",
-          "نعم، يوجد."
+          "أيوه، في."
         ],
         [
           "Majed",
           "Is there a sofa in your living room?",
-          "هل توجد أريكة في غرفة الجلوس؟"
+          "في كنبة في الأنترية؟"
         ],
         [
           "Huda",
           "Yes, there is.",
-          "بالطبع."
+          "أيوه، في."
         ],
         [
           "Majed",
           "Are there any tables in your living room?",
-          "هل توجد طاولات؟"
+          "في ترابيزات في الأنترية؟"
         ],
         [
           "Huda",
           "Yes, there are two tables.",
-          "نعم، هناك طاولتان."
+          "أيوه، في ترابيزتين."
         ],
         [
           "Majed",
           "Are there any dogs?",
-          "هل لديكِ كلاب؟"
+          "في كلاب؟"
         ],
         [
           "Huda",
           "No, there aren't.",
-          "لا."
+          "لأ، مفيش."
         ],
         [
           "Majed",
           "So, I will come to visit you today.",
-          "حسناً، سأزورك اليوم."
+          "طيب، هجيلك زيارتك النهارده."
         ]
       ]
     }

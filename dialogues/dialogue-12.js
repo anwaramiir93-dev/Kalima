@@ -2,7 +2,7 @@ export default{
   id: "lesson-012",
   dialogueId: 12,
   title: "What's the time?",
-  titleAr: "السؤال عن الوقت",
+  titleAr: "تسأل عن الوقت",
   section: "daily-life",
   level: "A1",
   estimatedMinutes: 6,
@@ -13,56 +13,56 @@ export default{
   ],
   grammar: {
     explanation: "In this lesson, learn common expressions used for what's the time?. Notice the word order and the way each speaker asks or answers questions. Read each example aloud and compare it with the Arabic meaning.",
-    explanationAr: "في هذا الدرس هتتعلم التعبيرات الأساسية المرتبطة بموضوع «السؤال عن الوقت». لاحظ ترتيب الكلمات وطريقة السؤال والإجابة في كل جملة، واقرأ الأمثلة بصوت عالٍ مع مقارنة معناها بالعربية.",
+    explanationAr: "في الدرس ده هتتعلم التعبيرات الأساسية بتاعة «السؤال عن الوقت». خد بالك من ترتيب الكلمات وطريقة السؤال والجواب في كل جملة، واقرا الأمثلة بصوت عالي وقارنها بمعناها بالعربي.",
     examples: [
       {
         "en": "Excuse me, sir.",
-        "ar": "معذرة سيدي."
+        "ar": "لو سمحت يا فندم."
       },
       {
         "en": "Yes.",
-        "ar": "نعم."
+        "ar": "أيوه."
       },
       {
         "en": "Can you tell me what is the time, please?",
-        "ar": "هل تخبرني كم الساعة من فضلك؟"
+        "ar": "ممكن تقولي الساعة كام؟"
       }
     ]
   },
   vocabulary: [
     {
       "word": "Excuse me sir",
-      "meaningAr": "معذرة سيدي.",
+      "meaningAr": "لو سمحت يا فندم.",
       "example": "Excuse me, sir."
     },
     {
       "word": "Yes",
-      "meaningAr": "نعم.",
+      "meaningAr": "أيوه.",
       "example": "Yes."
     },
     {
       "word": "Certainly madam it's three o'clock",
-      "meaningAr": "بالتأكيد سيدتي، الساعة الثالثة.",
+      "meaningAr": "أكيد يا سيدتي، الساعة تلاتة.",
       "example": "Certainly madam, it's three o'clock."
     },
     {
       "word": "Ahmed hurry up We're late",
-      "meaningAr": "أسرع يا أحمد، لقد تأخرنا.",
+      "meaningAr": "أحمد، بسرعة. اتأخرنا.",
       "example": "Ahmed, hurry up. We're late."
     },
     {
       "word": "Why What is the time",
-      "meaningAr": "لماذا؟ كم الساعة؟",
+      "meaningAr": "ليه؟ الساعة كام؟",
       "example": "Why? What is the time?"
     },
     {
       "word": "It's quarter past ten",
-      "meaningAr": "إنها العاشرة والربع.",
+      "meaningAr": "الساعة عشرة وربع.",
       "example": "It's quarter past ten."
     },
     {
       "word": "Sorry for being late",
-      "meaningAr": "آسف لأنني تأخرت.",
+      "meaningAr": "معلش على التأخير.",
       "example": "Sorry for being late."
     }
   ],
@@ -70,7 +70,7 @@ export default{
     {
       "type": "listen-and-type",
       "en": "Excuse me, sir.",
-      "ar": "معذرة سيدي.",
+      "ar": "لو سمحت يا فندم.",
       "difficulty": 1,
       "acceptedAnswers": [
         "Excuse me, sir."
@@ -83,7 +83,7 @@ export default{
     {
       "type": "listen-and-type",
       "en": "Yes.",
-      "ar": "نعم.",
+      "ar": "أيوه.",
       "difficulty": 1,
       "acceptedAnswers": [
         "Yes."
@@ -96,7 +96,7 @@ export default{
     {
       "type": "listen-and-type",
       "en": "Can you tell me what is the time, please?",
-      "ar": "هل تخبرني كم الساعة من فضلك؟",
+      "ar": "ممكن تقولي الساعة كام؟",
       "difficulty": 1,
       "acceptedAnswers": [
         "Can you tell me what is the time, please?"
@@ -109,7 +109,7 @@ export default{
     {
       "type": "listen-and-type",
       "en": "Certainly madam, it's three o'clock.",
-      "ar": "بالتأكيد سيدتي، الساعة الثالثة.",
+      "ar": "أكيد يا سيدتي، الساعة تلاتة.",
       "difficulty": 1,
       "acceptedAnswers": [
         "Certainly madam, it's three o'clock."
@@ -122,7 +122,7 @@ export default{
     {
       "type": "fill-blank",
       "en": "Excuse me, sir.",
-      "ar": "معذرة سيدي.",
+      "ar": "لو سمحت يا فندم.",
       "display": "___ me, sir.",
       "blankWord": "Excuse",
       "acceptedAnswers": [
@@ -137,7 +137,7 @@ export default{
     {
       "type": "fill-blank",
       "en": "Yes.",
-      "ar": "نعم.",
+      "ar": "أيوه.",
       "display": "___.",
       "blankWord": "Yes",
       "acceptedAnswers": [
@@ -152,7 +152,7 @@ export default{
     {
       "type": "fill-blank",
       "en": "Can you tell me what is the time, please?",
-      "ar": "هل تخبرني كم الساعة من فضلك؟",
+      "ar": "ممكن تقولي الساعة كام؟",
       "display": "___ you tell me what is the time, please?",
       "blankWord": "Can",
       "acceptedAnswers": [
@@ -167,7 +167,7 @@ export default{
     {
       "type": "word-order",
       "en": "Excuse me, sir.",
-      "ar": "معذرة سيدي.",
+      "ar": "لو سمحت يا فندم.",
       "words": [
         "sir",
         "me,",
@@ -182,7 +182,7 @@ export default{
     {
       "type": "word-order",
       "en": "Can you tell me what is the time, please?",
-      "ar": "هل تخبرني كم الساعة من فضلك؟",
+      "ar": "ممكن تقولي الساعة كام؟",
       "words": [
         "please",
         "time,",
@@ -203,11 +203,11 @@ export default{
     {
       "type": "multiple-choice",
       "question": "What does “Excuse me, sir.” mean?",
-      "ar": "معذرة سيدي.",
+      "ar": "لو سمحت يا فندم.",
       "options": [
-        "معذرة سيدي.",
-        "نعم.",
-        "هل تخبرني كم الساعة من فضلك؟"
+        "لو سمحت يا فندم.",
+        "أيوه.",
+        "ممكن تقولي الساعة كام؟"
       ],
       "answerIndex": 0,
       "difficulty": 1,
@@ -219,11 +219,11 @@ export default{
     {
       "type": "multiple-choice",
       "question": "What does “Yes.” mean?",
-      "ar": "نعم.",
+      "ar": "أيوه.",
       "options": [
-        "نعم.",
-        "معذرة سيدي.",
-        "هل تخبرني كم الساعة من فضلك؟"
+        "أيوه.",
+        "لو سمحت يا فندم.",
+        "ممكن تقولي الساعة كام؟"
       ],
       "answerIndex": 0,
       "difficulty": 1,
@@ -241,22 +241,22 @@ export default{
         [
           "Mary",
           "Excuse me, sir.",
-          "معذرة سيدي."
+          "لو سمحت يا فندم."
         ],
         [
           "John",
           "Yes.",
-          "نعم."
+          "أيوه."
         ],
         [
           "Mary",
           "Can you tell me what is the time, please?",
-          "هل تخبرني كم الساعة من فضلك؟"
+          "ممكن تقولي الساعة كام؟"
         ],
         [
           "John",
           "Certainly madam, it's three o'clock.",
-          "بالتأكيد سيدتي، الساعة الثالثة."
+          "أكيد يا سيدتي، الساعة تلاتة."
         ]
       ]
     },
@@ -266,12 +266,12 @@ export default{
         [
           "Ayman",
           "Excuse me! What time is it, please?",
-          "معذرة، ما الوقت؟"
+          "لو سمحت! الساعة كام؟"
         ],
         [
           "Sara",
           "Oh, sorry. I don't have a watch.",
-          "آسفة، ليس معي ساعة."
+          "آه، معلش. مش معايا ساعة."
         ]
       ]
     },
@@ -281,22 +281,22 @@ export default{
         [
           "Samy",
           "Ahmed, hurry up. We're late.",
-          "أسرع يا أحمد، لقد تأخرنا."
+          "أحمد، بسرعة. اتأخرنا."
         ],
         [
           "Ahmed",
           "Why? What is the time?",
-          "لماذا؟ كم الساعة؟"
+          "ليه؟ الساعة كام؟"
         ],
         [
           "Samy",
           "It's quarter past ten.",
-          "إنها العاشرة والربع."
+          "الساعة عشرة وربع."
         ],
         [
           "Ahmed",
           "Sorry for being late.",
-          "آسف لأنني تأخرت."
+          "معلش على التأخير."
         ]
       ]
     }

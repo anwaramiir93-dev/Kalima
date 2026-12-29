@@ -15,61 +15,61 @@ const dialogue = {
   ],
   grammar: {
     explanation: "In this lesson, learn common expressions used for can you spell your name?. Notice the word order and the way each speaker asks or answers questions. Read each example aloud and compare it with the Arabic meaning.",
-    explanationAr: "في هذا الدرس هتتعلم التعبيرات الأساسية المرتبطة بموضوع «التهجئة والجمارك». لاحظ ترتيب الكلمات وطريقة السؤال والإجابة في كل جملة، واقرأ الأمثلة بصوت عالٍ مع مقارنة معناها بالعربية.",
+    explanationAr: "في الدرس ده هتتعلم التعبيرات الأساسية بتاعة «التهجئة والجمارك». خد بالك من ترتيب الكلمات وطريقة السؤال والجواب في كل جملة، واقرا الأمثلة بصوت عالي وقارنها بمعناها بالعربي.",
     examples: [
       {
         "en": "What's that, sir? I can't understand you.",
-        "ar": "ما هذا يا سيدي؟ لا أستطيع فهمك."
+        "ar": "إيه ده يا فندم؟ مش فاهم حاجة."
       },
       {
         "en": "Pardon!",
-        "ar": "عفواً!"
+        "ar": "نعم؟"
       },
       {
         "en": "Can you speak English?",
-        "ar": "هل تستطيع التحدث بالإنجليزية؟"
+        "ar": "تعرف تتكلم إنجليزي؟"
       }
     ]
   },
   vocabulary: [
     {
       "word": "Pardon",
-      "meaningAr": "عفواً!",
+      "meaningAr": "نعم؟",
       "example": "Pardon!"
     },
     {
       "word": "Can you speak English",
-      "meaningAr": "هل تستطيع التحدث بالإنجليزية؟",
+      "meaningAr": "تعرف تتكلم إنجليزي؟",
       "example": "Can you speak English?"
     },
     {
       "word": "Yes I can speak English",
-      "meaningAr": "نعم، أستطيع التحدث بالإنجليزية.",
+      "meaningAr": "أيوه، أعرف أتكلم إنجليزي.",
       "example": "Yes, I can speak English."
     },
     {
       "word": "Well what's your name",
-      "meaningAr": "حسناً، ما اسمك؟",
+      "meaningAr": "طيب، اسمك إيه؟",
       "example": "Well, what's your name?"
     },
     {
       "word": "James Walkman",
-      "meaningAr": "جيمس واكمان.",
+      "meaningAr": "جيمس ووكمان.",
       "example": "James Walkman."
     },
     {
       "word": "Can you spell it please",
-      "meaningAr": "هل تستطيع تهجئة اسمك من فضلك؟",
+      "meaningAr": "ممكن تقولي حروفه؟",
       "example": "Can you spell it, please?"
     },
     {
       "word": "James J-A-M-E-S Walkman W-A-L-K-M-A-N",
-      "meaningAr": "جيمس J-A-M-E-S. واكمان W-A-L-K-M-A-N.",
+      "meaningAr": "جيمس، J-A-M-E-S. ووكمان، W-A-L-K-M-A-N.",
       "example": "James, J-A-M-E-S. Walkman, W-A-L-K-M-A-N."
     },
     {
       "word": "Yes here you are",
-      "meaningAr": "نعم، تفضل.",
+      "meaningAr": "أيوه، اتفضل.",
       "example": "Yes, here you are."
     }
   ],
@@ -77,7 +77,7 @@ const dialogue = {
     {
       "type": "listen-and-type",
       "en": "What's that, sir? I can't understand you.",
-      "ar": "ما هذا يا سيدي؟ لا أستطيع فهمك.",
+      "ar": "إيه ده يا فندم؟ مش فاهم حاجة.",
       "difficulty": 1,
       "acceptedAnswers": [
         "What's that, sir? I can't understand you."
@@ -90,7 +90,7 @@ const dialogue = {
     {
       "type": "listen-and-type",
       "en": "Pardon!",
-      "ar": "عفواً!",
+      "ar": "نعم؟",
       "difficulty": 1,
       "acceptedAnswers": [
         "Pardon!"
@@ -103,7 +103,7 @@ const dialogue = {
     {
       "type": "listen-and-type",
       "en": "Can you speak English?",
-      "ar": "هل تستطيع التحدث بالإنجليزية؟",
+      "ar": "تعرف تتكلم إنجليزي؟",
       "difficulty": 1,
       "acceptedAnswers": [
         "Can you speak English?"
@@ -116,7 +116,7 @@ const dialogue = {
     {
       "type": "listen-and-type",
       "en": "Yes, I can speak English.",
-      "ar": "نعم، أستطيع التحدث بالإنجليزية.",
+      "ar": "أيوه، أعرف أتكلم إنجليزي.",
       "difficulty": 1,
       "acceptedAnswers": [
         "Yes, I can speak English."
@@ -129,7 +129,7 @@ const dialogue = {
     {
       "type": "fill-blank",
       "en": "What's that, sir? I can't understand you.",
-      "ar": "ما هذا يا سيدي؟ لا أستطيع فهمك.",
+      "ar": "إيه ده يا فندم؟ مش فاهم حاجة.",
       "display": "___ that, sir? I can't understand you.",
       "blankWord": "What's",
       "acceptedAnswers": [
@@ -144,7 +144,7 @@ const dialogue = {
     {
       "type": "fill-blank",
       "en": "Pardon!",
-      "ar": "عفواً!",
+      "ar": "نعم؟",
       "display": "___!",
       "blankWord": "Pardon",
       "acceptedAnswers": [
@@ -159,7 +159,7 @@ const dialogue = {
     {
       "type": "fill-blank",
       "en": "Can you speak English?",
-      "ar": "هل تستطيع التحدث بالإنجليزية؟",
+      "ar": "تعرف تتكلم إنجليزي؟",
       "display": "___ you speak English?",
       "blankWord": "Can",
       "acceptedAnswers": [
@@ -174,7 +174,7 @@ const dialogue = {
     {
       "type": "word-order",
       "en": "What's that, sir? I can't understand you.",
-      "ar": "ما هذا يا سيدي؟ لا أستطيع فهمك.",
+      "ar": "إيه ده يا فندم؟ مش فاهم حاجة.",
       "words": [
         "you",
         "understand",
@@ -193,7 +193,7 @@ const dialogue = {
     {
       "type": "word-order",
       "en": "Can you speak English?",
-      "ar": "هل تستطيع التحدث بالإنجليزية؟",
+      "ar": "تعرف تتكلم إنجليزي؟",
       "words": [
         "English",
         "speak",
@@ -209,11 +209,11 @@ const dialogue = {
     {
       "type": "multiple-choice",
       "question": "What does “What's that, sir? I can't understand you.” mean?",
-      "ar": "ما هذا يا سيدي؟ لا أستطيع فهمك.",
+      "ar": "إيه ده يا فندم؟ مش فاهم حاجة.",
       "options": [
-        "ما هذا يا سيدي؟ لا أستطيع فهمك.",
-        "عفواً!",
-        "هل تستطيع التحدث بالإنجليزية؟"
+        "إيه ده يا فندم؟ مش فاهم حاجة.",
+        "نعم؟",
+        "تعرف تتكلم إنجليزي؟"
       ],
       "answerIndex": 0,
       "difficulty": 1,
@@ -225,11 +225,11 @@ const dialogue = {
     {
       "type": "multiple-choice",
       "question": "What does “Pardon!” mean?",
-      "ar": "عفواً!",
+      "ar": "نعم؟",
       "options": [
-        "عفواً!",
-        "ما هذا يا سيدي؟ لا أستطيع فهمك.",
-        "هل تستطيع التحدث بالإنجليزية؟"
+        "نعم؟",
+        "إيه ده يا فندم؟ مش فاهم حاجة.",
+        "تعرف تتكلم إنجليزي؟"
       ],
       "answerIndex": 0,
       "difficulty": 1,
@@ -247,77 +247,77 @@ const dialogue = {
         [
           "Customs Officer",
           "What's that, sir? I can't understand you.",
-          "ما هذا يا سيدي؟ لا أستطيع فهمك."
+          "إيه ده يا فندم؟ مش فاهم حاجة."
         ],
         [
           "Mr. James",
           "Pardon!",
-          "عفواً!"
+          "نعم؟"
         ],
         [
           "Customs Officer",
           "Can you speak English?",
-          "هل تستطيع التحدث بالإنجليزية؟"
+          "تعرف تتكلم إنجليزي؟"
         ],
         [
           "Mr. James",
           "Yes, I can speak English.",
-          "نعم، أستطيع التحدث بالإنجليزية."
+          "أيوه، أعرف أتكلم إنجليزي."
         ],
         [
           "Customs Officer",
           "Well, what's your name?",
-          "حسناً، ما اسمك؟"
+          "طيب، اسمك إيه؟"
         ],
         [
           "Mr. James",
           "James Walkman.",
-          "جيمس واكمان."
+          "جيمس ووكمان."
         ],
         [
           "Customs Officer",
           "Can you spell it, please?",
-          "هل تستطيع تهجئة اسمك من فضلك؟"
+          "ممكن تقولي حروفه؟"
         ],
         [
           "Mr. James",
           "James, J-A-M-E-S. Walkman, W-A-L-K-M-A-N.",
-          "جيمس J-A-M-E-S. واكمان W-A-L-K-M-A-N."
+          "جيمس، J-A-M-E-S. ووكمان، W-A-L-K-M-A-N."
         ],
         [
           "Customs Officer",
           "All right. Can I see your passport?",
-          "حسناً. هل أستطيع رؤية جواز سفرك؟"
+          "ماشي. ممكن أشوف الباسبور؟"
         ],
         [
           "Mr. James",
           "Yes, here you are.",
-          "نعم، تفضل."
+          "أيوه، اتفضل."
         ],
         [
           "Customs Officer",
           "Where are your luggage?",
-          "وأين حقائبك؟"
+          "شنطك فين؟"
         ],
         [
           "Mr. James",
           "Here, these two.",
-          "ها هما، هاتان الحقيبتان."
+          "اتفضل، دول الاتنين."
         ],
         [
           "Customs Officer",
           "Can you open them?",
-          "هل بإمكانك فتحهما؟"
+          "ممكن تفتحهم؟"
         ],
         [
           "Mr. James",
           "No, I can't. I don't have the keys.",
-          "لا أستطيع، ليس معي المفاتيح."
+          "لأ، مش هعرف. المفاتيح مش معايا."
         ],
         [
           "Customs Officer",
           "Mmm, I can open them.",
-          "همم، أستطيع فتحهما."
+          "ممم، أنا أقدر أفتحهم."
         ]
       ]
     }

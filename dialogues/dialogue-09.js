@@ -2,7 +2,7 @@ export default{
   id: "lesson-009",
   dialogueId: 9,
   title: "Whose dog is this?",
-  titleAr: "الملكية",
+  titleAr: "ملك مين",
   section: "foundations",
   level: "A1",
   estimatedMinutes: 5,
@@ -13,41 +13,41 @@ export default{
   ],
   grammar: {
     explanation: "In this lesson, learn common expressions used for whose dog is this?. Notice the word order and the way each speaker asks or answers questions. Read each example aloud and compare it with the Arabic meaning.",
-    explanationAr: "في هذا الدرس هتتعلم التعبيرات الأساسية المرتبطة بموضوع «الملكية». لاحظ ترتيب الكلمات وطريقة السؤال والإجابة في كل جملة، واقرأ الأمثلة بصوت عالٍ مع مقارنة معناها بالعربية.",
+    explanationAr: "في الدرس ده هتتعلم التعبيرات الأساسية بتاعة «الملكية». خد بالك من ترتيب الكلمات وطريقة السؤال والجواب في كل جملة، واقرا الأمثلة بصوت عالي وقارنها بمعناها بالعربي.",
     examples: [
       {
         "en": "Hello, Majid.",
-        "ar": "مرحبا ماجد."
+        "ar": "أهلًا ماجد."
       },
       {
         "en": "Gihad! There is a dog in the kitchen.",
-        "ar": "جهاد! هناك كلب في المطبخ."
+        "ar": "جهاد! في كلب في المطبخ."
       },
       {
         "en": "Yes, its name is Tommy.",
-        "ar": "نعم، اسمه تومي."
+        "ar": "أيوه، اسمه تومي."
       }
     ]
   },
   vocabulary: [
     {
       "word": "Hello Majid",
-      "meaningAr": "مرحبا ماجد.",
+      "meaningAr": "أهلًا ماجد.",
       "example": "Hello, Majid."
     },
     {
       "word": "Yes its name is Tommy",
-      "meaningAr": "نعم، اسمه تومي.",
+      "meaningAr": "أيوه، اسمه تومي.",
       "example": "Yes, its name is Tommy."
     },
     {
       "word": "Yes, its name is Tommy.",
-      "meaningAr": "نعم، اسمه تومي.",
+      "meaningAr": "أيوه، اسمه تومي.",
       "example": "Yes, its name is Tommy."
     },
     {
       "word": "Well, whose dog is this? Is it yours?",
-      "meaningAr": "حسناً، كلب من هذا؟ هل هو لك؟",
+      "meaningAr": "طيب، الكلب ده بتاع مين؟ بتاعك؟",
       "example": "Well, whose dog is this? Is it yours?"
     }
   ],
@@ -55,7 +55,7 @@ export default{
     {
       "type": "listen-and-type",
       "en": "Hello, Majid.",
-      "ar": "مرحبا ماجد.",
+      "ar": "أهلًا ماجد.",
       "difficulty": 1,
       "acceptedAnswers": [
         "Hello, Majid."
@@ -68,7 +68,7 @@ export default{
     {
       "type": "listen-and-type",
       "en": "Gihad! There is a dog in the kitchen.",
-      "ar": "جهاد! هناك كلب في المطبخ.",
+      "ar": "جهاد! في كلب في المطبخ.",
       "difficulty": 1,
       "acceptedAnswers": [
         "Gihad! There is a dog in the kitchen."
@@ -81,7 +81,7 @@ export default{
     {
       "type": "listen-and-type",
       "en": "Yes, its name is Tommy.",
-      "ar": "نعم، اسمه تومي.",
+      "ar": "أيوه، اسمه تومي.",
       "difficulty": 1,
       "acceptedAnswers": [
         "Yes, its name is Tommy."
@@ -94,7 +94,7 @@ export default{
     {
       "type": "listen-and-type",
       "en": "Well, whose dog is this? Is it yours?",
-      "ar": "حسناً، كلب من هذا؟ هل هو لك؟",
+      "ar": "طيب، الكلب ده بتاع مين؟ بتاعك؟",
       "difficulty": 1,
       "acceptedAnswers": [
         "Well, whose dog is this? Is it yours?"
@@ -107,7 +107,7 @@ export default{
     {
       "type": "fill-blank",
       "en": "Hello, Majid.",
-      "ar": "مرحبا ماجد.",
+      "ar": "أهلًا ماجد.",
       "display": "___, Majid.",
       "blankWord": "Hello",
       "acceptedAnswers": [
@@ -122,7 +122,7 @@ export default{
     {
       "type": "fill-blank",
       "en": "Gihad! There is a dog in the kitchen.",
-      "ar": "جهاد! هناك كلب في المطبخ.",
+      "ar": "جهاد! في كلب في المطبخ.",
       "display": "___! There is a dog in the kitchen.",
       "blankWord": "Gihad",
       "acceptedAnswers": [
@@ -137,7 +137,7 @@ export default{
     {
       "type": "fill-blank",
       "en": "Yes, its name is Tommy.",
-      "ar": "نعم، اسمه تومي.",
+      "ar": "أيوه، اسمه تومي.",
       "display": "___, its name is Tommy.",
       "blankWord": "Yes",
       "acceptedAnswers": [
@@ -152,7 +152,7 @@ export default{
     {
       "type": "word-order",
       "en": "Gihad! There is a dog in the kitchen.",
-      "ar": "جهاد! هناك كلب في المطبخ.",
+      "ar": "جهاد! في كلب في المطبخ.",
       "words": [
         "kitchen",
         "the",
@@ -172,7 +172,7 @@ export default{
     {
       "type": "word-order",
       "en": "Yes, its name is Tommy.",
-      "ar": "نعم، اسمه تومي.",
+      "ar": "أيوه، اسمه تومي.",
       "words": [
         "Tommy",
         "is",
@@ -189,11 +189,11 @@ export default{
     {
       "type": "multiple-choice",
       "question": "What does “Hello, Majid.” mean?",
-      "ar": "مرحبا ماجد.",
+      "ar": "أهلًا ماجد.",
       "options": [
-        "مرحبا ماجد.",
-        "جهاد! هناك كلب في المطبخ.",
-        "نعم، اسمه تومي."
+        "أهلًا ماجد.",
+        "جهاد! في كلب في المطبخ.",
+        "أيوه، اسمه تومي."
       ],
       "answerIndex": 0,
       "difficulty": 1,
@@ -205,11 +205,11 @@ export default{
     {
       "type": "multiple-choice",
       "question": "What does “Gihad! There is a dog in the kitchen.” mean?",
-      "ar": "جهاد! هناك كلب في المطبخ.",
+      "ar": "جهاد! في كلب في المطبخ.",
       "options": [
-        "جهاد! هناك كلب في المطبخ.",
-        "مرحبا ماجد.",
-        "نعم، اسمه تومي."
+        "جهاد! في كلب في المطبخ.",
+        "أهلًا ماجد.",
+        "أيوه، اسمه تومي."
       ],
       "answerIndex": 0,
       "difficulty": 1,
@@ -227,27 +227,27 @@ export default{
         [
           "Gihad",
           "Hello, Majid.",
-          "مرحبا ماجد."
+          "أهلًا ماجد."
         ],
         [
           "Majid",
           "Gihad! There is a dog in the kitchen.",
-          "جهاد! هناك كلب في المطبخ."
+          "جهاد! في كلب في المطبخ."
         ],
         [
           "Gihad",
           "Yes, its name is Tommy.",
-          "نعم، اسمه تومي."
+          "أيوه، اسمه تومي."
         ],
         [
           "Majid",
           "Well, whose dog is this? Is it yours?",
-          "حسناً، كلب من هذا؟ هل هو لك؟"
+          "طيب، الكلب ده بتاع مين؟ بتاعك؟"
         ],
         [
           "Gihad",
           "No, it's not mine. It's Mary's.",
-          "لا، إنه ليس كلبي. إنه كلب ماري."
+          "لأ، مش بتاعي. بتاع ماري."
         ]
       ]
     }

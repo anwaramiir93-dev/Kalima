@@ -3,7 +3,7 @@ const dialogue = {
   id: 30,
   level: 2,
   title: "What are you going to do on Christmas Day?",
-  titleAr: "المناسبات والتمنيات",
+  titleAr: "مناسبات وتمنيات",
   groups:[
     {
       label: "Situation 1",
@@ -11,12 +11,12 @@ const dialogue = {
         [
           "Mike",
           "It's midnight. Happy New Year everybody!",
-          "منتصف الليل الآن، سنة جديدة سعيدة للجميع!"
+          "نص الليل. كل سنة وإنتوا طيبين!"
         ],
         [
           "All",
           "Happy New Year!",
-          "سنة جديدة سعيدة!"
+          "كل سنة وإنت طيب!"
         ]
       ]
     },
@@ -26,22 +26,22 @@ const dialogue = {
         [
           "A",
           "Have you got any Valentine's cards?",
-          "هل لديك بطاقات لعيد الحب؟"
+          "عندك كروت عيد حب؟"
         ],
         [
           "B",
           "Roses are red, violets are blue. You are my valentine and I love you.",
-          "الورد أحمر والبنفسج أزرق، أنت حبيبي وأنا أحبك."
+          "الورد أحمر، والبنفسج أزرق. إنت حبيبي وأنا بحبك."
         ],
         [
           "A",
           "Who sent it?",
-          "من أرسلها؟"
+          "مين بعتها؟"
         ],
         [
           "B",
           "I don't know.",
-          "لا أعلم."
+          "مش عارف."
         ]
       ]
     },
@@ -51,22 +51,22 @@ const dialogue = {
         [
           "A",
           "When's Christmas Day?",
-          "متى عيد الميلاد؟"
+          "عيد الميلاد إمتى؟"
         ],
         [
           "B",
           "It's on the 24th of December.",
-          "في الرابع والعشرين من ديسمبر."
+          "أربعة وعشرين ديسمبر."
         ],
         [
           "A",
           "What are you going to do on this holiday?",
-          "ماذا ستفعل في هذه العطلة؟"
+          "هتعمل إيه في الأجازة دي؟"
         ],
         [
           "B",
           "I'm going to spend the day outdoors with my friends.",
-          "سأقضي اليوم في الهواء الطلق مع أصدقائي."
+          "هقضي اليوم برة مع أصحابي."
         ]
       ]
     }

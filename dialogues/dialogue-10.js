@@ -2,7 +2,7 @@ export default{
   id: "lesson-010",
   dialogueId: 10,
   title: "Amira's Family",
-  titleAr: "شجرة العائلة",
+  titleAr: "شجرة العيلة",
   section: "foundations",
   level: "A1",
   estimatedMinutes: 6,
@@ -13,61 +13,61 @@ export default{
   ],
   grammar: {
     explanation: "In this lesson, learn common expressions used for amira's family. Notice the word order and the way each speaker asks or answers questions. Read each example aloud and compare it with the Arabic meaning.",
-    explanationAr: "في هذا الدرس هتتعلم التعبيرات الأساسية المرتبطة بموضوع «شجرة العائلة». لاحظ ترتيب الكلمات وطريقة السؤال والإجابة في كل جملة، واقرأ الأمثلة بصوت عالٍ مع مقارنة معناها بالعربية.",
+    explanationAr: "في الدرس ده هتتعلم التعبيرات الأساسية بتاعة «شجرة العائلة». خد بالك من ترتيب الكلمات وطريقة السؤال والجواب في كل جملة، واقرا الأمثلة بصوت عالي وقارنها بمعناها بالعربي.",
     examples: [
       {
         "en": "Who's Shawqi?",
-        "ar": "من هو شوقي؟"
+        "ar": "مين شوقي؟"
       },
       {
         "en": "He's Fifi's husband.",
-        "ar": "إنه زوج فيفي."
+        "ar": "ده جوز فيفي."
       },
       {
         "en": "Who's Fifi?",
-        "ar": "من هي فيفي؟"
+        "ar": "مين فيفي؟"
       }
     ]
   },
   vocabulary: [
     {
       "word": "Who's Shawqi",
-      "meaningAr": "من هو شوقي؟",
+      "meaningAr": "مين شوقي؟",
       "example": "Who's Shawqi?"
     },
     {
       "word": "He's Fifi's husband",
-      "meaningAr": "إنه زوج فيفي.",
+      "meaningAr": "ده جوز فيفي.",
       "example": "He's Fifi's husband."
     },
     {
       "word": "Who's Fifi",
-      "meaningAr": "من هي فيفي؟",
+      "meaningAr": "مين فيفي؟",
       "example": "Who's Fifi?"
     },
     {
       "word": "She's Shawqi's wife",
-      "meaningAr": "إنها زوجة شوقي.",
+      "meaningAr": "دي مرات شوقي.",
       "example": "She's Shawqi's wife."
     },
     {
       "word": "Who's Iman",
-      "meaningAr": "من هي إيمان؟",
+      "meaningAr": "مين إيمان؟",
       "example": "Who's Iman?"
     },
     {
       "word": "She's Amira's sister",
-      "meaningAr": "إنها أخت أميرة.",
+      "meaningAr": "دي أخت أميرة.",
       "example": "She's Amira's sister."
     },
     {
       "word": "Who's Ayman",
-      "meaningAr": "من هو أيمن؟",
+      "meaningAr": "مين أيمن؟",
       "example": "Who's Ayman?"
     },
     {
       "word": "He's Mahmoud's brother",
-      "meaningAr": "إنه أخو محمود.",
+      "meaningAr": "ده أخو محمود.",
       "example": "He's Mahmoud's brother."
     }
   ],
@@ -75,7 +75,7 @@ export default{
     {
       "type": "listen-and-type",
       "en": "Who's Shawqi?",
-      "ar": "من هو شوقي؟",
+      "ar": "مين شوقي؟",
       "difficulty": 1,
       "acceptedAnswers": [
         "Who's Shawqi?"
@@ -88,7 +88,7 @@ export default{
     {
       "type": "listen-and-type",
       "en": "He's Fifi's husband.",
-      "ar": "إنه زوج فيفي.",
+      "ar": "ده جوز فيفي.",
       "difficulty": 1,
       "acceptedAnswers": [
         "He's Fifi's husband."
@@ -101,7 +101,7 @@ export default{
     {
       "type": "listen-and-type",
       "en": "Who's Fifi?",
-      "ar": "من هي فيفي؟",
+      "ar": "مين فيفي؟",
       "difficulty": 1,
       "acceptedAnswers": [
         "Who's Fifi?"
@@ -114,7 +114,7 @@ export default{
     {
       "type": "listen-and-type",
       "en": "She's Shawqi's wife.",
-      "ar": "إنها زوجة شوقي.",
+      "ar": "دي مرات شوقي.",
       "difficulty": 1,
       "acceptedAnswers": [
         "She's Shawqi's wife."
@@ -127,7 +127,7 @@ export default{
     {
       "type": "fill-blank",
       "en": "Who's Shawqi?",
-      "ar": "من هو شوقي؟",
+      "ar": "مين شوقي؟",
       "display": "___ Shawqi?",
       "blankWord": "Who's",
       "acceptedAnswers": [
@@ -142,7 +142,7 @@ export default{
     {
       "type": "fill-blank",
       "en": "He's Fifi's husband.",
-      "ar": "إنه زوج فيفي.",
+      "ar": "ده جوز فيفي.",
       "display": "___ Fifi's husband.",
       "blankWord": "He's",
       "acceptedAnswers": [
@@ -157,7 +157,7 @@ export default{
     {
       "type": "fill-blank",
       "en": "Who's Fifi?",
-      "ar": "من هي فيفي؟",
+      "ar": "مين فيفي؟",
       "display": "___ Fifi?",
       "blankWord": "Who's",
       "acceptedAnswers": [
@@ -172,7 +172,7 @@ export default{
     {
       "type": "word-order",
       "en": "He's Fifi's husband.",
-      "ar": "إنه زوج فيفي.",
+      "ar": "ده جوز فيفي.",
       "words": [
         "husband",
         "Fifi's",
@@ -187,7 +187,7 @@ export default{
     {
       "type": "word-order",
       "en": "She's Shawqi's wife.",
-      "ar": "إنها زوجة شوقي.",
+      "ar": "دي مرات شوقي.",
       "words": [
         "wife",
         "Shawqi's",
@@ -202,11 +202,11 @@ export default{
     {
       "type": "multiple-choice",
       "question": "What does “Who's Shawqi?” mean?",
-      "ar": "من هو شوقي؟",
+      "ar": "مين شوقي؟",
       "options": [
-        "من هو شوقي؟",
-        "إنه زوج فيفي.",
-        "من هي فيفي؟"
+        "مين شوقي؟",
+        "ده جوز فيفي.",
+        "مين فيفي؟"
       ],
       "answerIndex": 0,
       "difficulty": 1,
@@ -218,11 +218,11 @@ export default{
     {
       "type": "multiple-choice",
       "question": "What does “He's Fifi's husband.” mean?",
-      "ar": "إنه زوج فيفي.",
+      "ar": "ده جوز فيفي.",
       "options": [
-        "إنه زوج فيفي.",
-        "من هو شوقي؟",
-        "من هي فيفي؟"
+        "ده جوز فيفي.",
+        "مين شوقي؟",
+        "مين فيفي؟"
       ],
       "answerIndex": 0,
       "difficulty": 1,
@@ -240,52 +240,52 @@ export default{
         [
           "Question",
           "Who's Shawqi?",
-          "من هو شوقي؟"
+          "مين شوقي؟"
         ],
         [
           "Answer",
           "He's Fifi's husband.",
-          "إنه زوج فيفي."
+          "ده جوز فيفي."
         ],
         [
           "Question",
           "Who's Fifi?",
-          "من هي فيفي؟"
+          "مين فيفي؟"
         ],
         [
           "Answer",
           "She's Shawqi's wife.",
-          "إنها زوجة شوقي."
+          "دي مرات شوقي."
         ],
         [
           "Question",
           "Who's Iman?",
-          "من هي إيمان؟"
+          "مين إيمان؟"
         ],
         [
           "Answer",
           "She's Amira's sister.",
-          "إنها أخت أميرة."
+          "دي أخت أميرة."
         ],
         [
           "Question",
           "Who's Ayman?",
-          "من هو أيمن؟"
+          "مين أيمن؟"
         ],
         [
           "Answer",
           "He's Mahmoud's brother.",
-          "إنه أخو محمود."
+          "ده أخو محمود."
         ],
         [
           "Question",
           "Who's Amira?",
-          "من هي أميرة؟"
+          "مين أميرة؟"
         ],
         [
           "Answer",
           "She's Fifi and Shawqi's daughter.",
-          "إنها ابنة فيفي وشوقي."
+          "دي بنت فيفي وشوقي."
         ]
       ]
     }

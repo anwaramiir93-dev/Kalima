@@ -3,7 +3,7 @@ const dialogue = {
   id: 33,
   level: 2,
   title: "Have you ever been to Mexico?",
-  titleAr: "السفر والرحلات",
+  titleAr: "سفر ورحلات",
   groups:[
     {
       label: "Situation 1",
@@ -11,22 +11,22 @@ const dialogue = {
         [
           "A",
           "Have you ever been to Mexico?",
-          "هل ذهبت إلى المكسيك من قبل؟"
+          "رحت المكسيك قبل كده؟"
         ],
         [
           "B",
           "Yes, I have.",
-          "نعم."
+          "أيوه."
         ],
         [
           "A",
           "When did you go there?",
-          "متى ذهبت إلى هناك؟"
+          "رحت هناك إمتى؟"
         ],
         [
           "B",
           "Last year.",
-          "العام الماضي."
+          "السنة اللي فاتت."
         ]
       ]
     },
@@ -36,12 +36,12 @@ const dialogue = {
         [
           "A",
           "Have you ever been to Edinburgh?",
-          "هل ذهبت إلى إدنبرة من قبل؟"
+          "رحت إدنبرة قبل كده؟"
         ],
         [
           "B",
           "No, I haven't.",
-          "لا، لم أذهب."
+          "لأ، عمري ما رحت."
         ]
       ]
     }

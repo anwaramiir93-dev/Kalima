@@ -3,7 +3,7 @@ export default{
   dialogueId: 4,
 
   title: "My clothes",
-  titleAr: "شراء الملابس",
+  titleAr: "شراء هدوم",
   section: "foundations",
   level: "A1",
   estimatedMinutes: 8,
@@ -14,61 +14,61 @@ export default{
   ],
   grammar: {
     explanation: "In this lesson, learn common expressions used for my clothes. Notice the word order and the way each speaker asks or answers questions. Read each example aloud and compare it with the Arabic meaning.",
-    explanationAr: "في هذا الدرس هتتعلم التعبيرات الأساسية المرتبطة بموضوع «شراء الملابس». لاحظ ترتيب الكلمات وطريقة السؤال والإجابة في كل جملة، واقرأ الأمثلة بصوت عالٍ مع مقارنة معناها بالعربية.",
+    explanationAr: "في الدرس ده هتتعلم التعبيرات الأساسية بتاعة «شراء الملابس». خد بالك من ترتيب الكلمات وطريقة السؤال والجواب في كل جملة، واقرا الأمثلة بصوت عالي وقارنها بمعناها بالعربي.",
     examples: [
       {
         "en": "Hello.",
-        "ar": "مرحبا."
+        "ar": "أهلًا."
       },
       {
         "en": "Hello. Can I help you?",
-        "ar": "مرحبا. هل أستطيع مساعدتك؟"
+        "ar": "أهلًا. هل أستطيع مساعدتك؟"
       },
       {
         "en": "Yes, please. I want a jacket.",
-        "ar": "نعم من فضلك، أريد جاكيت."
+        "ar": "أيوه لو سمحت، عايز جاكيت."
       }
     ]
   },
   vocabulary: [
     {
       "word": "Hello",
-      "meaningAr": "مرحبا.",
+      "meaningAr": "أهلًا.",
       "example": "Hello."
     },
     {
       "word": "Hello Can I help you",
-      "meaningAr": "مرحبا. هل أستطيع مساعدتك؟",
+      "meaningAr": "أهلًا. هل أستطيع مساعدتك؟",
       "example": "Hello. Can I help you?"
     },
     {
       "word": "What color do you want",
-      "meaningAr": "ما اللون الذي تريده؟",
+      "meaningAr": "عايز لونه إيه؟",
       "example": "What color do you want?"
     },
     {
       "word": "Blue please",
-      "meaningAr": "أزرق من فضلك.",
+      "meaningAr": "أزرق لو سمحت.",
       "example": "Blue, please."
     },
     {
       "word": "What about this one",
-      "meaningAr": "ما رأيك في هذا؟",
+      "meaningAr": "إيه رأيك في ده؟",
       "example": "What about this one?"
     },
     {
       "word": "Can I try it on",
-      "meaningAr": "هل يمكن أن أجربه؟",
+      "meaningAr": "أقدر أقيسه؟",
       "example": "Can I try it on?"
     },
     {
       "word": "Yes of course",
-      "meaningAr": "بالطبع، نعم.",
+      "meaningAr": "أكيد، أيوه.",
       "example": "Yes, of course."
     },
     {
       "word": "Is this ok",
-      "meaningAr": "هل هذا مناسب؟",
+      "meaningAr": "ده مناسب؟",
       "example": "Is this ok?"
     }
   ],
@@ -76,7 +76,7 @@ export default{
     {
       "type": "listen-and-type",
       "en": "Hello.",
-      "ar": "مرحبا.",
+      "ar": "أهلًا.",
       "difficulty": 1,
       "acceptedAnswers": [
         "Hello."
@@ -89,7 +89,7 @@ export default{
     {
       "type": "listen-and-type",
       "en": "Hello. Can I help you?",
-      "ar": "مرحبا. هل أستطيع مساعدتك؟",
+      "ar": "أهلًا. هل أستطيع مساعدتك؟",
       "difficulty": 1,
       "acceptedAnswers": [
         "Hello. Can I help you?"
@@ -102,7 +102,7 @@ export default{
     {
       "type": "listen-and-type",
       "en": "Yes, please. I want a jacket.",
-      "ar": "نعم من فضلك، أريد جاكيت.",
+      "ar": "أيوه لو سمحت، عايز جاكيت.",
       "difficulty": 1,
       "acceptedAnswers": [
         "Yes, please. I want a jacket."
@@ -115,7 +115,7 @@ export default{
     {
       "type": "listen-and-type",
       "en": "What color do you want?",
-      "ar": "ما اللون الذي تريده؟",
+      "ar": "عايز لونه إيه؟",
       "difficulty": 1,
       "acceptedAnswers": [
         "What color do you want?"
@@ -128,7 +128,7 @@ export default{
     {
       "type": "fill-blank",
       "en": "Hello.",
-      "ar": "مرحبا.",
+      "ar": "أهلًا.",
       "display": "___.",
       "blankWord": "Hello",
       "acceptedAnswers": [
@@ -143,7 +143,7 @@ export default{
     {
       "type": "fill-blank",
       "en": "Hello. Can I help you?",
-      "ar": "مرحبا. هل أستطيع مساعدتك؟",
+      "ar": "أهلًا. هل أستطيع مساعدتك؟",
       "display": "___. Can I help you?",
       "blankWord": "Hello",
       "acceptedAnswers": [
@@ -158,7 +158,7 @@ export default{
     {
       "type": "fill-blank",
       "en": "Yes, please. I want a jacket.",
-      "ar": "نعم من فضلك، أريد جاكيت.",
+      "ar": "أيوه لو سمحت، عايز جاكيت.",
       "display": "___, please. I want a jacket.",
       "blankWord": "Yes",
       "acceptedAnswers": [
@@ -173,7 +173,7 @@ export default{
     {
       "type": "word-order",
       "en": "Hello. Can I help you?",
-      "ar": "مرحبا. هل أستطيع مساعدتك؟",
+      "ar": "أهلًا. هل أستطيع مساعدتك؟",
       "words": [
         "you",
         "help",
@@ -190,7 +190,7 @@ export default{
     {
       "type": "word-order",
       "en": "Yes, please. I want a jacket.",
-      "ar": "نعم من فضلك، أريد جاكيت.",
+      "ar": "أيوه لو سمحت، عايز جاكيت.",
       "words": [
         "jacket",
         "a",
@@ -208,11 +208,11 @@ export default{
     {
       "type": "multiple-choice",
       "question": "What does “Hello.” mean?",
-      "ar": "مرحبا.",
+      "ar": "أهلًا.",
       "options": [
-        "مرحبا.",
-        "مرحبا. هل أستطيع مساعدتك؟",
-        "نعم من فضلك، أريد جاكيت."
+        "أهلًا.",
+        "أهلًا. هل أستطيع مساعدتك؟",
+        "أيوه لو سمحت، عايز جاكيت."
       ],
       "answerIndex": 0,
       "difficulty": 1,
@@ -224,11 +224,11 @@ export default{
     {
       "type": "multiple-choice",
       "question": "What does “Hello. Can I help you?” mean?",
-      "ar": "مرحبا. هل أستطيع مساعدتك؟",
+      "ar": "أهلًا. هل أستطيع مساعدتك؟",
       "options": [
-        "مرحبا. هل أستطيع مساعدتك؟",
-        "مرحبا.",
-        "نعم من فضلك، أريد جاكيت."
+        "أهلًا. هل أستطيع مساعدتك؟",
+        "أهلًا.",
+        "أيوه لو سمحت، عايز جاكيت."
       ],
       "answerIndex": 0,
       "difficulty": 1,
@@ -246,67 +246,67 @@ export default{
         [
           "Shadi",
           "Hello.",
-          "مرحبا."
+          "أهلًا."
         ],
         [
           "Shop Assistant",
           "Hello. Can I help you?",
-          "مرحبا. هل أستطيع مساعدتك؟"
+          "أهلًا. هل أستطيع مساعدتك؟"
         ],
         [
           "Shadi",
           "Yes, please. I want a jacket.",
-          "نعم من فضلك، أريد جاكيت."
+          "أيوه لو سمحت، عايز جاكيت."
         ],
         [
           "Shop Assistant",
           "What color do you want?",
-          "ما اللون الذي تريده؟"
+          "عايز لونه إيه؟"
         ],
         [
           "Shadi",
           "Blue, please.",
-          "أزرق من فضلك."
+          "أزرق لو سمحت."
         ],
         [
           "Shop Assistant",
           "What about this one?",
-          "ما رأيك في هذا؟"
+          "إيه رأيك في ده؟"
         ],
         [
           "Shadi",
           "Can I try it on?",
-          "هل يمكن أن أجربه؟"
+          "أقدر أقيسه؟"
         ],
         [
           "Shop Assistant",
           "Yes, of course.",
-          "بالطبع، نعم."
+          "أكيد، أيوه."
         ],
         [
           "Shop Assistant",
           "Is this ok?",
-          "هل هذا مناسب؟"
+          "ده مناسب؟"
         ],
         [
           "Shadi",
           "Yes, I'll take it. How much is it?",
-          "نعم، سوف أشتريه. كم ثمنه؟"
+          "أيوه، هاخده. بكام؟"
         ],
         [
           "Shop Assistant",
           "Twenty pounds.",
-          "عشرون جنيهاً."
+          "بعشرين جنيه."
         ],
         [
           "Shadi",
           "Here you are. Thank you.",
-          "تفضل، شكراً لك."
+          "اتفضل، شكرًا."
         ],
         [
           "Shop Assistant",
           "Thank you, bye.",
-          "شكراً لك، إلى اللقاء."
+          "شكراً لك، سلام."
         ]
       ]
     }

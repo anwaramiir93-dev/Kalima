@@ -3,7 +3,7 @@ export default{
   dialogueId: 2,
 
   title: "This is my family",
-  titleAr: "العائلة",
+  titleAr: "العيلة",
   section: "foundations",
   level: "A1",
   estimatedMinutes: 5,
@@ -14,51 +14,51 @@ export default{
   ],
   grammar: {
     explanation: "In this lesson, learn common expressions used for this is my family. Notice the word order and the way each speaker asks or answers questions. Read each example aloud and compare it with the Arabic meaning.",
-    explanationAr: "في هذا الدرس هتتعلم التعبيرات الأساسية المرتبطة بموضوع «العائلة». لاحظ ترتيب الكلمات وطريقة السؤال والإجابة في كل جملة، واقرأ الأمثلة بصوت عالٍ مع مقارنة معناها بالعربية.",
+    explanationAr: "في الدرس ده هتتعلم التعبيرات الأساسية بتاعة «العائلة». خد بالك من ترتيب الكلمات وطريقة السؤال والجواب في كل جملة، واقرا الأمثلة بصوت عالي وقارنها بمعناها بالعربي.",
     examples: [
       {
         "en": "Hi, I am Sami.",
-        "ar": "مرحبا أنا سامي"
+        "ar": "أهلًا، أنا سامي."
       },
       {
         "en": "This is my mother.",
-        "ar": "هذه أمي"
+        "ar": "دي أمي."
       },
       {
         "en": "This is my father.",
-        "ar": "هذا أبي"
+        "ar": "ده أبويا."
       }
     ]
   },
   vocabulary: [
     {
       "word": "Hi I am Sami",
-      "meaningAr": "مرحبا أنا سامي",
+      "meaningAr": "أهلًا، أنا سامي.",
       "example": "Hi, I am Sami."
     },
     {
       "word": "This is my mother",
-      "meaningAr": "هذه أمي",
+      "meaningAr": "دي أمي.",
       "example": "This is my mother."
     },
     {
       "word": "This is my father",
-      "meaningAr": "هذا أبي",
+      "meaningAr": "ده أبويا.",
       "example": "This is my father."
     },
     {
       "word": "This is my brother",
-      "meaningAr": "هذا أخي",
+      "meaningAr": "ده أخويا.",
       "example": "This is my brother."
     },
     {
       "word": "This is my sister",
-      "meaningAr": "هذه أختي",
+      "meaningAr": "دي أختي.",
       "example": "This is my sister."
     },
     {
       "word": "This is my grandfather",
-      "meaningAr": "هذا جدي",
+      "meaningAr": "ده جدي.",
       "example": "This is my grandfather."
     }
   ],
@@ -66,7 +66,7 @@ export default{
     {
       "type": "listen-and-type",
       "en": "Hi, I am Sami.",
-      "ar": "مرحبا أنا سامي",
+      "ar": "أهلًا، أنا سامي.",
       "difficulty": 1,
       "acceptedAnswers": [
         "Hi, I am Sami."
@@ -79,7 +79,7 @@ export default{
     {
       "type": "listen-and-type",
       "en": "This is my mother.",
-      "ar": "هذه أمي",
+      "ar": "دي أمي.",
       "difficulty": 1,
       "acceptedAnswers": [
         "This is my mother."
@@ -92,7 +92,7 @@ export default{
     {
       "type": "listen-and-type",
       "en": "This is my father.",
-      "ar": "هذا أبي",
+      "ar": "ده أبويا.",
       "difficulty": 1,
       "acceptedAnswers": [
         "This is my father."
@@ -105,7 +105,7 @@ export default{
     {
       "type": "listen-and-type",
       "en": "This is my brother.",
-      "ar": "هذا أخي",
+      "ar": "ده أخويا.",
       "difficulty": 1,
       "acceptedAnswers": [
         "This is my brother."
@@ -118,7 +118,7 @@ export default{
     {
       "type": "fill-blank",
       "en": "Hi, I am Sami.",
-      "ar": "مرحبا أنا سامي",
+      "ar": "أهلًا، أنا سامي.",
       "display": "Hi, I am ___.",
       "blankWord": "Sami",
       "acceptedAnswers": [
@@ -133,7 +133,7 @@ export default{
     {
       "type": "fill-blank",
       "en": "This is my mother.",
-      "ar": "هذه أمي",
+      "ar": "دي أمي.",
       "display": "___ is my mother.",
       "blankWord": "This",
       "acceptedAnswers": [
@@ -148,7 +148,7 @@ export default{
     {
       "type": "fill-blank",
       "en": "This is my father.",
-      "ar": "هذا أبي",
+      "ar": "ده أبويا.",
       "display": "___ is my father.",
       "blankWord": "This",
       "acceptedAnswers": [
@@ -163,7 +163,7 @@ export default{
     {
       "type": "word-order",
       "en": "This is my mother.",
-      "ar": "هذه أمي",
+      "ar": "دي أمي.",
       "words": [
         "mother",
         "my",
@@ -179,7 +179,7 @@ export default{
     {
       "type": "word-order",
       "en": "This is my father.",
-      "ar": "هذا أبي",
+      "ar": "ده أبويا.",
       "words": [
         "father",
         "my",
@@ -195,11 +195,11 @@ export default{
     {
       "type": "multiple-choice",
       "question": "What does “Hi, I am Sami.” mean?",
-      "ar": "مرحبا أنا سامي",
+      "ar": "أهلًا، أنا سامي.",
       "options": [
-        "مرحبا أنا سامي",
-        "هذه أمي",
-        "هذا أبي"
+        "أهلًا، أنا سامي.",
+        "دي أمي.",
+        "ده أبويا."
       ],
       "answerIndex": 0,
       "difficulty": 1,
@@ -211,11 +211,11 @@ export default{
     {
       "type": "multiple-choice",
       "question": "What does “This is my mother.” mean?",
-      "ar": "هذه أمي",
+      "ar": "دي أمي.",
       "options": [
-        "هذه أمي",
-        "مرحبا أنا سامي",
-        "هذا أبي"
+        "دي أمي.",
+        "أهلًا، أنا سامي.",
+        "ده أبويا."
       ],
       "answerIndex": 0,
       "difficulty": 1,
@@ -233,32 +233,32 @@ export default{
         [
           "Samy",
           "Hi, I am Sami.",
-          "مرحبا أنا سامي"
+          "أهلًا، أنا سامي."
         ],
         [
           "Samy",
           "This is my mother.",
-          "هذه أمي"
+          "دي أمي."
         ],
         [
           "Samy",
           "This is my father.",
-          "هذا أبي"
+          "ده أبويا."
         ],
         [
           "Samy",
           "This is my brother.",
-          "هذا أخي"
+          "ده أخويا."
         ],
         [
           "Samy",
           "This is my sister.",
-          "هذه أختي"
+          "دي أختي."
         ],
         [
           "Samy",
           "This is my grandfather.",
-          "هذا جدي"
+          "ده جدي."
         ]
       ]
     }

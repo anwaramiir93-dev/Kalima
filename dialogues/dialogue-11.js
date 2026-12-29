@@ -13,41 +13,41 @@ export default{
   ],
   grammar: {
     explanation: "In this lesson, learn common expressions used for at the supermarket. Notice the word order and the way each speaker asks or answers questions. Read each example aloud and compare it with the Arabic meaning.",
-    explanationAr: "في هذا الدرس هتتعلم التعبيرات الأساسية المرتبطة بموضوع «في السوبر ماركت». لاحظ ترتيب الكلمات وطريقة السؤال والإجابة في كل جملة، واقرأ الأمثلة بصوت عالٍ مع مقارنة معناها بالعربية.",
+    explanationAr: "في الدرس ده هتتعلم التعبيرات الأساسية بتاعة «في السوبر ماركت». خد بالك من ترتيب الكلمات وطريقة السؤال والجواب في كل جملة، واقرا الأمثلة بصوت عالي وقارنها بمعناها بالعربي.",
     examples: [
       {
         "en": "Hi Leila! Where are you going?",
-        "ar": "مرحباً ليلى، إلى أين أنتِ ذاهبة؟"
+        "ar": "أهلًا ليلى، رايحة فين؟"
       },
       {
         "en": "To the supermarket.",
-        "ar": "إلى السوبر ماركت."
+        "ar": "السوبر ماركت."
       },
       {
         "en": "What are you going to buy?",
-        "ar": "ماذا ستشترين؟"
+        "ar": "هتشتري إيه؟"
       }
     ]
   },
   vocabulary: [
     {
       "word": "To the supermarket",
-      "meaningAr": "إلى السوبر ماركت.",
+      "meaningAr": "السوبر ماركت.",
       "example": "To the supermarket."
     },
     {
       "word": "A carton is enough",
-      "meaningAr": "علبة واحدة تكفي.",
+      "meaningAr": "علبة تكفي.",
       "example": "A carton is enough."
     },
     {
       "word": "Anything else",
-      "meaningAr": "أي شيء آخر؟",
+      "meaningAr": "حاجة تانية؟",
       "example": "Anything else?"
     },
     {
       "word": "Some groceries. Do you want anything?",
-      "meaningAr": "بعض المشتريات. هل تريدين شيئاً؟",
+      "meaningAr": "حاجات للبيت. عايزة حاجة؟",
       "example": "Some groceries. Do you want anything?"
     }
   ],
@@ -55,7 +55,7 @@ export default{
     {
       "type": "listen-and-type",
       "en": "Hi Leila! Where are you going?",
-      "ar": "مرحباً ليلى، إلى أين أنتِ ذاهبة؟",
+      "ar": "أهلًا ليلى، رايحة فين؟",
       "difficulty": 1,
       "acceptedAnswers": [
         "Hi Leila! Where are you going?"
@@ -68,7 +68,7 @@ export default{
     {
       "type": "listen-and-type",
       "en": "To the supermarket.",
-      "ar": "إلى السوبر ماركت.",
+      "ar": "السوبر ماركت.",
       "difficulty": 1,
       "acceptedAnswers": [
         "To the supermarket."
@@ -81,7 +81,7 @@ export default{
     {
       "type": "listen-and-type",
       "en": "What are you going to buy?",
-      "ar": "ماذا ستشترين؟",
+      "ar": "هتشتري إيه؟",
       "difficulty": 1,
       "acceptedAnswers": [
         "What are you going to buy?"
@@ -94,7 +94,7 @@ export default{
     {
       "type": "listen-and-type",
       "en": "Some groceries. Do you want anything?",
-      "ar": "بعض المشتريات. هل تريدين شيئاً؟",
+      "ar": "حاجات للبيت. عايزة حاجة؟",
       "difficulty": 1,
       "acceptedAnswers": [
         "Some groceries. Do you want anything?"
@@ -107,7 +107,7 @@ export default{
     {
       "type": "fill-blank",
       "en": "Hi Leila! Where are you going?",
-      "ar": "مرحباً ليلى، إلى أين أنتِ ذاهبة؟",
+      "ar": "أهلًا ليلى، رايحة فين؟",
       "display": "Hi ___! Where are you going?",
       "blankWord": "Leila",
       "acceptedAnswers": [
@@ -122,7 +122,7 @@ export default{
     {
       "type": "fill-blank",
       "en": "To the supermarket.",
-      "ar": "إلى السوبر ماركت.",
+      "ar": "السوبر ماركت.",
       "display": "To ___ supermarket.",
       "blankWord": "the",
       "acceptedAnswers": [
@@ -137,7 +137,7 @@ export default{
     {
       "type": "fill-blank",
       "en": "What are you going to buy?",
-      "ar": "ماذا ستشترين؟",
+      "ar": "هتشتري إيه؟",
       "display": "___ are you going to buy?",
       "blankWord": "What",
       "acceptedAnswers": [
@@ -152,7 +152,7 @@ export default{
     {
       "type": "word-order",
       "en": "Hi Leila! Where are you going?",
-      "ar": "مرحباً ليلى، إلى أين أنتِ ذاهبة؟",
+      "ar": "أهلًا ليلى، رايحة فين؟",
       "words": [
         "going",
         "you",
@@ -170,7 +170,7 @@ export default{
     {
       "type": "word-order",
       "en": "To the supermarket.",
-      "ar": "إلى السوبر ماركت.",
+      "ar": "السوبر ماركت.",
       "words": [
         "supermarket",
         "the",
@@ -185,11 +185,11 @@ export default{
     {
       "type": "multiple-choice",
       "question": "What does “Hi Leila! Where are you going?” mean?",
-      "ar": "مرحباً ليلى، إلى أين أنتِ ذاهبة؟",
+      "ar": "أهلًا ليلى، رايحة فين؟",
       "options": [
-        "مرحباً ليلى، إلى أين أنتِ ذاهبة؟",
-        "إلى السوبر ماركت.",
-        "ماذا ستشترين؟"
+        "أهلًا ليلى، رايحة فين؟",
+        "السوبر ماركت.",
+        "هتشتري إيه؟"
       ],
       "answerIndex": 0,
       "difficulty": 1,
@@ -201,11 +201,11 @@ export default{
     {
       "type": "multiple-choice",
       "question": "What does “To the supermarket.” mean?",
-      "ar": "إلى السوبر ماركت.",
+      "ar": "السوبر ماركت.",
       "options": [
-        "إلى السوبر ماركت.",
-        "مرحباً ليلى، إلى أين أنتِ ذاهبة؟",
-        "ماذا ستشترين؟"
+        "السوبر ماركت.",
+        "أهلًا ليلى، رايحة فين؟",
+        "هتشتري إيه؟"
       ],
       "answerIndex": 0,
       "difficulty": 1,
@@ -223,47 +223,47 @@ export default{
         [
           "Dalia",
           "Hi Leila! Where are you going?",
-          "مرحباً ليلى، إلى أين أنتِ ذاهبة؟"
+          "أهلًا ليلى، رايحة فين؟"
         ],
         [
           "Leila",
           "To the supermarket.",
-          "إلى السوبر ماركت."
+          "السوبر ماركت."
         ],
         [
           "Dalia",
           "What are you going to buy?",
-          "ماذا ستشترين؟"
+          "هتشتري إيه؟"
         ],
         [
           "Leila",
           "Some groceries. Do you want anything?",
-          "بعض المشتريات. هل تريدين شيئاً؟"
+          "حاجات للبيت. عايزة حاجة؟"
         ],
         [
           "Dalia",
           "Yes, please. Some milk and some potatoes.",
-          "نعم من فضلك، بعض اللبن والبطاطس."
+          "أيوه لو سمحتي. شوية لبن وشوية بطاطس."
         ],
         [
           "Leila",
           "How much milk do you want?",
-          "كم تريدين من اللبن؟"
+          "عايزة لبن قد إيه؟"
         ],
         [
           "Dalia",
           "A carton is enough.",
-          "علبة واحدة تكفي."
+          "علبة تكفي."
         ],
         [
           "Leila",
           "Anything else?",
-          "أي شيء آخر؟"
+          "حاجة تانية؟"
         ],
         [
           "Dalia",
           "No, thank you. That's very kind of you.",
-          "لا، شكراً لكِ. هذا لطف منكِ."
+          "لأ، شكرًا. ده لطف منك."
         ]
       ]
     }

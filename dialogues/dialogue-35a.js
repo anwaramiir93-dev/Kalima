@@ -11,12 +11,12 @@ const dialogue = {
         [
           "Ahmed",
           "Could you lend me some money?",
-          "هل تستطيع إقراضي بعض المال؟"
+          "ممكن تسلفني شوية فلوس؟"
         ],
         [
           "Ramez",
           "Sorry! I haven't got any money.",
-          "للأسف ليس معي أي نقود."
+          "معلش! معايا فلوس لأ."
         ]
       ]
     },
@@ -26,12 +26,12 @@ const dialogue = {
         [
           "A",
           "Would you like some tea?",
-          "هل ترغب في الشاي؟"
+          "تحب تشرب شاي؟"
         ],
         [
           "B",
           "Yes, please. No sugar, thanks.",
-          "نعم من فضلك، من دون سكر."
+          "أيوه لو سمحت. من غير سكر، شكرًا."
         ]
       ]
     },
@@ -41,12 +41,12 @@ const dialogue = {
         [
           "X",
           "How many legs has a snake got?",
-          "كم عدد أرجل الثعبان؟"
+          "التعبان عنده كام رجل؟"
         ],
         [
           "Y",
           "None, of course.",
-          "ليس لديه أي أرجل بالطبع."
+          "ليس لديه أي أرجل أيوه، في."
         ]
       ]
     }

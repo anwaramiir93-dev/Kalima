@@ -14,61 +14,61 @@ export default{
   ],
   grammar: {
     explanation: "In this lesson, learn common expressions used for where are you from?. Notice the word order and the way each speaker asks or answers questions. Read each example aloud and compare it with the Arabic meaning.",
-    explanationAr: "في هذا الدرس هتتعلم التعبيرات الأساسية المرتبطة بموضوع «لعبة التخمين». لاحظ ترتيب الكلمات وطريقة السؤال والإجابة في كل جملة، واقرأ الأمثلة بصوت عالٍ مع مقارنة معناها بالعربية.",
+    explanationAr: "في الدرس ده هتتعلم التعبيرات الأساسية بتاعة «لعبة التخمين». خد بالك من ترتيب الكلمات وطريقة السؤال والجواب في كل جملة، واقرا الأمثلة بصوت عالي وقارنها بمعناها بالعربي.",
     examples: [
       {
         "en": "Quiet please.",
-        "ar": "هدوء من فضلك."
+        "ar": "بصوت واطي لو سمحت."
       },
       {
         "en": "Let's play a game.",
-        "ar": "هيا بنا نلعب لعبة."
+        "ar": "يلا نلعب لعبة."
       },
       {
         "en": "What a good idea!",
-        "ar": "يا لها من فكرة جيدة!"
+        "ar": "دي فكرة حلوة أوي!"
       }
     ]
   },
   vocabulary: [
     {
       "word": "Quiet please",
-      "meaningAr": "هدوء من فضلك.",
+      "meaningAr": "بصوت واطي لو سمحت.",
       "example": "Quiet please."
     },
     {
       "word": "Let's play a game",
-      "meaningAr": "هيا بنا نلعب لعبة.",
+      "meaningAr": "يلا نلعب لعبة.",
       "example": "Let's play a game."
     },
     {
       "word": "What a good idea",
-      "meaningAr": "يا لها من فكرة جيدة!",
+      "meaningAr": "دي فكرة حلوة أوي!",
       "example": "What a good idea!"
     },
     {
       "word": "Man or woman",
-      "meaningAr": "رجل أم امرأة؟",
+      "meaningAr": "راجل ولا ست؟",
       "example": "Man or woman?"
     },
     {
       "word": "Man",
-      "meaningAr": "رجل.",
+      "meaningAr": "راجل.",
       "example": "Man."
     },
     {
       "word": "Young or old",
-      "meaningAr": "شاب أم كبير السن؟",
+      "meaningAr": "شاب ولا عجوز؟",
       "example": "Young or old?"
     },
     {
       "word": "Old",
-      "meaningAr": "كبير السن.",
+      "meaningAr": "عجوز.",
       "example": "Old."
     },
     {
       "word": "Is he Egyptian",
-      "meaningAr": "هل هو مصري؟",
+      "meaningAr": "هو مصري؟",
       "example": "Is he Egyptian?"
     }
   ],
@@ -76,7 +76,7 @@ export default{
     {
       "type": "listen-and-type",
       "en": "Quiet please.",
-      "ar": "هدوء من فضلك.",
+      "ar": "بصوت واطي لو سمحت.",
       "difficulty": 1,
       "acceptedAnswers": [
         "Quiet please."
@@ -89,7 +89,7 @@ export default{
     {
       "type": "listen-and-type",
       "en": "Let's play a game.",
-      "ar": "هيا بنا نلعب لعبة.",
+      "ar": "يلا نلعب لعبة.",
       "difficulty": 1,
       "acceptedAnswers": [
         "Let's play a game."
@@ -102,7 +102,7 @@ export default{
     {
       "type": "listen-and-type",
       "en": "What a good idea!",
-      "ar": "يا لها من فكرة جيدة!",
+      "ar": "دي فكرة حلوة أوي!",
       "difficulty": 1,
       "acceptedAnswers": [
         "What a good idea!"
@@ -115,7 +115,7 @@ export default{
     {
       "type": "listen-and-type",
       "en": "I'll think of a movie star and you'll guess who it is.",
-      "ar": "سأفكر في نجم سينمائي وعليكِ أن تخمني من هو.",
+      "ar": "هفكر في نجم سينما وإنتي تخمني مين.",
       "difficulty": 1,
       "acceptedAnswers": [
         "I'll think of a movie star and you'll guess who it is."
@@ -128,7 +128,7 @@ export default{
     {
       "type": "fill-blank",
       "en": "Quiet please.",
-      "ar": "هدوء من فضلك.",
+      "ar": "بصوت واطي لو سمحت.",
       "display": "___ please.",
       "blankWord": "Quiet",
       "acceptedAnswers": [
@@ -143,7 +143,7 @@ export default{
     {
       "type": "fill-blank",
       "en": "Let's play a game.",
-      "ar": "هيا بنا نلعب لعبة.",
+      "ar": "يلا نلعب لعبة.",
       "display": "___ play a game.",
       "blankWord": "Let's",
       "acceptedAnswers": [
@@ -158,7 +158,7 @@ export default{
     {
       "type": "fill-blank",
       "en": "What a good idea!",
-      "ar": "يا لها من فكرة جيدة!",
+      "ar": "دي فكرة حلوة أوي!",
       "display": "___ a good idea!",
       "blankWord": "What",
       "acceptedAnswers": [
@@ -173,7 +173,7 @@ export default{
     {
       "type": "word-order",
       "en": "Let's play a game.",
-      "ar": "هيا بنا نلعب لعبة.",
+      "ar": "يلا نلعب لعبة.",
       "words": [
         "game",
         "a",
@@ -189,7 +189,7 @@ export default{
     {
       "type": "word-order",
       "en": "What a good idea!",
-      "ar": "يا لها من فكرة جيدة!",
+      "ar": "دي فكرة حلوة أوي!",
       "words": [
         "idea",
         "good",
@@ -205,11 +205,11 @@ export default{
     {
       "type": "multiple-choice",
       "question": "What does “Quiet please.” mean?",
-      "ar": "هدوء من فضلك.",
+      "ar": "بصوت واطي لو سمحت.",
       "options": [
-        "هدوء من فضلك.",
-        "هيا بنا نلعب لعبة.",
-        "يا لها من فكرة جيدة!"
+        "بصوت واطي لو سمحت.",
+        "يلا نلعب لعبة.",
+        "دي فكرة حلوة أوي!"
       ],
       "answerIndex": 0,
       "difficulty": 1,
@@ -221,11 +221,11 @@ export default{
     {
       "type": "multiple-choice",
       "question": "What does “Let's play a game.” mean?",
-      "ar": "هيا بنا نلعب لعبة.",
+      "ar": "يلا نلعب لعبة.",
       "options": [
-        "هيا بنا نلعب لعبة.",
-        "هدوء من فضلك.",
-        "يا لها من فكرة جيدة!"
+        "يلا نلعب لعبة.",
+        "بصوت واطي لو سمحت.",
+        "دي فكرة حلوة أوي!"
       ],
       "answerIndex": 0,
       "difficulty": 1,
@@ -243,52 +243,52 @@ export default{
         [
           "Mary",
           "Quiet please.",
-          "هدوء من فضلك."
+          "بصوت واطي لو سمحت."
         ],
         [
           "John",
           "Let's play a game.",
-          "هيا بنا نلعب لعبة."
+          "يلا نلعب لعبة."
         ],
         [
           "Mary",
           "What a good idea!",
-          "يا لها من فكرة جيدة!"
+          "دي فكرة حلوة أوي!"
         ],
         [
           "John",
           "I'll think of a movie star and you'll guess who it is.",
-          "سأفكر في نجم سينمائي وعليكِ أن تخمني من هو."
+          "هفكر في نجم سينما وإنتي تخمني مين."
         ],
         [
           "Mary",
           "Man or woman?",
-          "رجل أم امرأة؟"
+          "راجل ولا ست؟"
         ],
         [
           "John",
           "Man.",
-          "رجل."
+          "راجل."
         ],
         [
           "Mary",
           "Young or old?",
-          "شاب أم كبير السن؟"
+          "شاب ولا عجوز؟"
         ],
         [
           "John",
           "Old.",
-          "كبير السن."
+          "عجوز."
         ],
         [
           "Mary",
           "Is he Egyptian?",
-          "هل هو مصري؟"
+          "هو مصري؟"
         ],
         [
           "John",
           "Yes, he is.",
-          "نعم."
+          "أيوه."
         ],
         [
           "Mary",
@@ -298,7 +298,7 @@ export default{
         [
           "John",
           "Yes, well done!",
-          "نعم، أحسنتِ!"
+          "أيوه، برافو!"
         ]
       ]
     }

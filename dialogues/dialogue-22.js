@@ -3,7 +3,7 @@ const dialogue = {
   id: 22,
   level: 2,
   title: "At what time did you come home?",
-  titleAr: "السؤال عن العودة",
+  titleAr: "تسأل هي هترجع إمتى",
   groups:[
     {
       label: "",
@@ -11,52 +11,52 @@ const dialogue = {
         [
           "Father",
           "At what time did you come home last night?",
-          "متى عدت إلى المنزل الليلة الماضية؟"
+          "رجعت البيت امبارح الساعة كام؟"
         ],
         [
           "Jacky",
           "Oh! I don't know. About twelve o'clock.",
-          "لا أعلم، حوالي الساعة الثانية عشرة."
+          "آه! مش عارف. حوالي الاتناشر."
         ],
         [
           "Father",
           "But I didn't hear you.",
-          "ولكنني لم أسمعك."
+          "بس أنا مسمعتش حاجة."
         ],
         [
           "Jacky",
           "Well, I came in quietly. I didn't want to wake you up.",
-          "دخلت بهدوء لأنني لم أرد إيقاظك."
+          "أنا دخلت بالراحة. مكنتش عايز أصحيك."
         ],
         [
           "Father",
           "Where did you go?",
-          "أين ذهبت؟"
+          "رحت فين؟"
         ],
         [
           "Jacky",
           "I went to a folk concert.",
-          "ذهبت إلى حفل موسيقى شعبية."
+          "رحت حفلة أغاني شعبية."
         ],
         [
           "Father",
           "With whom did you go?",
-          "ومع من ذهبت؟"
+          "رحت مع مين؟"
         ],
         [
           "Jacky",
           "I went with Alice and Mary.",
-          "ذهبت مع أليس وماري."
+          "رحت مع أليس وماري."
         ],
         [
           "Father",
           "Why did you come back so late? A concert doesn't go on till midnight.",
-          "لماذا عدت متأخراً؟ الحفل لا يستمر حتى منتصف الليل."
+          "رجعت متأخر كده ليه؟ الحفلة مش بتكمل لنص الليل."
         ],
         [
           "Jacky",
           "Yes, but I went to Alice's house, and we had coffee. Then we started talking about politics.",
-          "ذهبت إلى منزل أليس وشربنا القهوة ثم بدأنا الحديث عن السياسة."
+          "أيوه، بس أنا رحت بيت أليس، وشربنا قهوة. وبعدين بدأنا نتكلم في السياسة."
         ]
       ]
     }

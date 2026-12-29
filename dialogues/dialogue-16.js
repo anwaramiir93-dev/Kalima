@@ -2,7 +2,7 @@ export default{
   id: "lesson-016",
   dialogueId: 16,
   title: "I like gardening",
-  titleAr: "الهوايات والطقس",
+  titleAr: "هوايات والجو",
   section: "daily-life",
   level: "A1",
   estimatedMinutes: 5,
@@ -13,46 +13,46 @@ export default{
   ],
   grammar: {
     explanation: "In this lesson, learn common expressions used for i like gardening. Notice the word order and the way each speaker asks or answers questions. Read each example aloud and compare it with the Arabic meaning.",
-    explanationAr: "في هذا الدرس هتتعلم التعبيرات الأساسية المرتبطة بموضوع «الهوايات والطقس». لاحظ ترتيب الكلمات وطريقة السؤال والإجابة في كل جملة، واقرأ الأمثلة بصوت عالٍ مع مقارنة معناها بالعربية.",
+    explanationAr: "في الدرس ده هتتعلم التعبيرات الأساسية بتاعة «الهوايات والطقس». خد بالك من ترتيب الكلمات وطريقة السؤال والجواب في كل جملة، واقرا الأمثلة بصوت عالي وقارنها بمعناها بالعربي.",
     examples: [
       {
         "en": "Hey, Shady! Why are you in the garden?",
-        "ar": "شادي، لماذا أنت هنا في الحديقة؟"
+        "ar": "شادي، إنت في الجنينة ليه؟"
       },
       {
         "en": "It's spring. I'm gardening. I like spring because I like gardening.",
-        "ar": "إنه الربيع وأنا أعمل بالحديقة. أحب الربيع لأنني أحب أعمال الحديقة."
+        "ar": "الربيع جه، وأنا بشتغل في الجنينة. بحب الربيع عشان بحب الشغل في الجنينة."
       },
       {
         "en": "I don't like gardening, I like swimming.",
-        "ar": "لا أحب أعمال الحديقة، بل أحب السباحة."
+        "ar": "أنا مش بحب الشغل في الجنينة، بحب العوم."
       }
     ]
   },
   vocabulary: [
     {
       "word": "I don't like swimming",
-      "meaningAr": "أنا لا أحب السباحة.",
+      "meaningAr": "أنا مش بحب العوم.",
       "example": "I don't like swimming."
     },
     {
       "word": "My cap Help",
-      "meaningAr": "قبعتي! ساعدوني!",
+      "meaningAr": "الكاب بتاعي! الحقني!",
       "example": "My cap! Help!"
     },
     {
       "word": "Run Catch it Jump",
-      "meaningAr": "اجرِ! أمسكها! اقفز!",
+      "meaningAr": "اجري! الحقه! انط!",
       "example": "Run! Catch it! Jump!"
     },
     {
       "word": "Oh no I'm wet",
-      "meaningAr": "أوه لا، لقد ابتلت ملابسي.",
+      "meaningAr": "لأ بقى! أنا اتبلّيت.",
       "example": "Oh, no! I'm wet."
     },
     {
       "word": "But you like swimming Ramy",
-      "meaningAr": "ولكنك تحب السباحة يا رامي!",
+      "meaningAr": "بس إنت بتحب العوم يا رامي!",
       "example": "But you like swimming, Ramy!"
     }
   ],
@@ -60,7 +60,7 @@ export default{
     {
       "type": "listen-and-type",
       "en": "Hey, Shady! Why are you in the garden?",
-      "ar": "شادي، لماذا أنت هنا في الحديقة؟",
+      "ar": "شادي، إنت في الجنينة ليه؟",
       "difficulty": 1,
       "acceptedAnswers": [
         "Hey, Shady! Why are you in the garden?"
@@ -73,7 +73,7 @@ export default{
     {
       "type": "listen-and-type",
       "en": "It's spring. I'm gardening. I like spring because I like gardening.",
-      "ar": "إنه الربيع وأنا أعمل بالحديقة. أحب الربيع لأنني أحب أعمال الحديقة.",
+      "ar": "الربيع جه، وأنا بشتغل في الجنينة. بحب الربيع عشان بحب الشغل في الجنينة.",
       "difficulty": 1,
       "acceptedAnswers": [
         "It's spring. I'm gardening. I like spring because I like gardening."
@@ -86,7 +86,7 @@ export default{
     {
       "type": "listen-and-type",
       "en": "I don't like gardening, I like swimming.",
-      "ar": "لا أحب أعمال الحديقة، بل أحب السباحة.",
+      "ar": "أنا مش بحب الشغل في الجنينة، بحب العوم.",
       "difficulty": 1,
       "acceptedAnswers": [
         "I don't like gardening, I like swimming."
@@ -99,7 +99,7 @@ export default{
     {
       "type": "listen-and-type",
       "en": "I don't like swimming.",
-      "ar": "أنا لا أحب السباحة.",
+      "ar": "أنا مش بحب العوم.",
       "difficulty": 1,
       "acceptedAnswers": [
         "I don't like swimming."
@@ -112,7 +112,7 @@ export default{
     {
       "type": "fill-blank",
       "en": "Hey, Shady! Why are you in the garden?",
-      "ar": "شادي، لماذا أنت هنا في الحديقة؟",
+      "ar": "شادي، إنت في الجنينة ليه؟",
       "display": "___, Shady! Why are you in the garden?",
       "blankWord": "Hey",
       "acceptedAnswers": [
@@ -127,7 +127,7 @@ export default{
     {
       "type": "fill-blank",
       "en": "It's spring. I'm gardening. I like spring because I like gardening.",
-      "ar": "إنه الربيع وأنا أعمل بالحديقة. أحب الربيع لأنني أحب أعمال الحديقة.",
+      "ar": "الربيع جه، وأنا بشتغل في الجنينة. بحب الربيع عشان بحب الشغل في الجنينة.",
       "display": "___ spring. I'm gardening. I like spring because I like gardening.",
       "blankWord": "It's",
       "acceptedAnswers": [
@@ -142,7 +142,7 @@ export default{
     {
       "type": "fill-blank",
       "en": "I don't like gardening, I like swimming.",
-      "ar": "لا أحب أعمال الحديقة، بل أحب السباحة.",
+      "ar": "أنا مش بحب الشغل في الجنينة، بحب العوم.",
       "display": "I ___ like gardening, I like swimming.",
       "blankWord": "don't",
       "acceptedAnswers": [
@@ -157,7 +157,7 @@ export default{
     {
       "type": "word-order",
       "en": "Hey, Shady! Why are you in the garden?",
-      "ar": "شادي، لماذا أنت هنا في الحديقة؟",
+      "ar": "شادي، إنت في الجنينة ليه؟",
       "words": [
         "garden",
         "the",
@@ -177,7 +177,7 @@ export default{
     {
       "type": "word-order",
       "en": "It's spring. I'm gardening. I like spring because I like gardening.",
-      "ar": "إنه الربيع وأنا أعمل بالحديقة. أحب الربيع لأنني أحب أعمال الحديقة.",
+      "ar": "الربيع جه، وأنا بشتغل في الجنينة. بحب الربيع عشان بحب الشغل في الجنينة.",
       "words": [
         "gardening",
         "like",
@@ -200,11 +200,11 @@ export default{
     {
       "type": "multiple-choice",
       "question": "What does “Hey, Shady! Why are you in the garden?” mean?",
-      "ar": "شادي، لماذا أنت هنا في الحديقة؟",
+      "ar": "شادي، إنت في الجنينة ليه؟",
       "options": [
-        "شادي، لماذا أنت هنا في الحديقة؟",
-        "إنه الربيع وأنا أعمل بالحديقة. أحب الربيع لأنني أحب أعمال الحديقة.",
-        "لا أحب أعمال الحديقة، بل أحب السباحة."
+        "شادي، إنت في الجنينة ليه؟",
+        "الربيع جه، وأنا بشتغل في الجنينة. بحب الربيع عشان بحب الشغل في الجنينة.",
+        "أنا مش بحب الشغل في الجنينة، بحب العوم."
       ],
       "answerIndex": 0,
       "difficulty": 1,
@@ -216,11 +216,11 @@ export default{
     {
       "type": "multiple-choice",
       "question": "What does “It's spring. I'm gardening. I like spring because I like gardening.” mean?",
-      "ar": "إنه الربيع وأنا أعمل بالحديقة. أحب الربيع لأنني أحب أعمال الحديقة.",
+      "ar": "الربيع جه، وأنا بشتغل في الجنينة. بحب الربيع عشان بحب الشغل في الجنينة.",
       "options": [
-        "إنه الربيع وأنا أعمل بالحديقة. أحب الربيع لأنني أحب أعمال الحديقة.",
-        "شادي، لماذا أنت هنا في الحديقة؟",
-        "لا أحب أعمال الحديقة، بل أحب السباحة."
+        "الربيع جه، وأنا بشتغل في الجنينة. بحب الربيع عشان بحب الشغل في الجنينة.",
+        "شادي، إنت في الجنينة ليه؟",
+        "أنا مش بحب الشغل في الجنينة، بحب العوم."
       ],
       "answerIndex": 0,
       "difficulty": 1,
@@ -238,42 +238,42 @@ export default{
         [
           "Ramy",
           "Hey, Shady! Why are you in the garden?",
-          "شادي، لماذا أنت هنا في الحديقة؟"
+          "شادي، إنت في الجنينة ليه؟"
         ],
         [
           "Shady",
           "It's spring. I'm gardening. I like spring because I like gardening.",
-          "إنه الربيع وأنا أعمل بالحديقة. أحب الربيع لأنني أحب أعمال الحديقة."
+          "الربيع جه، وأنا بشتغل في الجنينة. بحب الربيع عشان بحب الشغل في الجنينة."
         ],
         [
           "Ramy",
           "I don't like gardening, I like swimming.",
-          "لا أحب أعمال الحديقة، بل أحب السباحة."
+          "أنا مش بحب الشغل في الجنينة، بحب العوم."
         ],
         [
           "Sara",
           "I don't like swimming.",
-          "أنا لا أحب السباحة."
+          "أنا مش بحب العوم."
         ],
         [
           "Ramy",
           "My cap! Help!",
-          "قبعتي! ساعدوني!"
+          "الكاب بتاعي! الحقني!"
         ],
         [
           "Shady",
           "Run! Catch it! Jump!",
-          "اجرِ! أمسكها! اقفز!"
+          "اجري! الحقه! انط!"
         ],
         [
           "Ramy",
           "Oh, no! I'm wet.",
-          "أوه لا، لقد ابتلت ملابسي."
+          "لأ بقى! أنا اتبلّيت."
         ],
         [
           "Shady",
           "But you like swimming, Ramy!",
-          "ولكنك تحب السباحة يا رامي!"
+          "بس إنت بتحب العوم يا رامي!"
         ]
       ]
     }

@@ -3,7 +3,7 @@ const dialogue = {
   id: 31,
   level: 2,
   title: "The train is coming soon",
-  titleAr: "القرارات السريعة",
+  titleAr: "قرارات سريعة",
   groups:[
     {
       label: "Situation 1",
@@ -11,12 +11,12 @@ const dialogue = {
         [
           "Mary",
           "John, the phone is ringing.",
-          "جون، الهاتف يرن."
+          "جون، التليفون بيرن."
         ],
         [
           "John",
           "Ok, I'll answer it.",
-          "حسناً، سأجيب عليه."
+          "طيب، هرد."
         ]
       ]
     },
@@ -26,22 +26,22 @@ const dialogue = {
         [
           "A",
           "I don't have money.",
-          "ليس معي مال."
+          "معايا فلوس لأ."
         ],
         [
           "B",
           "All right, I'll lend you some.",
-          "حسناً، سأقرضك بعضاً."
+          "ماشي، هسلفك."
         ],
         [
           "A",
           "That's very kind of you.",
-          "هذا لطف كبير منك."
+          "ده لطف منك."
         ],
         [
           "B",
           "Don't mention it.",
-          "لا شكر على واجب."
+          "ولا يهمك."
         ]
       ]
     },
@@ -51,12 +51,12 @@ const dialogue = {
         [
           "A",
           "You know, Max is ill.",
-          "تعلم، ماكس مريض."
+          "ماكس تعبان، عارف؟"
         ],
         [
           "B",
           "Really! I'll visit him tomorrow.",
-          "حقاً! سأزوره غداً."
+          "بجد! هزوره بكرة."
         ]
       ]
     },
@@ -66,12 +66,12 @@ const dialogue = {
         [
           "A",
           "Today is Sarah's birthday.",
-          "اليوم عيد ميلاد سارة."
+          "النهارده عيد ميلاد سارة."
         ],
         [
           "B",
           "I know. I am going to bring her a necklace.",
-          "أعرف، سأحضر لها قلادة."
+          "عارف. هجيب لها عقد."
         ]
       ]
     },
@@ -81,12 +81,12 @@ const dialogue = {
         [
           "A",
           "When will the train arrive?",
-          "متى سيصل القطار؟"
+          "القطر هيوصل إمتى؟"
         ],
         [
           "B",
           "It's coming soon.",
-          "سيصل قريباً."
+          "قرب يوصل."
         ]
       ]
     }

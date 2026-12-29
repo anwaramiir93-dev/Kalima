@@ -3,7 +3,7 @@ const dialogue = {
   id: 32,
   level: 2,
   title: "They've gone to the cinema",
-  titleAr: "التأخير عن المنزل",
+  titleAr: "راجع البيت متأخر",
   groups:[
     {
       label: "",
@@ -11,42 +11,42 @@ const dialogue = {
         [
           "Mom",
           "What time is it?",
-          "كم الساعة؟"
+          "الساعة كام؟"
         ],
         [
           "Dad",
           "It's seven o'clock. I've just looked at my watch.",
-          "الساعة السابعة. نظرت إلى ساعتي للتو."
+          "سبعة. لسه بصيت على الساعة."
         ],
         [
           "Mom",
           "Are the children still out?",
-          "هل ما زال الأطفال في الخارج؟"
+          "العيال لسه برة؟"
         ],
         [
           "Dad",
           "They haven't come back yet.",
-          "لم يعودوا بعد."
+          "لسه مرجعوش."
         ],
         [
           "Mom",
           "How long have they been out?",
-          "منذ متى وهم في الخارج؟"
+          "برة من إمتى؟"
         ],
         [
           "Dad",
           "I've given them permission to stay out a little late today.",
-          "سمحت لهم بالبقاء خارجاً لوقت متأخر قليلاً اليوم."
+          "أنا سامحتلهم يرجعوا متأخر شوية النهارده."
         ],
         [
           "Mom",
           "They've stayed out for about three hours, why?",
-          "بقوا في الخارج نحو ثلاث ساعات، لماذا؟"
+          "بقوا في الخارج نحو ثلاث ساعات، ليه؟"
         ],
         [
           "Dad",
           "They've gone to the cinema.",
-          "لقد ذهبوا إلى السينما."
+          "راحوا السينما."
         ]
       ]
     }

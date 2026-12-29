@@ -3,7 +3,7 @@ const dialogue = {
   id: 27,
   level: 2,
   title: "The busiest street in the world",
-  titleAr: "التفضيل والآراء",
+  titleAr: "رأيك وتحب إيه",
   groups:[
     {
       label: "Situation 1",
@@ -11,12 +11,12 @@ const dialogue = {
         [
           "A",
           "Harold's street is very busy and very large.",
-          "شارع هارولد مزدحم وواسع جداً."
+          "شارع هارولد زحمة أوي وواسع أوي."
         ],
         [
           "B",
           "It's the busiest and the largest street in the world.",
-          "إنه الشارع الأكثر ازدحاماً والأكبر في العالم."
+          "ده أزحم وأوسع شارع في الدنيا."
         ]
       ]
     },
@@ -26,17 +26,17 @@ const dialogue = {
         [
           "A",
           "What do you think about Nagy?",
-          "ما رأيك في ناجي؟"
+          "إيه رأيك في ناجي؟"
         ],
         [
           "B",
           "He is very stubborn and stupid.",
-          "إنه عنيد وغبي جداً."
+          "هو عنيد وغبي أوي."
         ],
         [
           "A",
           "He is the most polite person in his family.",
-          "إنه أكثر شخص مهذب في عائلته."
+          "هو أذوق واحد في عيلته."
         ]
       ]
     },
@@ -46,12 +46,12 @@ const dialogue = {
         [
           "A",
           "Do you know Miss Mona?",
-          "هل تعرف الآنسة مونا؟"
+          "تعرف ميس منى؟"
         ],
         [
           "B",
           "She's a very kind and sympathetic person.",
-          "إنها لطيفة ومتعاطفة جداً."
+          "هي طيبة وحنينة أوي."
         ]
       ]
     }

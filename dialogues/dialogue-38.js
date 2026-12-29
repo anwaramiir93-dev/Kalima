@@ -3,7 +3,7 @@ const dialogue = {
   id: 38,
   level: 2,
   title: "You have to pay for the prescription",
-  titleAr: "استشارة الطبيب",
+  titleAr: "زيارة للدكتور",
   groups:[
     {
       label: "",
@@ -11,72 +11,72 @@ const dialogue = {
         [
           "Doctor",
           "Hello. Come and sit down. What seems to be the matter?",
-          "مرحباً، تفضل بالجلوس. ما المشكلة؟"
+          "أهلًا. اتفضل اقعد. في إيه؟"
         ],
         [
           "Manuel",
           "Well, I haven't felt very well for a few days. I've got a bit of a temperature, and I just feel terrible.",
-          "لم أشعر أنني بخير منذ أيام، لدي ارتفاع بسيط في الحرارة وأشعر بسوء."
+          "أنا مش حاسس بكده من كام يوم. عندي سخونية شوية، وحاسس إني تعبان جدًا."
         ],
         [
           "Doctor",
           "Have you felt sick?",
-          "هل شعرت بالغثيان؟"
+          "حسّيت بغثيان؟"
         ],
         [
           "Manuel",
           "I've been sick a few times.",
-          "تقيأت بضع مرات."
+          "اتقيأت كام مرة."
         ],
         [
           "Doctor",
           "Well, your glands aren't swollen. Have you got a sore throat?",
-          "الغدد ليست متورمة. هل لديك التهاب في الحلق؟"
+          "الغدد مش وارمة. عندك التهاب في الزور؟"
         ],
         [
           "Manuel",
           "No, I haven't.",
-          "لا."
+          "لأ، مفيش."
         ],
         [
           "Doctor",
           "Have you had diarrhea at all?",
-          "هل عانيت من الإسهال؟"
+          "عندك إسهال؟"
         ],
         [
           "Manuel",
           "Yes, I have actually.",
-          "نعم، في الحقيقة."
+          "أيوه، فعلاً."
         ],
         [
           "Doctor",
           "Have you had anything to eat recently?",
-          "هل أكلت شيئاً مؤخراً؟"
+          "أكلت حاجة الفترة الأخيرة؟"
         ],
         [
           "Manuel",
           "I went to a barbecue and the chicken wasn't well cooked.",
-          "ذهبت إلى حفلة شواء وكان الدجاج غير مطهو جيداً."
+          "رحت مشويات، والفراخ مكنتش مستوية كويس."
         ],
         [
           "Doctor",
           "You should have a day or two in bed. I'll write you a prescription.",
-          "عليك البقاء في الفراش يوماً أو يومين. سأكتب لك وصفة طبية."
+          "لازم ترتاح في السرير يوم أو اتنين. هكتبلك روشتة."
         ],
         [
           "Manuel",
           "Thank you. Do I have to pay you?",
-          "شكراً. هل يجب أن أدفع لك؟"
+          "شكرًا. أدفعلك كام؟"
         ],
         [
           "Doctor",
           "No, seeing me is free, but you have to pay for the prescription. It's £6.",
-          "الكشف مجاني، لكن عليك دفع ثمن الوصفة في الصيدلية، وهو 6 جنيهات إسترلينية."
+          "لأ، الكشف ببلاش، بس تدفع الروشتة. ستة جنيه."
         ],
         [
           "Manuel",
           "Right, thank you.",
-          "حسناً، شكراً لك."
+          "حسناً، شكرًا."
         ]
       ]
     }

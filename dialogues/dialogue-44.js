@@ -11,27 +11,27 @@ const dialogue = {
         [
           "Sam",
           "Hi Peter. How is it going?",
-          "مرحباً بيتر، كيف تسير الأمور؟"
+          "أهلًا بيتر. إيه الأخبار؟"
         ],
         [
           "Peter",
           "Fine. Everything is fine.",
-          "بخير، كل شيء على ما يرام."
+          "كويس. كل حاجة كويسة."
         ],
         [
           "Sam",
           "Where were you yesterday evening?",
-          "أين كنت مساء الأمس؟"
+          "كنت فين امبارح بالليل؟"
         ],
         [
           "Peter",
           "I went to the airport to pick up my Italian friend. She came yesterday.",
-          "ذهبت إلى المطار لاستقبال صديقتي الإيطالية، لقد وصلت أمس."
+          "رحت المطار أجيب صاحبتي الإيطالية. هي جت امبارح."
         ],
         [
           "Sam",
           "What's her name?",
-          "ما اسمها؟"
+          "اسمها إيه؟"
         ],
         [
           "Peter",
@@ -41,52 +41,52 @@ const dialogue = {
         [
           "Sam",
           "What a pretty name! What's she like?",
-          "يا له من اسم جميل! كيف هي؟"
+          "اسم جميل! هي عاملة إيه؟"
         ],
         [
           "Peter",
           "She's really nice. I'm sure we will get on really well. We seem to have a lot in common.",
-          "إنها لطيفة جداً، وأنا متأكد أننا سنتوافق. يبدو أن لدينا الكثير من الأمور المشتركة."
+          "هي لطيفة أوي. متأكد إحنا هنفهم بعض كويس. شكلنا عندنا حاجات كتير مشتركة."
         ],
         [
           "Sam",
           "What does she like doing?",
-          "ماذا تحب أن تفعل؟"
+          "هي بتحب تعمل إيه؟"
         ],
         [
           "Peter",
           "She likes dancing and so do I. And we both like going out and skiing.",
-          "تحب الرقص وأنا كذلك، وكلانا يحب الخروج والتزلج."
+          "بتحب ترقص وأنا كمان. وإحنا الاتنين بنحب الخروجات والسكي."
         ],
         [
           "Sam",
           "What does she look like?",
-          "كيف يبدو مظهرها؟"
+          "هي شكلها إيه؟"
         ],
         [
           "Peter",
           "She's quite tall, and has got long hair.",
-          "إنها طويلة نوعاً ما ولديها شعر طويل."
+          "هي طويلة شوية، وشعرها طويل."
         ],
         [
           "Peter",
           "I'll ask her and tell you tomorrow. How is your mum now?",
-          "سأسألها وأخبرك غداً. كيف حال والدتك الآن؟"
+          "هسألها وأقولك بكرة. مامتك إيه أخبارها دلوقتي؟"
         ],
         [
           "Sam",
           "She's ok now. She has had a bad stomachache, but she's getting better now.",
-          "إنها بخير الآن. عانت من ألم شديد في المعدة لكنها تتحسن."
+          "هي كويسة دلوقتي. كان عندها مغص جامد، بس بتحسن."
         ],
         [
           "Peter",
           "Send her my love. See you, bye.",
-          "أبلغها سلامي. أراك لاحقاً، وداعاً."
+          "أبلغها سلامي. أراك لاحقاً، سلام."
         ],
         [
           "Sam",
           "Bye.",
-          "وداعاً."
+          "سلام."
         ]
       ]
     }

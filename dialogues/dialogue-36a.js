@@ -11,32 +11,32 @@ const dialogue = {
         [
           "Mary",
           "Would you like some tea?",
-          "هل ترغب في احتساء الشاي؟"
+          "تحب تشرب شاي؟"
         ],
         [
           "Mike",
           "I'd like a cold drink, please.",
-          "أرغب في مشروب بارد من فضلك."
+          "أنا عايز حاجة ساقعة لو سمحت."
         ],
         [
           "Mary",
           "Would you like some orange juice?",
-          "ما رأيك في عصير البرتقال؟"
+          "تحب عصير برتقان؟"
         ],
         [
           "Mike",
           "Yes, please. I'd love some.",
-          "نعم من فضلك، أحب ذلك."
+          "أيوه لو سمحت. نفسي فيه."
         ],
         [
           "Mary",
           "Would you like a biscuit?",
-          "هل ترغب في بعض البسكويت؟"
+          "تحب بسكوتة؟"
         ],
         [
           "Mike",
           "No, thanks. Just orange juice.",
-          "لا شكراً، عصير فقط."
+          "لأ، شكرًا. عصير برتقان بس."
         ]
       ]
     }
