@@ -27,7 +27,7 @@ import { icon } from './icons.js';
 import { speak, stopSpeaking, speakWordByWord, isSupported as speechSupported } from './speech.js';
 import { checkAnswer, wordDiff } from './grading.js';
 import { getSettings } from './settings.js';
-import { t } from './i18n.js';
+import { t, countLabel } from './i18n.js';
 import { createTouchTypingField } from './touch-typing.js';
 import { recordAttempt } from './progress.js';
 
@@ -561,7 +561,7 @@ export async function renderDialoguePractice(view, params = [], lang = 'en') {
         el('li', {}, [T('dlgScoreSkipped') + ': ' + skipped]),
         el('li', {}, [T('dlgAttempts') + ': ' + attempts]),
       ]),
-      el('p', { class: 'muted small', text: T('dlgSentencesCount', { n: total }) }),
+      el('p', { class: 'muted small', text: countLabel('dlgSentencesCount', total, L) }),
     ]);
     exercisePanel.replaceChildren(
       el('div', { class: 'dialogue-practice-top' }, [counter, typeChip]),

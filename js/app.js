@@ -6,12 +6,11 @@
 
 import { el, $, pct, formatDuration, toast, normKey } from './utils.js';
 import { icon, iconLabel } from './icons.js';
-import { t } from './i18n.js';
+import { t, countLabel as arCountLabel } from './i18n.js';
 import { getSettings, saveSettings, applyDocumentSettings } from './settings.js';
 import { start as startRouter, onChange, navigate, docTitle } from './router.js';
 import { getManifest, getManifestBySection, getManifestEntry } from './lesson-loader.js';
 import { renderAudioSettingsPanel } from './audio-upgrade/ui.js';
-import { saveAudioSettings, SPEED_PRESETS } from './audio-upgrade/core.js';
 import { renderLessonPlayer, renderErrorState } from './lesson-engine.js';
 import { getOverview, getToday, getDailyHistory, getAllLessonStates, exportBackup, importBackup, clearAllProgress } from './progress.js';
 import { dueCount, dueItems, availableTags, totalCount as reviewTotalCount } from './review.js';
@@ -462,7 +461,7 @@ async function viewDashboard(view) {
         el('h3', { text: L === 'ar' ? meta.ar : meta.en }),
         el('p', { class: 'path-desc', text: L === 'ar' ? meta.descAr : meta.descEn }),
         el('div', { class: 'path-meta' }, [
-          el('span', { class: 'path-chip' }, [icon('books'), el('span', { text: t(L, 'sectionLessons', { n: formatNumber(list.length) }) })]),
+          el('span', { class: 'path-chip' }, [icon('books'), el('span', { text: arCountLabel('sectionLessons', list.length, L) })]),
           el('span', { class: 'path-chip' }, [icon('pen'), el('span', { text: `${formatNumber(sentences)} ${t(L, 'sentences')}` })]),
         ]),
         el('div', { class: 'progress' }, [el('span', { style: { width: `${donePctv}%` } })]),
@@ -732,7 +731,7 @@ async function viewSections(view) {
           el('span', { class: 'section-icon' }, [icon(meta.icon)]),
           el('div', { class: 'grow' }, [
             el('h3', { text: L === 'ar' ? meta.ar : meta.en }),
-            el('div', { class: 'sub', text: `${t(L, 'sectionLessons', { n: formatNumber(list.length) })} · ${formatNumber(sentences)} ${t(L, 'sentences')}` }),
+            el('div', { class: 'sub', text: `${arCountLabel('sectionLessons', list.length, L)} · ${formatNumber(sentences)} ${t(L, 'sentences')}` }),
           ]),
         ]),
         el('div', { class: 'progress' }, [el('span', { style: { width: `${donePctv}%` } })]),
@@ -1359,16 +1358,6 @@ async function viewMore(view) {
     toast(t(L, 'dataSaved'));
   });
 
-  const speedSel = el('select', { class: 'select-pill', 'aria-label': t(L, 'speedTitle') }, [
-    el('option', { value: 'slow', text: t(L, 'spdSlow'), selected: (Number(s.rate) || 1) < 0.8 ? '' : null }),
-    el('option', { value: 'normal', text: t(L, 'spdNormal'), selected: ((Number(s.rate) || 1) >= 0.8 && (Number(s.rate) || 1) <= 1.15) ? '' : null }),
-    el('option', { value: 'fast', text: t(L, 'spdFast'), selected: (Number(s.rate) || 1) > 1.15 ? '' : null }),
-  ]);
-  speedSel.addEventListener('change', () => {
-    saveAudioSettings({ speed: speedSel.value }); // mirrors into settings.rate (core.js)
-    toast(`${t(L, 'speedTitle')}: ${t(L, { slow: 'spdSlow', normal: 'spdNormal', fast: 'spdFast' }[speedSel.value])}`);
-  });
-
   const notifToggle = toggle(s.dailyReminder === true, async (on) => {
     const res = await setDailyReminder(on);
     if (res.ok) {
@@ -1504,7 +1493,6 @@ async function viewMore(view) {
   /* ---------- category 3: Application Settings ---------- */
   const settingsRows = [
     moreLink('audio', 'audioSettings', 'audioSettingsDesc', '#/audio'),
-    moreCtl('gauge', 'playbackSpeedRow', speedSel, 'playbackSpeedDesc'),
     moreCtl('bell', 'notificationSettings', notifToggle, 'notificationSettingsDesc'),
     moreCtl('language', 'languageSettings', langSel, 'languageSettingsDesc'),
     moreCtl('theme', 'themeAppearance', themeSel, 'themeAppearanceDesc'),

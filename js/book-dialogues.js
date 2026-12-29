@@ -15,7 +15,7 @@
 import { el, toast } from './utils.js';
 import { speak, stopSpeaking, isSupported as speechSupported } from './speech.js';
 import { getSettings } from './settings.js';
-import { t } from './i18n.js';
+import { t, countLabel } from './i18n.js';
 
 const META = [
 ["Hello, I'm Khaled","نتعرف على بعض"],["This is my family","دي عيلتي"],["Colours","الألوان"],["My clothes","شراء هدوم"],["Where are you from?","لعبة التخمين"],["Today is Friday","الترتيب والخطط"],["Personal Details","مقابلة شغل وبياناتك"],["Is there...?","تسأل عن المكان"],["Whose dog is this?","ملك مين"],["Amira's Family","شجرة العيلة"],["At the Supermarket","في السوبر ماركت"],["What's the time?","تسأل عن الوقت"],["A lot of Arabs speak English","لغات العرب"],["How old is your grandmother?","تسأل عن السن"],["What are you doing now?","يومك"],["I like gardening","هوايات والجو"],["She has got long straight hair","بنوصف شخص"],["Can you spell your name?","تهجّي وجمارك"],["Directions","الطريق والاتجاهات"],["At the restaurant","في المطعم"],["I didn't sleep well last night","سهر وحفلات"],["At what time did you come home?","تسأل رجعت إمتى"],["What's the date today?","تاريخ النهارده"],["At the dentist","عند دكتور الأسنان"],["It's colder than here","مقارنة ووصف"],["Comparisons","مقارنات سريعة"],["The busiest street in the world","رأيك وتحب إيه"],["It's going to rain","كلام عن اللي جاي"],["There aren't many biscuits","المطبخ والمشتريات"],["What are you going to do on Christmas Day?","مناسبات وتمنيات"],["The train is coming soon","قرارات سريعة"],["They've gone to the cinema","راجع البيت متأخر"],["Have you ever been to Mexico?","سفر ورحلات"],["How long have you stayed there?","خطط الأجازة"],["The negative","النفي وعرض المساعدة"],["Would you like some tea?","الضيافة"],["There's a little but not much","بنشتري وحاجات"],["You have to pay for the prescription","رايح للدكتور"],["If I were you","نصيحة"],["It's a lovely day, isn't it?","أسئلة في آخر الكلام"],["Punctuation Marks / Job Interview","مقابلة شغل"],["How lovely to hear from you!","مكالمة بين صحاب"],["Phone conversations","مكالمات تليفون"],["What's... Like?","طبعك وتحب إيه"]
@@ -154,7 +154,7 @@ export async function renderBookDialoguesView(view, params = [], lang = 'en') {
         ]),
         el('div', { class: 'book-chat-status' }, [
           el('span', { class: 'chip chip-level', text: T('dlgLevel') + ' ' + dialogue.level }),
-          el('span', { class: 'chip', text: T('dlgSentencesCount', { n: lineCount }) }),
+          el('span', { class: 'chip', text: countLabel('dlgSentencesCount', lineCount, L) }),
         ]),
       ]),
       chatMessages,
@@ -223,7 +223,7 @@ export async function renderBookDialoguesView(view, params = [], lang = 'en') {
       const n = d && Array.isArray(d.groups) ? d.groups.reduce((acc, g) => acc + (g.lines || []).length, 0) : 0;
       if (!n) return;
       const nodes = list.querySelectorAll('.book-dialogue-count[data-id="' + (i + 1) + '"]');
-      nodes.forEach((node) => { node.textContent = T('dlgSentencesCount', { n }); });
+      nodes.forEach((node) => { node.textContent = countLabel('dlgSentencesCount', n, L); });
     });
   })();
 

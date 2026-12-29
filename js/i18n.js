@@ -101,7 +101,7 @@ export const I18N = {
     speechSection: 'Speech',
     voice: 'English voice',
     voiceAuto: 'Automatic',
-    speechRate: 'Speech speed',
+    speechRate: 'Lesson audio speed',
     showArabic: 'Show Arabic translations while practicing',
     strictGrading: 'Strict grading (contractions and punctuation matter)',
     dailyGoalSetting: 'Daily goal (exercises)',
@@ -572,7 +572,7 @@ export const I18N = {
     speechSection: 'النطق',
     voice: 'الصوت الإنجليزي',
     voiceAuto: 'تلقائي',
-    speechRate: 'سرعة النطق',
+    speechRate: 'سرعة صوت الدرس',
     showArabic: 'إظهار الترجمة العربي وانت بتتدرب',
     strictGrading: 'تصحيح دقيق (الاختصارات وعلامات الترقيم بتفرق)',
     dailyGoalSetting: 'الهدف اليومي (تمارين)',
@@ -948,6 +948,24 @@ export const I18N = {
 };
 
 /** Translate a key. Unknown keys return the key itself (easy debugging). */
+/* Arabic count phrases: 1 singular, 2 dual, 3-10 plural, 11+ singular. */
+const AR_PLURALS = {
+  sectionLessons: ['درس واحد', 'درسّين', 'دروس', 'درس'],
+  dlgSentencesCount: ['جملة واحدة', 'جملتين', 'جمل', 'جملة'],
+};
+
+/** Count phrase for a key that carries {n}, with the Arabic form that fits the number. */
+export function countLabel(key, n, lang) {
+  const v = Number(n) || 0;
+  const num = new Intl.NumberFormat(lang === 'ar' ? 'ar-EG' : 'en-US').format(v);
+  const forms = AR_PLURALS[key];
+  if (lang !== 'ar' || !forms) return t(lang, key, { n: num });
+  if (v === 1) return forms[0];
+  if (v === 2) return forms[1];
+  if (v >= 3 && v <= 10) return `${num} ${forms[2]}`;
+  return `${num} ${forms[3]}`;
+}
+
 export function t(lang, key, vars = {}) {
   const dict = I18N[lang] || I18N.en;
   let str = dict[key] ?? I18N.en[key] ?? key;
